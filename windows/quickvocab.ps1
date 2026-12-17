@@ -65,6 +65,16 @@ function Get-Term($n) {
   }
   return @{ Name = $n.Type; Say = "Change this $($n.Type.ToLower())." }
 }
+# PowerShell's UI Automation reports classic Win32 and WinForms controls as plain panes, so read their window class instead.
+# A BUTTON window is also a checkbox, radio button or group box, told apart by its style bits.
+function Get-ClassicType($class, $style) {
+  if ($class -notmatch '^(?:WindowsForms10\.)?(BUTTON|EDIT|RichEdit\w*|STATIC|COMBOBOX|LISTBOX|msctls_trackbar32|msctls_progress32|SysListView32|SysTreeView32|SysTabControl32)(?:\.|$)') { return $null }
+  switch -Wildcard ($Matches[1]) {
+    'BUTTON' { $b = $style -band 0xF; if (2,3,5,6 -contains $b) { 'CheckBox' } elseif (4,9 -contains $b) { 'RadioButton' } elseif ($b -eq 7) { 'Group' } else { 'Button' } }
+    'EDIT' { 'Edit' }  'RichEdit*' { 'Edit' }  'STATIC' { 'Text' }  'COMBOBOX' { 'ComboBox' }  'LISTBOX' { 'List' }
+    'msctls_trackbar32' { 'Slider' }  'msctls_progress32' { 'ProgressBar' }  'SysListView32' { 'List' }  'SysTreeView32' { 'Tree' }  'SysTabControl32' { 'Tab' }
+  }
+}
 # $chain[0] is the deepest element. Text or an icon inside a control means the control.
 function Select-Index($chain) {
   $first = $chain[0]
@@ -90,7 +100,7 @@ public class Overlay : Form {
 // Pin on click: left clicks are captured and pinned instead of reaching the app. Ctrl+click passes through.
 public static class ClickTrap {
   delegate IntPtr Proc(int code, IntPtr w, IntPtr l);
-  static Proc proc = Callback; static IntPtr hook; static bool down; public static bool Clicked; public static int L, T, R, B;
+  static Proc proc = Callback; static IntPtr hook; static bool down; public static bool Clicked; public static int L, T, R, B; public static int Floor = int.MaxValue;
   [DllImport("user32.dll")] static extern IntPtr SetWindowsHookEx(int id, Proc p, IntPtr mod, uint thread);
   [DllImport("user32.dll")] static extern bool UnhookWindowsHookEx(IntPtr h);
   [DllImport("user32.dll")] static extern IntPtr CallNextHookEx(IntPtr h, int code, IntPtr w, IntPtr l);
@@ -101,7 +111,7 @@ public static class ClickTrap {
   static IntPtr Callback(int code, IntPtr w, IntPtr l) {
     if (code >= 0 && ((int)w == 0x201 || (int)w == 0x202)) {
       int x = Marshal.ReadInt32(l), y = Marshal.ReadInt32(l, 4);
-      if (x >= L && x < R && y >= T && y < B) return CallNextHookEx(hook, code, w, l);
+      if ((x >= L && x < R && y >= T && y < B) || y >= Floor || (GetAsyncKeyState(0x12) & 0x8000) != 0) return CallNextHookEx(hook, code, w, l);
     }
     if (code >= 0 && (int)w == 0x201 && (GetAsyncKeyState(0x11) & 0x8000) == 0) { down = true; Clicked = true; return (IntPtr)1; }
     if (code >= 0 && (int)w == 0x202 && down) { down = false; return (IntPtr)1; }
@@ -118,6 +128,10 @@ if ($SelfTest) {
   Check ((Get-Term @{Type='Edit'; Password=$true}).Name -eq 'Password field') 'password'
   Check ((Select-Index @(@{Type='Text'}, @{Type='Button'})) -eq 1) 'control wins'
   Check ((Select-Index @(@{Type='Edit'}, @{Type='Button'})) -eq 0) 'field stays'
+  Check ((Get-ClassicType 'WindowsForms10.BUTTON.app.0.141b42a_r6_ad1' 0) -eq 'Button') 'classic button'
+  Check ((Get-ClassicType 'Button' 3) -eq 'CheckBox') 'classic checkbox'
+  Check ((Get-ClassicType 'Edit' 0) -eq 'Edit') 'classic edit'
+  Check ($null -eq (Get-ClassicType 'Chrome_WidgetWin_1' 0)) 'not classic'
   $r = @(Search-Concepts 'agg')
   Check ($concepts.Count -eq 99) "all 99 concepts load, got $($concepts.Count)"
   Check ($r.Count -gt 0 -and $r[0].term -eq 'Aggro') ('prefix search: got ' + $r.Count + ' results: ' + (($r | Select-Object -First 3 | ForEach-Object { $_.term }) -join ', ') + ' | concepts loaded: ' + $concepts.Count + ' | type ' + $concepts.GetType().Name)
@@ -131,71 +145,160 @@ if ($SelfTest) {
   exit 0
 }
 
+# The window, card, outline and menu copy app/main.swift: same sizes (Mac points = pixels at 100% scaling), same words.
+Add-Type -ReferencedAssemblies System.Windows.Forms, System.Drawing -TypeDefinition @'
+using System; using System.Drawing; using System.Drawing.Drawing2D; using System.Runtime.InteropServices; using System.Windows.Forms;
+public class Toggle : CheckBox {
+  public Toggle() { SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true); Cursor = Cursors.Hand; }
+  protected override void OnPaint(PaintEventArgs e) {
+    var g = e.Graphics; g.Clear(Parent.BackColor); g.SmoothingMode = SmoothingMode.AntiAlias;
+    int h = Height - 1, w = Width - 1;
+    using (var p = new GraphicsPath()) {
+      p.AddArc(0, 0, h, h, 90, 180); p.AddArc(w - h, 0, h, h, 270, 180); p.CloseFigure();
+      using (var b = new SolidBrush(Checked ? Color.FromArgb(10, 132, 255) : Color.FromArgb(84, 84, 88))) g.FillPath(b, p);
+    }
+    int d = h - 4; g.FillEllipse(Brushes.White, Checked ? w - d - 2 : 2, 2, d, d);
+  }
+}
+public static class Native {
+  [StructLayout(LayoutKind.Sequential)] public struct Pt { public int X, Y; }
+  [DllImport("dwmapi.dll")] public static extern int DwmSetWindowAttribute(IntPtr h, int attr, ref int value, int size);
+  [DllImport("user32.dll")] public static extern int GetWindowLong(IntPtr h, int index);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr SendMessage(IntPtr h, int msg, IntPtr w, string l);
+  [DllImport("user32.dll")] static extern IntPtr WindowFromPoint(Pt p);
+  [DllImport("user32.dll")] static extern IntPtr GetAncestor(IntPtr h, uint flags);
+  public static IntPtr TopWindowAt(int x, int y) { var p = new Pt(); p.X = x; p.Y = y; return GetAncestor(WindowFromPoint(p), 2); }
+}
+'@
 # shortcut: system DPI only, so the outline can drift on a second monitor with different scaling; move to per-monitor DPI if it does.
 [void][Overlay]::SetProcessDPIAware()
 
+# One copy only: starting it again just brings the window back, like clicking the Mac Dock icon.
+$first = $false
+$mutex = New-Object Threading.Mutex($true, 'QuickVocab.Running', [ref]$first)
+$showEvent = New-Object Threading.EventWaitHandle($false, [Threading.EventResetMode]::AutoReset, 'QuickVocab.Show')
+if (-not $first) { [void]$showEvent.Set(); exit 0 }
+[Windows.Forms.Application]::EnableVisualStyles()
+
+$gr = [Drawing.Graphics]::FromHwnd([IntPtr]::Zero); $zoom = $gr.DpiX / 96; $gr.Dispose()
+function Px($v) { [int][Math]::Round($v * $zoom) }
+function New-Font($size, $style = 'Regular') { New-Object Drawing.Font('Segoe UI', [single]($size * $zoom), [Drawing.FontStyle]$style, [Drawing.GraphicsUnit]::Pixel) }
+function Rgb($r, $g, $b) { [Drawing.Color]::FromArgb($r, $g, $b) }
+$ink = Rgb 30 30 30; $white = Rgb 236 236 236; $dim = Rgb 152 152 157; $orange = Rgb 255 159 10
+$lq = [string][char]0x201C; $rq = [string][char]0x201D; $dots = [string][char]0x2026; $crumbSep = " $([char]0x203A) "
+
+function Set-Round($control, $radius) {
+  $d = (Px $radius) * 2; $w = $control.Width; $h = $control.Height
+  $p = New-Object Drawing.Drawing2D.GraphicsPath
+  $p.AddArc(0, 0, $d, $d, 180, 90); $p.AddArc($w - $d, 0, $d, $d, 270, 90)
+  $p.AddArc($w - $d, $h - $d, $d, $d, 0, 90); $p.AddArc(0, $h - $d, $d, $d, 90, 90); $p.CloseFigure()
+  $control.Region = New-Object Drawing.Region $p
+}
+function New-Label($parent, $text, $x, $y, $w, $h, $size, $color, $style = 'Regular') {
+  $l = New-Object Windows.Forms.Label
+  $l.Text = $text; $l.UseMnemonic = $false; $l.ForeColor = $color; $l.Font = New-Font $size $style
+  $l.SetBounds((Px $x), (Px $y), (Px $w), (Px $h))
+  $parent.Controls.Add($l)
+  $l
+}
+
 $card = New-Object Overlay
-$card.BackColor = [Drawing.Color]::FromArgb(32, 32, 32)
-$text = New-Object Windows.Forms.Label
-$text.AutoSize = $true
-$text.MaximumSize = New-Object Drawing.Size 420, 0
-$text.ForeColor = [Drawing.Color]::White
-$text.Font = New-Object Drawing.Font 'Segoe UI', 11
-$text.Location = New-Object Drawing.Point 12, 10
-$text.UseMnemonic = $false
-$card.Controls.Add($text)
-$edges = 1..4 | ForEach-Object { $f = New-Object Overlay; $f.BackColor = [Drawing.Color]::Orange; $f }
+$card.BackColor = Rgb 40 40 42
+$cardName = New-Label $card '' 12 10 316 24 17 $white 'Bold'
+$cardSay = New-Label $card '' 12 36 316 18 13 $white
+$cardPath = New-Label $card '' 12 56 316 16 11 $dim
+$edges = 1..4 | ForEach-Object { $f = New-Object Overlay; $f.BackColor = $orange; $f }
+$frames = 1..4 | ForEach-Object { $f = New-Object Overlay; $f.BackColor = $orange; $f }
+
+# "Aa", like the Mac menu bar
+$bmp = New-Object Drawing.Bitmap 32, 32
+$g = [Drawing.Graphics]::FromImage($bmp)
+$g.Clear($ink); $g.TextRenderingHint = 'AntiAliasGridFit'
+$g.DrawString('Aa', (New-Object Drawing.Font('Segoe UI', [single]18, [Drawing.FontStyle]::Bold, [Drawing.GraphicsUnit]::Pixel)), [Drawing.Brushes]::White, 1, 3)
+$g.Dispose()
+$icon = [Drawing.Icon]::FromHandle($bmp.GetHicon())
+
+$lookup = New-Object Windows.Forms.Form
+$lookup.Text = 'QuickVocab'; $lookup.Icon = $icon; $lookup.BackColor = $ink
+$lookup.FormBorderStyle = 'FixedSingle'; $lookup.MaximizeBox = $false; $lookup.StartPosition = 'CenterScreen'
+$lookup.ClientSize = New-Object Drawing.Size (Px 500), (Px 480)
+$dark = 1; [void][Native]::DwmSetWindowAttribute($lookup.Handle, 20, [ref]$dark, 4)
+
+function New-Toggle($name, $x) {
+  $t = New-Object Toggle
+  $t.AccessibleName = $name; $t.BackColor = $ink
+  $t.SetBounds((Px $x), (Px 19), (Px 38), (Px 22))
+  $lookup.Controls.Add($t)
+  $t
+}
+$liveBox = New-Toggle 'Live view' 12
+$null = New-Label $lookup 'Live view' 56 21 110 20 13 $white
+$clickBox = New-Toggle 'Pin on click' 182
+$null = New-Label $lookup 'Pin on click' 226 21 110 20 13 $white
+$liveBox.Checked = $true
+
+$field = New-Object Windows.Forms.Panel
+$field.BackColor = Rgb 50 50 52
+$field.SetBounds((Px 12), (Px 56), (Px 476), (Px 28))
+Set-Round $field 7
+$null = New-Label $field ([string][char]0x2315) 6 3 20 22 16 $dim
+$box = New-Object Windows.Forms.TextBox
+$box.BorderStyle = 'None'; $box.BackColor = $field.BackColor; $box.ForeColor = $white; $box.Font = New-Font 13
+$box.SetBounds((Px 28), (Px 5), (Px 440), (Px 20))
+$field.Controls.Add($box)
+$lookup.Controls.Add($field)
+[void][Native]::SendMessage($box.Handle, 0x1501, [IntPtr]1, "Ask: a word or a question (hitbox, rate limit$dots)")
+
+$hint = "Point at anything on screen: its name appears in a card by your pointer.`n`nOr type above. A word (hitbox, middleware) or a question (enemy wants to attack me, keeping a copy of slow results).`n`nPin on click: your click pins the name and copies the request instead of pressing the button. Esc turns it off."
+$out = New-Label $lookup $hint 12 98 476 370 13 $white
+
+$box.add_TextChanged({
+  $q = $box.Text
+  $blocks = @(Search-Concepts $q | Select-Object -First 4 | ForEach-Object { "$($_.term)  ($($_.area))`n$($_.what)`n$lq$($_.say)$rq" })
+  if ($blocks.Count) { $state.Say = @(Search-Concepts $q)[0].say }
+  if ($q.Length -gt 1) {
+    $blocks += @($glossary.PSObject.Properties | Where-Object { $_.Value[0].ToLower().Contains($q.ToLower()) } | Select-Object -First 2 |
+      ForEach-Object { "$($_.Value[0])  (ui)`n$lq$($_.Value[1])$rq" })
+  }
+  $out.Text = if (-not $q) { $hint } elseif (-not $blocks.Count) { "Nothing yet for $lq$q$rq. Add it to glossary/concepts.json." } else { $blocks -join "`n`n" }
+})
 
 $state = @{ On = $true; Say = ''; Held = 0; Inspect = $false; Pinned = $false }
 function Hide-All { $card.Hide(); $edges | ForEach-Object { $_.Hide() } }
-function Stop-Inspect { [ClickTrap]::Stop(); $state.Inspect = $false; $state.Pinned = $false; $tray.Text = 'QuickVocab'; Sync-UI }
-$lookup = New-Object Windows.Forms.Form
-$lookup.Text = 'QuickVocab'; $lookup.Size = New-Object Drawing.Size 500, 420; $lookup.StartPosition = 'CenterScreen'; $lookup.TopMost = $true
-$box = New-Object Windows.Forms.TextBox
-$box.Dock = 'Top'; $box.Font = New-Object Drawing.Font 'Segoe UI', 12
-$out = New-Object Windows.Forms.Label
-$out.Dock = 'Fill'; $out.Padding = New-Object Windows.Forms.Padding 8; $out.Font = New-Object Drawing.Font 'Segoe UI', 10; $out.UseMnemonic = $false
-$bar = New-Object Windows.Forms.Panel
-$bar.Dock = 'Top'; $bar.Height = 36
-$liveBox = New-Object Windows.Forms.CheckBox
-$liveBox.Text = 'Live view'; $liveBox.Checked = $true; $liveBox.Location = New-Object Drawing.Point 8, 8; $liveBox.AutoSize = $true
-$clickBox = New-Object Windows.Forms.CheckBox
-$clickBox.Text = 'Pin on click'; $clickBox.Location = New-Object Drawing.Point 110, 8; $clickBox.AutoSize = $true
-$liveBox.add_Click({ if ($liveBox.Checked -ne $state.On) { Switch-QuickVocab } })
-$clickBox.add_Click({ if ($clickBox.Checked -ne $state.Inspect) { Switch-Inspect } })
-$bar.Controls.AddRange(@($liveBox, $clickBox))
-$hint = "Point at anything on screen: its name appears in a card by your pointer.`n`nOr type above: a word (hitbox, middleware) or a question (enemy wants to attack me).`n`nPin on click: your click pins the name and copies the request instead of pressing the button. Esc turns it off."
-$out.Text = $hint
-$lookup.Controls.Add($out); $lookup.Controls.Add($box); $lookup.Controls.Add($bar)
-$box.add_TextChanged({
-  $hits = @(Search-Concepts $box.Text | Select-Object -First 4)
-  $lq = [string][char]0x201C; $rq = [string][char]0x201D
-  $out.Text = if (-not $box.Text) { $hint } elseif (-not $hits.Count) { "Nothing yet for $lq$($box.Text)$rq. Add it to glossary\concepts.json." }
-              else { ($hits | ForEach-Object { "$($_.term)  ($($_.area))`n$($_.what)`n$lq$($_.say)$rq" }) -join "`n`n" }
-  if ($hits.Count) { $state.Say = $hits[0].say }
-})
-$lookup.add_FormClosing({ param($s, $e) $e.Cancel = $true; $s.Hide() })
-function Open-Lookup { $lookup.Show(); $lookup.Activate(); $box.Focus() }
-function Sync-UI { $liveBox.Checked = $state.On; $clickBox.Checked = $state.Inspect }
-function Exit-QuickVocab { $tray.Visible = $false; [Windows.Forms.Application]::Exit() }
+function Sync-UI {
+  $liveBox.Checked = $state.On; $clickBox.Checked = $state.Inspect
+  $onItem.Text = if ($state.On) { 'Turn off  (Ctrl+Alt+V)' } else { 'Turn on  (Ctrl+Alt+V)' }
+  $tray.Text = if (-not $state.On) { 'QuickVocab (off)' } elseif ($state.Inspect) { 'QuickVocab: pin on click' } else { 'QuickVocab' }
+}
+function Stop-Inspect { [ClickTrap]::Stop(); $state.Inspect = $false; $state.Pinned = $false; $frames | ForEach-Object { $_.Hide() }; Sync-UI }
 function Switch-Inspect {
   if ($state.Inspect) { Stop-Inspect; return }
-  if (-not [ClickTrap]::Start()) { return }
-  $state.On = $true; $state.Inspect = $true; $tray.Text = 'QuickVocab: inspecting (Esc to exit)'
+  if (-not [ClickTrap]::Start()) { Sync-UI; return }
+  $state.On = $true; $state.Inspect = $true
+  $a = [Windows.Forms.Screen]::PrimaryScreen.WorkingArea; $t = Px 3
+  [ClickTrap]::Floor = $a.Bottom   # taskbar clicks pass through, like the Mac menu bar
+  $rects = @(@($a.X, $a.Y, $a.Width, $t), @($a.X, ($a.Bottom - $t), $a.Width, $t), @($a.X, $a.Y, $t, $a.Height), @(($a.Right - $t), $a.Y, $t, $a.Height))
+  for ($k = 0; $k -lt 4; $k++) { $r = $rects[$k]; $frames[$k].Show(); $frames[$k].SetBounds($r[0], $r[1], $r[2], $r[3]) }
   Sync-UI
-  $tray.ShowBalloonTip(3000, 'Pin on click', 'Click to pin a name (the request is copied). Esc exits. Ctrl+click passes through.', 'Info')
 }
-function Switch-QuickVocab { Stop-Inspect; $state.On = -not $state.On; if (-not $state.On) { Hide-All }; Sync-UI }
-function Copy-Request { if ($state.On -and $state.Say) { [Windows.Forms.Clipboard]::SetText($state.Say) } }
+function Switch-QuickVocab { if ($state.Inspect) { Stop-Inspect }; $state.On = -not $state.On; if (-not $state.On) { Hide-All }; Sync-UI }
+function Copy-Request { if ($state.Say) { [Windows.Forms.Clipboard]::SetText($state.Say) } }
+function Open-Lookup { $lookup.Show(); $lookup.WindowState = 'Normal'; $lookup.Activate(); $box.Focus() }
+function Exit-QuickVocab { $tray.Visible = $false; [Windows.Forms.Application]::Exit() }
+
+$liveBox.add_Click({ if ($liveBox.Checked -ne $state.On) { Switch-QuickVocab } })
+$clickBox.add_Click({ if ($clickBox.Checked -ne $state.Inspect) { Switch-Inspect } })
+# Any close but quitting or shutting down only hides: a closed form is disposed and could never be reopened.
+$lookup.add_FormClosing({ param($s, $e) if ('ApplicationExitCall', 'WindowsShutDown' -notcontains "$($e.CloseReason)") { $e.Cancel = $true; $s.Hide() } })
 
 $tray = New-Object Windows.Forms.NotifyIcon
-$tray.Icon = [Drawing.SystemIcons]::Information
+$tray.Icon = $icon
 $tray.Text = 'QuickVocab'
 $menu = New-Object Windows.Forms.ContextMenuStrip
-$menu.Items.Add('Live view off / on  (Ctrl+Alt+V)').add_Click({ Switch-QuickVocab })
-$menu.Items.Add('Look up a term...  (Ctrl+Alt+L)').add_Click({ Open-Lookup })
+$onItem = $menu.Items.Add('Turn off  (Ctrl+Alt+V)'); $onItem.add_Click({ Switch-QuickVocab })
 $menu.Items.Add('Pin on click  (Ctrl+Alt+I)').add_Click({ Switch-Inspect })
-$menu.Items.Add('Open window').add_Click({ Open-Lookup })
+$menu.Items.Add("Look up a term$dots  (Ctrl+Alt+L)").add_Click({ Open-Lookup })
+[void]$menu.Items.Add('-')
 $menu.Items.Add('Quit QuickVocab  (Ctrl+Alt+Q)').add_Click({ Exit-QuickVocab })
 $tray.ContextMenuStrip = $menu
 $tray.Visible = $true
@@ -204,18 +307,41 @@ $tray.add_DoubleClick({ Open-Lookup })
 # Never reads ValuePattern, so typed text and passwords are not touched.
 function Get-Node($e) {
   $c = $e.Current
-  @{ Type = $c.ControlType.ProgrammaticName -replace '^ControlType\.'; Label = $c.Name; Class = $c.ClassName
+  $type = $c.ControlType.ProgrammaticName -replace '^ControlType\.'
+  if ('Pane','Custom' -contains $type -and $c.NativeWindowHandle) {
+    $classic = Get-ClassicType $c.ClassName ([Native]::GetWindowLong([IntPtr]$c.NativeWindowHandle, -16))
+    if ($classic) { $type = $classic }
+  }
+  @{ Type = $type; Label = $c.Name; Class = $c.ClassName
      Web = 'Chrome','Gecko' -contains $c.FrameworkId; Password = $c.IsPassword; Rect = $c.BoundingRectangle; Pid = $c.ProcessId }
+}
+function Show-Card($name, $say, $path, $m) {
+  $w = Px 340
+  $y = Px 10
+  foreach ($pair in @(@($cardName, $name), @($cardSay, "$lq$say$rq"), @($cardPath, $path))) {
+    $label = $pair[0]; $label.Text = $pair[1]
+    $size = [Windows.Forms.TextRenderer]::MeasureText($label.Text, $label.Font, (New-Object Drawing.Size (Px 316), 2000), [Windows.Forms.TextFormatFlags]::WordBreak)
+    $label.SetBounds((Px 12), $y, (Px 316), $size.Height)
+    $y += $size.Height + (Px 1)
+  }
+  $h = $y + (Px 10)
+  $screen = [Windows.Forms.Screen]::FromPoint($m).WorkingArea
+  $x = $m.X + (Px 18); if ($x + $w -gt $screen.Right) { $x = $m.X - (Px 18) - $w }
+  $top = $m.Y + (Px 18); if ($top + $h -gt $screen.Bottom) { $top = $m.Y - (Px 18) - $h }
+  if (-not $card.Visible) { $card.Show() }
+  $card.SetBounds($x, $top, $w, $h)
+  Set-Round $card 10
 }
 function Update-Overlay {
   $m = [Windows.Forms.Cursor]::Position
+  if ($lookup.Visible -and [Native]::TopWindowAt($m.X, $m.Y) -eq $lookup.Handle) { Hide-All; return }
   $el = [Windows.Automation.AutomationElement]::FromPoint((New-Object Windows.Point $m.X, $m.Y))
   $walker = [Windows.Automation.TreeWalker]::ControlViewWalker
   $chain = @()
   while ($el -and $chain.Count -lt 10) {
     if ($el -eq [Windows.Automation.AutomationElement]::RootElement) { break }
     $n = Get-Node $el
-    if ($n.Pid -eq $PID) { return }
+    if ($n.Pid -eq $PID) { Hide-All; return }
     $chain += $n
     $el = $walker.GetParent($el)
   }
@@ -228,24 +354,19 @@ function Update-Overlay {
     $name = (Get-Term $chain[$j]).Name
     if ($name -ne 'Container' -and $name -ne $crumbs[-1]) { $crumbs += $name }
   }
-  $text.Text = "$($term.Name)`n$($term.Say)`n$(($crumbs | Select-Object -Last 4) -join ' > ')"
-  $w = $text.PreferredWidth + 24; $h = $text.PreferredHeight + 20
-  $screen = [Windows.Forms.Screen]::FromPoint($m).WorkingArea
-  $x = $m.X + 18; if ($x + $w -gt $screen.Right) { $x = $m.X - 18 - $w }
-  $y = $m.Y + 22; if ($y + $h -gt $screen.Bottom) { $y = $m.Y - 18 - $h }
-  $card.SetBounds($x, $y, $w, $h)
-  $card.Show()
+  Show-Card $term.Name $term.Say (($crumbs | Select-Object -Last 4) -join $crumbSep) $m
 
   $r = $chain[$i].Rect
   if ($r.IsEmpty) { $edges | ForEach-Object { $_.Hide() }; return }
-  $l = [int]$r.X; $t = [int]$r.Y; $rw = [int]$r.Width; $rh = [int]$r.Height
-  $strips = @(@(($l-2), ($t-2), ($rw+4), 2), @(($l-2), ($t+$rh), ($rw+4), 2), @(($l-2), $t, 2, $rh), @(($l+$rw), $t, 2, $rh))
-  for ($k = 0; $k -lt 4; $k++) { $s = $strips[$k]; $edges[$k].Show(); $edges[$k].SetBounds($s[0], $s[1], $s[2], $s[3]) }
+  $l = [int]$r.X; $t = [int]$r.Y; $rw = [int]$r.Width; $rh = [int]$r.Height; $b = Px 2
+  $strips = @(@(($l-$b), ($t-$b), ($rw+2*$b), $b), @(($l-$b), ($t+$rh), ($rw+2*$b), $b), @(($l-$b), $t, $b, $rh), @(($l+$rw), $t, $b, $rh))
+  for ($k = 0; $k -lt 4; $k++) { $s = $strips[$k]; if (-not $edges[$k].Visible) { $edges[$k].Show() }; $edges[$k].SetBounds($s[0], $s[1], $s[2], $s[3]) }
 }
 
 $timer = New-Object Windows.Forms.Timer
 $timer.Interval = 150
 $timer.add_Tick({
+  if ($showEvent.WaitOne(0)) { Open-Lookup }
   # Ctrl+Alt+V / I / L / Q, acted on once per press
   $held = 0
   if (([Overlay]::GetAsyncKeyState(0x11) -band 0x8000) -and ([Overlay]::GetAsyncKeyState(0x12) -band 0x8000)) {

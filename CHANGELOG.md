@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1
+
+Windows, run on a real Windows 11 PC for the first time:
+
+- `windows\Install.cmd` adds Desktop and Start menu shortcuts.
+- The window, switches, ask box, card and menu now match the Mac.
+- Classic buttons and fields are named instead of showing as "Container".
+- Closing the window no longer makes it impossible to reopen; starting the app again brings it back.
+
 ## 1.0.0
 
 First release.
