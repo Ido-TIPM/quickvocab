@@ -15,7 +15,6 @@ cat > "$APP/Contents/Info.plist" <<'P'
 <key>CFBundleIdentifier</key><string>com.idocohen560.quickvocab</string>
 <key>CFBundleName</key><string>QuickVocab</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>LSUIElement</key><true/>
 </dict></plist>
 P
 # A stable identity keeps the Accessibility permission across rebuilds; an ad-hoc signature changes every build and macOS then

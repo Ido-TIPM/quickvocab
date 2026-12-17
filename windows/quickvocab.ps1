@@ -90,7 +90,7 @@ public class Overlay : Form {
 // Inspect mode: left clicks are captured and named instead of reaching the app. Ctrl+click passes through.
 public static class ClickTrap {
   delegate IntPtr Proc(int code, IntPtr w, IntPtr l);
-  static Proc proc = Callback; static IntPtr hook; static bool down; public static bool Clicked;
+  static Proc proc = Callback; static IntPtr hook; static bool down; public static bool Clicked; public static int L, T, R, B;
   [DllImport("user32.dll")] static extern IntPtr SetWindowsHookEx(int id, Proc p, IntPtr mod, uint thread);
   [DllImport("user32.dll")] static extern bool UnhookWindowsHookEx(IntPtr h);
   [DllImport("user32.dll")] static extern IntPtr CallNextHookEx(IntPtr h, int code, IntPtr w, IntPtr l);
@@ -99,6 +99,10 @@ public static class ClickTrap {
   public static bool Start() { if (hook == IntPtr.Zero) hook = SetWindowsHookEx(14, proc, GetModuleHandle(null), 0); return hook != IntPtr.Zero; }
   public static void Stop() { if (hook != IntPtr.Zero) UnhookWindowsHookEx(hook); hook = IntPtr.Zero; down = false; Clicked = false; }
   static IntPtr Callback(int code, IntPtr w, IntPtr l) {
+    if (code >= 0 && ((int)w == 0x201 || (int)w == 0x202)) {
+      int x = Marshal.ReadInt32(l), y = Marshal.ReadInt32(l, 4);
+      if (x >= L && x < R && y >= T && y < B) return CallNextHookEx(hook, code, w, l);
+    }
     if (code >= 0 && (int)w == 0x201 && (GetAsyncKeyState(0x11) & 0x8000) == 0) { down = true; Clicked = true; return (IntPtr)1; }
     if (code >= 0 && (int)w == 0x202 && down) { down = false; return (IntPtr)1; }
     return CallNextHookEx(hook, code, w, l);
@@ -144,42 +148,61 @@ $edges = 1..4 | ForEach-Object { $f = New-Object Overlay; $f.BackColor = [Drawin
 
 $state = @{ On = $true; Say = ''; Held = 0; Inspect = $false; Pinned = $false }
 function Hide-All { $card.Hide(); $edges | ForEach-Object { $_.Hide() } }
-function Stop-Inspect { [ClickTrap]::Stop(); $state.Inspect = $false; $state.Pinned = $false; $tray.Text = 'QuickVocab' }
+function Stop-Inspect { [ClickTrap]::Stop(); $state.Inspect = $false; $state.Pinned = $false; $tray.Text = 'QuickVocab'; Sync-UI }
 $lookup = New-Object Windows.Forms.Form
 $lookup.Text = 'QuickVocab'; $lookup.Size = New-Object Drawing.Size 500, 420; $lookup.StartPosition = 'CenterScreen'; $lookup.TopMost = $true
 $box = New-Object Windows.Forms.TextBox
 $box.Dock = 'Top'; $box.Font = New-Object Drawing.Font 'Segoe UI', 12
 $out = New-Object Windows.Forms.Label
 $out.Dock = 'Fill'; $out.Padding = New-Object Windows.Forms.Padding 8; $out.Font = New-Object Drawing.Font 'Segoe UI', 10; $out.UseMnemonic = $false
-$lookup.Controls.Add($out); $lookup.Controls.Add($box)
+$bar = New-Object Windows.Forms.Panel
+$bar.Dock = 'Top'; $bar.Height = 36
+$liveBox = New-Object Windows.Forms.CheckBox
+$liveBox.Text = 'Live view'; $liveBox.Checked = $true; $liveBox.Location = New-Object Drawing.Point 8, 8; $liveBox.AutoSize = $true
+$clickBox = New-Object Windows.Forms.CheckBox
+$clickBox.Text = 'Click to name'; $clickBox.Location = New-Object Drawing.Point 110, 8; $clickBox.AutoSize = $true
+$quitBtn = New-Object Windows.Forms.Button
+$quitBtn.Text = 'Quit'; $quitBtn.Anchor = 'Top,Right'; $quitBtn.Location = New-Object Drawing.Point 400, 4
+$quitBtn.add_Click({ Exit-QuickVocab })
+$liveBox.add_Click({ if ($liveBox.Checked -ne $state.On) { Switch-QuickVocab } })
+$clickBox.add_Click({ if ($clickBox.Checked -ne $state.Inspect) { Switch-Inspect } })
+$bar.Controls.AddRange(@($liveBox, $clickBox, $quitBtn))
+$hint = "Point at anything on screen: its name appears in a card by your pointer.`n`nOr type above: a word (hitbox, middleware) or a question (enemy wants to attack me)."
+$out.Text = $hint
+$lookup.Controls.Add($out); $lookup.Controls.Add($box); $lookup.Controls.Add($bar)
 $box.add_TextChanged({
   $hits = @(Search-Concepts $box.Text | Select-Object -First 4)
   $lq = [string][char]0x201C; $rq = [string][char]0x201D
-  $out.Text = if (-not $box.Text) { '' } elseif (-not $hits.Count) { "Nothing yet for $lq$($box.Text)$rq. Add it to glossary\concepts.json." }
+  $out.Text = if (-not $box.Text) { $hint } elseif (-not $hits.Count) { "Nothing yet for $lq$($box.Text)$rq. Add it to glossary\concepts.json." }
               else { ($hits | ForEach-Object { "$($_.term)  ($($_.area))`n$($_.what)`n$lq$($_.say)$rq" }) -join "`n`n" }
   if ($hits.Count) { $state.Say = $hits[0].say }
 })
 $lookup.add_FormClosing({ param($s, $e) $e.Cancel = $true; $s.Hide() })
 function Open-Lookup { $lookup.Show(); $lookup.Activate(); $box.Focus() }
+function Sync-UI { $liveBox.Checked = $state.On; $clickBox.Checked = $state.Inspect }
+function Exit-QuickVocab { $tray.Visible = $false; [Windows.Forms.Application]::Exit() }
 function Switch-Inspect {
   if ($state.Inspect) { Stop-Inspect; return }
   if (-not [ClickTrap]::Start()) { return }
   $state.On = $true; $state.Inspect = $true; $tray.Text = 'QuickVocab: inspecting (Esc to exit)'
+  Sync-UI
   $tray.ShowBalloonTip(3000, 'Inspect mode', 'Click to name things (the request is copied). Esc exits. Ctrl+click passes through.', 'Info')
 }
-function Switch-QuickVocab { Stop-Inspect; $state.On = -not $state.On; if (-not $state.On) { Hide-All } }
+function Switch-QuickVocab { Stop-Inspect; $state.On = -not $state.On; if (-not $state.On) { Hide-All }; Sync-UI }
 function Copy-Request { if ($state.On -and $state.Say) { [Windows.Forms.Clipboard]::SetText($state.Say) } }
 
 $tray = New-Object Windows.Forms.NotifyIcon
 $tray.Icon = [Drawing.SystemIcons]::Information
 $tray.Text = 'QuickVocab'
 $menu = New-Object Windows.Forms.ContextMenuStrip
-$menu.Items.Add('Pause / resume  (Ctrl+Alt+V)').add_Click({ Switch-QuickVocab })
+$menu.Items.Add('Live view off / on  (Ctrl+Alt+V)').add_Click({ Switch-QuickVocab })
 $menu.Items.Add('Look up a term...  (Ctrl+Alt+L)').add_Click({ Open-Lookup })
 $menu.Items.Add('Inspect: click to name  (Ctrl+Alt+I)').add_Click({ Switch-Inspect })
-$menu.Items.Add('Quit QuickVocab').add_Click({ $tray.Visible = $false; [Windows.Forms.Application]::Exit() })
+$menu.Items.Add('Open window').add_Click({ Open-Lookup })
+$menu.Items.Add('Quit QuickVocab  (Ctrl+Alt+Q)').add_Click({ Exit-QuickVocab })
 $tray.ContextMenuStrip = $menu
 $tray.Visible = $true
+$tray.add_DoubleClick({ Open-Lookup })
 
 # Never reads ValuePattern, so typed text and passwords are not touched.
 function Get-Node($e) {
@@ -231,11 +254,13 @@ $timer.add_Tick({
   if (([Overlay]::GetAsyncKeyState(0x11) -band 0x8000) -and ([Overlay]::GetAsyncKeyState(0x12) -band 0x8000)) {
     foreach ($key in 0x56, 0x49, 0x4C, 0x51) { if ([Overlay]::GetAsyncKeyState($key) -band 0x8000) { $held = $key } }
   }
+  $b = if ($lookup.Visible) { $lookup.Bounds } else { [Drawing.Rectangle]::Empty }
+  [ClickTrap]::L = $b.Left; [ClickTrap]::T = $b.Top; [ClickTrap]::R = $b.Right; [ClickTrap]::B = $b.Bottom
   $new = $held -ne $state.Held
   $state.Held = $held
   if ($new -and $held -eq 0x56) { Switch-QuickVocab }
   if ($new -and $held -eq 0x4C) { Open-Lookup }
-  if ($new -and $held -eq 0x51) { $tray.Visible = $false; [Windows.Forms.Application]::Exit() }
+  if ($new -and $held -eq 0x51) { Exit-QuickVocab }
   if ($state.Inspect -and ([Overlay]::GetAsyncKeyState(0x1B) -band 0x8000)) { Stop-Inspect }
   if ($new -and $held -eq 0x49) { Switch-Inspect }
   # A click pins what it landed on until the next click.
@@ -245,5 +270,6 @@ $timer.add_Tick({
   if ($pin) { $state.Pinned = $true; Copy-Request }
 })
 $timer.Start()
+Open-Lookup
 [Windows.Forms.Application]::Run()
 [ClickTrap]::Stop()

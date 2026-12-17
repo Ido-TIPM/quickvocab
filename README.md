@@ -14,7 +14,7 @@ It reads the accessibility tree: no screenshots, no network, nothing saved. MIT 
 | Click to name instead of click (copies the request) | ⌃⌥I, Esc to exit | Ctrl+Alt+I, Esc |
 | Quit | ⌃⌥Q | Ctrl+Alt+Q |
 
-Everything is also in the **Aa** menu (tray icon on Windows). ⌘/⌥-click (Ctrl-click on Windows) passes through in click mode.
+Launching opens a window (on Windows also from the tray icon) with the **Live view** switch, **Click to name**, an ask box and **Quit**; the Dock icon reopens it. Everything is also in the **Aa** menu (tray icon on Windows). ⌘/⌥-click (Ctrl-click on Windows) passes through in click mode.
 
 Mac needs Accessibility (System Settings → Privacy & Security). Builds are signed with your Apple Development identity if you
 have one, so the permission survives rebuilds; ad-hoc builds must be re-granted every time.

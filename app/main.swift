@@ -134,11 +134,6 @@ func floating(_ rect: NSRect) -> NSPanel {
     return p
 }
 
-final class KeyPanel: NSPanel {
-    override var canBecomeKey: Bool { true }
-    override func cancelOperation(_ sender: Any?) { orderOut(nil) }
-}
-
 final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
     let results = NSTextField(wrappingLabelWithString: "")
     var lookupField: NSSearchField!
@@ -204,6 +199,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
             if err != noErr { NSLog("QuickVocab: hotkey %d unavailable (%d)", i + 1, err) }
         }
         Timer.scheduledTimer(withTimeInterval: 0.12, repeats: true) { [unowned self] _ in tick() }
+        openLookup()
     }
 
     func hide() { card.orderOut(nil); edges.forEach { $0.orderOut(nil) } }
@@ -216,6 +212,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
         status.button?.title = on ? "Aa" : "Aa off"
         onItem.title = on ? "Turn off  ⌃⌥V" : "Turn on  ⌃⌥V"
         if !on { hide() }
+        syncUI()
     }
 
     /// Clicking in inspect mode copies the example request, ready to paste to an agent.
@@ -226,25 +223,50 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
     }
 
     // MARK: Typed lookup: "what is the word for ...", any area.
-    lazy var lookupWindow: NSPanel = {
-        let p = KeyPanel(contentRect: NSRect(x: 0, y: 0, width: 460, height: 360),
-                         styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        p.title = "QuickVocab"
-        p.level = .floating
-        p.hidesOnDeactivate = false
-        let field = NSSearchField(frame: NSRect(x: 12, y: 316, width: 436, height: 28))
-        field.placeholderString = "A word or a question: hitbox, rate limit…"
+    var liveSwitch: NSSwitch!, clickSwitch: NSSwitch!
+    let hint = "Point at anything on screen: its name appears in a card by your pointer.\n\nOr type above. A word (hitbox, middleware) or a question (enemy wants to attack me, keeping a copy of slow results)."
+
+    lazy var lookupWindow: NSWindow = {
+        let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 500, height: 480),
+                         styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
+        w.title = "QuickVocab"
+        w.isReleasedWhenClosed = false // closing hides it; the Dock icon brings it back
+        let v = w.contentView!
+        func label(_ s: String, _ x: CGFloat) -> NSTextField {
+            let l = NSTextField(labelWithString: s)
+            l.frame = NSRect(x: x, y: 440, width: 110, height: 20)
+            v.addSubview(l)
+            return l
+        }
+        _ = label("Live view", 56)
+        liveSwitch = NSSwitch(frame: NSRect(x: 12, y: 438, width: 38, height: 22))
+        liveSwitch.target = self; liveSwitch.action = #selector(liveChanged)
+        _ = label("Click to name", 226)
+        clickSwitch = NSSwitch(frame: NSRect(x: 182, y: 438, width: 38, height: 22))
+        clickSwitch.target = self; clickSwitch.action = #selector(clickChanged)
+        let quit = NSButton(title: "Quit", target: self, action: #selector(quitApp))
+        quit.frame = NSRect(x: 408, y: 434, width: 80, height: 28)
+        quit.bezelStyle = .rounded
+        let field = NSSearchField(frame: NSRect(x: 12, y: 396, width: 476, height: 28))
+        field.placeholderString = "Ask: a word or a question (hitbox, rate limit…)"
         field.delegate = self
-        results.frame = NSRect(x: 12, y: 12, width: 436, height: 290)
-        p.contentView?.addSubview(field)
-        p.contentView?.addSubview(results)
+        results.frame = NSRect(x: 12, y: 12, width: 476, height: 370)
+        results.stringValue = hint
+        [liveSwitch, clickSwitch, quit, field, results].forEach { v.addSubview($0) }
         lookupField = field
-        return p
+        liveSwitch.state = on ? .on : .off // initial state; syncUI keeps it current afterwards
+        return w
     }()
+
+    @objc func liveChanged() { if (liveSwitch.state == .on) != on { toggle() } }
+    @objc func clickChanged() { if (clickSwitch.state == .on) != inspecting { toggleInspect() } }
+    func syncUI() { liveSwitch.state = on ? .on : .off; clickSwitch.state = inspecting ? .on : .off }
+
+    func applicationShouldHandleReopen(_ app: NSApplication, hasVisibleWindows: Bool) -> Bool { openLookup(); return true }
 
     @objc func openLookup() {
         NSApp.activate(ignoringOtherApps: true)
-        lookupWindow.center()
+        if !lookupWindow.isVisible { lookupWindow.center() }
         lookupWindow.makeKeyAndOrderFront(nil)
         lookupWindow.makeFirstResponder(lookupField)
     }
@@ -255,7 +277,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
         let ui = glossary.filter { $0.value[0].lowercased().contains(q.lowercased()) && q.count > 1 }.prefix(2).map { $0.value }
         var out = hits.map { "\($0.term)  (\($0.area))\n\($0.what)\n“\($0.say)”" }
         out += ui.map { "\($0[0])  (ui)\n“\($0[1])”" }
-        results.stringValue = q.isEmpty ? "" : out.isEmpty ? "Nothing yet for “\(q)”. Add it to glossary/concepts.json." : out.joined(separator: "\n\n")
+        results.stringValue = q.isEmpty ? hint : out.isEmpty ? "Nothing yet for “\(q)”. Add it to glossary/concepts.json." : out.joined(separator: "\n\n")
         request = hits.first?.say ?? request
     }
 
@@ -307,11 +329,13 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
         }, userInfo: nil)
         guard let tap else {
             show("Inspect mode needs the Accessibility permission", at: NSEvent.mouseLocation)
+            syncUI()
             return
         }
         CFRunLoopAddSource(CFRunLoopGetMain(), CFMachPortCreateRunLoopSource(nil, tap, 0), .commonModes)
         if !on { toggle() }
         inspecting = true
+        syncUI()
         status.button?.title = "Aa🔍"
         frames = NSScreen.screens.flatMap { screen -> [NSPanel] in
             let f = screen.visibleFrame
@@ -335,6 +359,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
         frames.forEach { $0.orderOut(nil) }
         status.button?.title = "Aa"
         lastRead = .distantPast
+        syncUI()
     }
 
     var swallowedDown = false
@@ -351,7 +376,8 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
             // Modified clicks and the menu bar pass through, so you can always get out or operate the app.
             let mouse = NSEvent.mouseLocation
             let inMenuBar = NSScreen.screens.contains { $0.frame.contains(mouse) && mouse.y >= $0.visibleFrame.maxY }
-            swallowedDown = !inMenuBar && event.flags.intersection([.maskCommand, .maskAlternate]).isEmpty
+            let inOurWindow = lookupWindow.isVisible && lookupWindow.frame.contains(mouse)
+            swallowedDown = !inMenuBar && !inOurWindow && event.flags.intersection([.maskCommand, .maskAlternate]).isEmpty
             if swallowedDown {
                 // Read outside the tap callback: a slow app must not stall the system's clicks.
                 DispatchQueue.main.async { self.pinned = false; self.read(at: mouse); self.pinned = true; self.copyRequest() }
@@ -460,5 +486,16 @@ if let i = CommandLine.arguments.firstIndex(of: "--check"), i + 1 < CommandLine.
 let app = NSApplication.shared
 let delegate = App()
 app.delegate = delegate
-app.setActivationPolicy(.accessory)
+app.setActivationPolicy(.regular) // a Dock icon and a window, so there is always something to click
+let mainMenu = NSMenu()
+for (title, items) in [("QuickVocab", [("Quit QuickVocab", #selector(App.quitApp), "q")]),
+                       ("Edit", [("Cut", #selector(NSText.cut(_:)), "x"), ("Copy", #selector(NSText.copy(_:)), "c"),
+                                 ("Paste", #selector(NSText.paste(_:)), "v"), ("Select All", #selector(NSText.selectAll(_:)), "a")])] {
+    let top = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+    let sub = NSMenu(title: title)
+    for (t, sel, key) in items { sub.addItem(withTitle: t, action: sel, keyEquivalent: key).target = sel == #selector(App.quitApp) ? delegate : nil }
+    top.submenu = sub
+    mainMenu.addItem(top)
+}
+app.mainMenu = mainMenu
 app.run()
