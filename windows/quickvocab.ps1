@@ -87,7 +87,7 @@ public class Overlay : Form {
   [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
   [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int key);
 }
-// Inspect mode: left clicks are captured and named instead of reaching the app. Ctrl+click passes through.
+// Pin on click: left clicks are captured and pinned instead of reaching the app. Ctrl+click passes through.
 public static class ClickTrap {
   delegate IntPtr Proc(int code, IntPtr w, IntPtr l);
   static Proc proc = Callback; static IntPtr hook; static bool down; public static bool Clicked; public static int L, T, R, B;
@@ -160,14 +160,14 @@ $bar.Dock = 'Top'; $bar.Height = 36
 $liveBox = New-Object Windows.Forms.CheckBox
 $liveBox.Text = 'Live view'; $liveBox.Checked = $true; $liveBox.Location = New-Object Drawing.Point 8, 8; $liveBox.AutoSize = $true
 $clickBox = New-Object Windows.Forms.CheckBox
-$clickBox.Text = 'Click to name'; $clickBox.Location = New-Object Drawing.Point 110, 8; $clickBox.AutoSize = $true
+$clickBox.Text = 'Pin on click'; $clickBox.Location = New-Object Drawing.Point 110, 8; $clickBox.AutoSize = $true
 $quitBtn = New-Object Windows.Forms.Button
 $quitBtn.Text = 'Quit'; $quitBtn.Anchor = 'Top,Right'; $quitBtn.Location = New-Object Drawing.Point 400, 4
 $quitBtn.add_Click({ Exit-QuickVocab })
 $liveBox.add_Click({ if ($liveBox.Checked -ne $state.On) { Switch-QuickVocab } })
 $clickBox.add_Click({ if ($clickBox.Checked -ne $state.Inspect) { Switch-Inspect } })
 $bar.Controls.AddRange(@($liveBox, $clickBox, $quitBtn))
-$hint = "Point at anything on screen: its name appears in a card by your pointer.`n`nOr type above: a word (hitbox, middleware) or a question (enemy wants to attack me)."
+$hint = "Point at anything on screen: its name appears in a card by your pointer.`n`nOr type above: a word (hitbox, middleware) or a question (enemy wants to attack me).`n`nPin on click: your click pins the name and copies the request instead of pressing the button. Esc turns it off."
 $out.Text = $hint
 $lookup.Controls.Add($out); $lookup.Controls.Add($box); $lookup.Controls.Add($bar)
 $box.add_TextChanged({
@@ -186,7 +186,7 @@ function Switch-Inspect {
   if (-not [ClickTrap]::Start()) { return }
   $state.On = $true; $state.Inspect = $true; $tray.Text = 'QuickVocab: inspecting (Esc to exit)'
   Sync-UI
-  $tray.ShowBalloonTip(3000, 'Inspect mode', 'Click to name things (the request is copied). Esc exits. Ctrl+click passes through.', 'Info')
+  $tray.ShowBalloonTip(3000, 'Pin on click', 'Click to pin a name (the request is copied). Esc exits. Ctrl+click passes through.', 'Info')
 }
 function Switch-QuickVocab { Stop-Inspect; $state.On = -not $state.On; if (-not $state.On) { Hide-All }; Sync-UI }
 function Copy-Request { if ($state.On -and $state.Say) { [Windows.Forms.Clipboard]::SetText($state.Say) } }
@@ -197,7 +197,7 @@ $tray.Text = 'QuickVocab'
 $menu = New-Object Windows.Forms.ContextMenuStrip
 $menu.Items.Add('Live view off / on  (Ctrl+Alt+V)').add_Click({ Switch-QuickVocab })
 $menu.Items.Add('Look up a term...  (Ctrl+Alt+L)').add_Click({ Open-Lookup })
-$menu.Items.Add('Inspect: click to name  (Ctrl+Alt+I)').add_Click({ Switch-Inspect })
+$menu.Items.Add('Pin on click  (Ctrl+Alt+I)').add_Click({ Switch-Inspect })
 $menu.Items.Add('Open window').add_Click({ Open-Lookup })
 $menu.Items.Add('Quit QuickVocab  (Ctrl+Alt+Q)').add_Click({ Exit-QuickVocab })
 $tray.ContextMenuStrip = $menu

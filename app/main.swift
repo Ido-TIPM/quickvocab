@@ -169,7 +169,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
         status.button?.title = "Aa"
         let menu = NSMenu()
         onItem = menu.addItem(withTitle: "Turn off  ⌃⌥V", action: #selector(toggle), keyEquivalent: "")
-        menu.addItem(withTitle: "Inspect: click to name  ⌃⌥I", action: #selector(toggleInspect), keyEquivalent: "")
+        menu.addItem(withTitle: "Pin on click  ⌃⌥I", action: #selector(toggleInspect), keyEquivalent: "")
         menu.addItem(withTitle: "Look up a term…  ⌃⌥L", action: #selector(openLookup), keyEquivalent: "")
         menu.addItem(withTitle: "Read words in games and terminals…", action: #selector(readWordMenu), keyEquivalent: "")
         menu.addItem(.separator())
@@ -215,7 +215,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
         syncUI()
     }
 
-    /// Clicking in inspect mode copies the example request, ready to paste to an agent.
+    /// Clicking in pin-on-click mode copies the example request, ready to paste to an agent.
     func copyRequest() {
         guard !request.isEmpty else { return }
         NSPasteboard.general.clearContents()
@@ -224,7 +224,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
 
     // MARK: Typed lookup: "what is the word for ...", any area.
     var liveSwitch: NSSwitch!, clickSwitch: NSSwitch!
-    let hint = "Point at anything on screen: its name appears in a card by your pointer.\n\nOr type above. A word (hitbox, middleware) or a question (enemy wants to attack me, keeping a copy of slow results)."
+    let hint = "Point at anything on screen: its name appears in a card by your pointer.\n\nOr type above. A word (hitbox, middleware) or a question (enemy wants to attack me, keeping a copy of slow results).\n\nPin on click: your click pins the name and copies the request instead of pressing the button. Esc turns it off."
 
     lazy var lookupWindow: NSWindow = {
         let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 500, height: 480),
@@ -241,7 +241,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
         _ = label("Live view", 56)
         liveSwitch = NSSwitch(frame: NSRect(x: 12, y: 438, width: 38, height: 22))
         liveSwitch.target = self; liveSwitch.action = #selector(liveChanged)
-        _ = label("Click to name", 226)
+        _ = label("Pin on click", 226)
         clickSwitch = NSSwitch(frame: NSRect(x: 182, y: 438, width: 38, height: 22))
         clickSwitch.target = self; clickSwitch.action = #selector(clickChanged)
         let quit = NSButton(title: "Quit", target: self, action: #selector(quitApp))
@@ -318,7 +318,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
         }
     }
 
-    // MARK: Inspect mode. The screen stays visible and live; a click names the thing instead of activating it.
+    // MARK: Pin on click. The screen stays visible and live; a click pins the name of the thing instead of activating it.
     @objc func toggleInspect() {
         if inspecting { return stopInspecting() }
         let types: [CGEventType] = [.leftMouseDown, .leftMouseUp, .keyDown]
@@ -328,7 +328,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
             (NSApp.delegate as! App).handle(type, event) ? nil : Unmanaged.passUnretained(event)
         }, userInfo: nil)
         guard let tap else {
-            show("Inspect mode needs the Accessibility permission", at: NSEvent.mouseLocation)
+            show("Pin on click needs the Accessibility permission", at: NSEvent.mouseLocation)
             syncUI()
             return
         }
