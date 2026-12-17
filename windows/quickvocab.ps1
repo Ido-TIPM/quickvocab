@@ -1,0 +1,169 @@
+# QuickVocab for Windows: hover to name UI elements. UI Automation only: no screenshots, no network.
+# Keep this file ASCII: Windows PowerShell 5.1 misreads UTF-8 without a BOM.
+param([switch]$SelfTest)
+$ErrorActionPreference = 'Stop'
+$path = Join-Path $PSScriptRoot '..\glossary\terms.json'
+$glossary = Get-Content -Raw -Encoding UTF8 $path | ConvertFrom-Json
+
+# UI Automation control type -> glossary key (the glossary uses the macOS role names)
+$roles = @{
+  Button='role:AXButton'; SplitButton='role:AXMenuButton'; CheckBox='role:AXCheckBox'; RadioButton='role:AXRadioButton'
+  ComboBox='role:AXComboBox'; Edit='role:AXTextField'; Document='role:AXWebArea'; Text='role:AXStaticText'
+  Hyperlink='role:AXLink'; Image='role:AXImage'; Slider='role:AXSlider'; Thumb='role:AXValueIndicator'
+  ProgressBar='role:AXProgressIndicator'; Tab='role:AXTabGroup'; TabItem='subrole:AXTabButton'; ToolBar='role:AXToolbar'
+  MenuBar='role:AXMenuBar'; Menu='role:AXMenu'; MenuItem='role:AXMenuItem'; Window='role:AXWindow'
+  ScrollBar='role:AXScrollBar'; Table='role:AXTable'; DataGrid='role:AXTable'; Tree='role:AXOutline'
+  List='role:AXList'; ListItem='role:AXRow'; DataItem='role:AXRow'; TreeItem='role:AXRow'
+  Spinner='role:AXIncrementor'; Pane='role:AXGroup'; Group='role:AXGroup'; Custom='role:AXGroup'; ToolTip='class:tooltip'
+}
+$controls = 'Button','Hyperlink','MenuItem','CheckBox','RadioButton','SplitButton','TabItem'
+
+# Last word of a class is what it is: "card-title" is a title, "user-card" is a card.
+function Get-ClassKeys($classes) {
+  foreach ($c in ($classes -split '\s+')) {
+    $w = @((($c -creplace '([a-z])([A-Z])', '$1 $2').ToLower() -split '[^a-z]+') | Where-Object { $_ })
+    if ($w.Count) { 'class:' + $w[-1] }
+  }
+}
+function Get-Term($n) {
+  $keys = @()
+  if ($n.Web) { $keys += @(Get-ClassKeys $n.Class) }
+  if ($n.Password) { $keys += 'subrole:AXSecureTextField' }
+  if ($roles[$n.Type]) { $keys += $roles[$n.Type] }
+  $label = ''
+  if ($n.Label -and $n.Label.Length -le 30) { $label = [string][char]0x201C + $n.Label + [char]0x201D }
+  foreach ($k in $keys) {
+    $e = $glossary.PSObject.Properties[$k]
+    if ($e) {
+      $say = if ($label) { $e.Value[1].Replace('{label}', $label) } else { $e.Value[1].Replace('{label} ', '') }
+      return @{ Name = $e.Value[0]; Say = $say }
+    }
+  }
+  return @{ Name = $n.Type; Say = "Change this $($n.Type.ToLower())." }
+}
+# $chain[0] is the deepest element. Text or an icon inside a control means the control.
+function Select-Index($chain) {
+  $first = $chain[0]
+  if ('Text','Image','Group','Pane' -notcontains $first.Type) { return 0 }
+  if ($first.Web -and @(Get-ClassKeys $first.Class | Where-Object { $glossary.PSObject.Properties[$_] }).Count) { return 0 }
+  for ($i = 0; $i -lt [Math]::Min(4, $chain.Count); $i++) { if ($controls -contains $chain[$i].Type) { return $i } }
+  return 0
+}
+
+if ($SelfTest) {
+  function Check($ok, $what) { if (-not $ok) { throw "selftest failed: $what" } }
+  Check ((Get-Term @{Type='Button'; Label='Save'}).Say -like '*Save* button*') 'label'
+  Check ((Get-Term @{Type='Button'}).Say -ceq 'Make the button the primary action.') 'no label'
+  Check ((Get-Term @{Type='Group'; Web=$true; Class='p-2 user-card'}).Name -eq 'Card') 'web class'
+  Check ((Get-Term @{Type='Group'; Web=$true; Class='card-title'}).Name -eq 'Container') 'last word'
+  Check ((Get-Term @{Type='Edit'; Password=$true}).Name -eq 'Password field') 'password'
+  Check ((Select-Index @(@{Type='Text'}, @{Type='Button'})) -eq 1) 'control wins'
+  Check ((Select-Index @(@{Type='Edit'}, @{Type='Button'})) -eq 0) 'field stays'
+  foreach ($k in $roles.Values) { Check ($glossary.PSObject.Properties[$k]) "glossary has $k" }
+  'selftest ok'
+  exit 0
+}
+
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing, UIAutomationClient, UIAutomationTypes, WindowsBase
+# Click-through, never-focused windows, so the overlay is never what you are hovering.
+Add-Type -ReferencedAssemblies System.Windows.Forms, System.Drawing -TypeDefinition @'
+using System; using System.Runtime.InteropServices; using System.Windows.Forms;
+public class Overlay : Form {
+  public Overlay() { FormBorderStyle = FormBorderStyle.None; ShowInTaskbar = false; TopMost = true; StartPosition = FormStartPosition.Manual; }
+  protected override bool ShowWithoutActivation { get { return true; } }
+  protected override CreateParams CreateParams { get { var p = base.CreateParams; p.ExStyle |= 0x08000000 | 0x00080000 | 0x20 | 0x80 | 0x8; return p; } }
+  protected override void OnHandleCreated(EventArgs e) { base.OnHandleCreated(e); SetLayeredWindowAttributes(Handle, 0, 240, 2); }
+  [DllImport("user32.dll")] static extern bool SetLayeredWindowAttributes(IntPtr h, uint key, byte alpha, uint flags);
+  [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+  [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int key);
+}
+'@
+# shortcut: system DPI only, so the outline can drift on a second monitor with different scaling; move to per-monitor DPI if it does.
+[void][Overlay]::SetProcessDPIAware()
+
+$card = New-Object Overlay
+$card.BackColor = [Drawing.Color]::FromArgb(32, 32, 32)
+$text = New-Object Windows.Forms.Label
+$text.AutoSize = $true
+$text.MaximumSize = New-Object Drawing.Size 420, 0
+$text.ForeColor = [Drawing.Color]::White
+$text.Font = New-Object Drawing.Font 'Segoe UI', 11
+$text.Location = New-Object Drawing.Point 12, 10
+$text.UseMnemonic = $false
+$card.Controls.Add($text)
+$edges = 1..4 | ForEach-Object { $f = New-Object Overlay; $f.BackColor = [Drawing.Color]::Orange; $f }
+
+$state = @{ On = $true; Say = ''; Held = 0 }
+function Hide-All { $card.Hide(); $edges | ForEach-Object { $_.Hide() } }
+function Switch-QuickVocab { $state.On = -not $state.On; if (-not $state.On) { Hide-All } }
+function Copy-Request { if ($state.On -and $state.Say) { [Windows.Forms.Clipboard]::SetText($state.Say) } }
+
+$tray = New-Object Windows.Forms.NotifyIcon
+$tray.Icon = [Drawing.SystemIcons]::Information
+$tray.Text = 'QuickVocab'
+$menu = New-Object Windows.Forms.ContextMenuStrip
+$menu.Items.Add('Pause / resume  (Ctrl+Alt+V)').add_Click({ Switch-QuickVocab })
+$menu.Items.Add('Copy request  (Ctrl+Alt+C)').add_Click({ Copy-Request })
+$menu.Items.Add('Quit QuickVocab').add_Click({ $tray.Visible = $false; [Windows.Forms.Application]::Exit() })
+$tray.ContextMenuStrip = $menu
+$tray.Visible = $true
+
+# Never reads ValuePattern, so typed text and passwords are not touched.
+function Get-Node($e) {
+  $c = $e.Current
+  @{ Type = $c.ControlType.ProgrammaticName -replace '^ControlType\.'; Label = $c.Name; Class = $c.ClassName
+     Web = 'Chrome','Gecko' -contains $c.FrameworkId; Password = $c.IsPassword; Rect = $c.BoundingRectangle; Pid = $c.ProcessId }
+}
+function Update-Overlay {
+  $m = [Windows.Forms.Cursor]::Position
+  $el = [Windows.Automation.AutomationElement]::FromPoint((New-Object Windows.Point $m.X, $m.Y))
+  $walker = [Windows.Automation.TreeWalker]::ControlViewWalker
+  $chain = @()
+  while ($el -and $chain.Count -lt 10) {
+    if ($el -eq [Windows.Automation.AutomationElement]::RootElement) { break }
+    $n = Get-Node $el
+    if ($n.Pid -eq $PID) { return }
+    $chain += $n
+    $el = $walker.GetParent($el)
+  }
+  if (-not $chain.Count) { Hide-All; return }
+  $i = Select-Index $chain
+  $term = Get-Term $chain[$i]
+  $state.Say = $term.Say
+  $crumbs = @()
+  for ($j = $chain.Count - 1; $j -gt $i; $j--) {
+    $name = (Get-Term $chain[$j]).Name
+    if ($name -ne 'Container' -and $name -ne $crumbs[-1]) { $crumbs += $name }
+  }
+  $text.Text = "$($term.Name)`n$($term.Say)`n$(($crumbs | Select-Object -Last 4) -join ' > ')"
+  $w = $text.PreferredWidth + 24; $h = $text.PreferredHeight + 20
+  $screen = [Windows.Forms.Screen]::FromPoint($m).WorkingArea
+  $x = $m.X + 18; if ($x + $w -gt $screen.Right) { $x = $m.X - 18 - $w }
+  $y = $m.Y + 22; if ($y + $h -gt $screen.Bottom) { $y = $m.Y - 18 - $h }
+  $card.SetBounds($x, $y, $w, $h)
+  $card.Show()
+
+  $r = $chain[$i].Rect
+  if ($r.IsEmpty) { $edges | ForEach-Object { $_.Hide() }; return }
+  $l = [int]$r.X; $t = [int]$r.Y; $rw = [int]$r.Width; $rh = [int]$r.Height
+  $strips = @(@(($l-2), ($t-2), ($rw+4), 2), @(($l-2), ($t+$rh), ($rw+4), 2), @(($l-2), $t, 2, $rh), @(($l+$rw), $t, 2, $rh))
+  for ($k = 0; $k -lt 4; $k++) { $s = $strips[$k]; $edges[$k].Show(); $edges[$k].SetBounds($s[0], $s[1], $s[2], $s[3]) }
+}
+
+$timer = New-Object Windows.Forms.Timer
+$timer.Interval = 150
+$timer.add_Tick({
+  # Ctrl+Alt+V / Ctrl+Alt+C, acted on once per press
+  $held = 0
+  if (([Overlay]::GetAsyncKeyState(0x11) -band 0x8000) -and ([Overlay]::GetAsyncKeyState(0x12) -band 0x8000)) {
+    foreach ($key in 0x56, 0x43) { if ([Overlay]::GetAsyncKeyState($key) -band 0x8000) { $held = $key } }
+  }
+  $new = $held -ne $state.Held
+  $state.Held = $held
+  if ($new -and $held -eq 0x56) { Switch-QuickVocab }
+  if ($new -and $held -eq 0x43) { Copy-Request }
+  # Elements can vanish mid-read; skip that tick.
+  if ($state.On -and -not $held) { try { Update-Overlay } catch { Hide-All } }
+})
+$timer.Start()
+[Windows.Forms.Application]::Run()
