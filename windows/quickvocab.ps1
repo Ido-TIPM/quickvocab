@@ -5,6 +5,28 @@ $ErrorActionPreference = 'Stop'
 $path = Join-Path $PSScriptRoot '..\glossary\terms.json'
 $glossary = Get-Content -Raw -Encoding UTF8 $path | ConvertFrom-Json
 
+$concepts = @(Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '..\glossary\concepts.json') | ConvertFrom-Json)
+$stop = 'what','that','this','with','when','word','term','called','does','have','from','thing','make','like','your','about','which','where','there','their'
+function Get-Norm($s) { -join ($s.ToLower().ToCharArray() | Where-Object { [char]::IsLetterOrDigit($_) -or $_ -eq '+' -or $_ -eq '*' }) }
+# Typed lookup: exact name beats prefix beats words inside the definition; a question in plain words scores by shared words.
+function Search-Concepts($q) {
+  $n = Get-Norm $q
+  if (-not $n) { return @() }
+  $ws = @($q.ToLower() -split '[^a-z]+' | Where-Object { $_.Length -gt 3 -and $stop -notcontains $_ })
+  $scored = foreach ($c in $concepts) {
+    $names = @($c.term) + @($c.aka) | ForEach-Object { Get-Norm $_ }
+    $s = 0
+    if ($names -contains $n) { $s = 4 }
+    elseif (@($names | Where-Object { $_.StartsWith($n) }).Count) { $s = 3 }
+    elseif (@($names | Where-Object { $_.Contains($n) }).Count) { $s = 2 }
+    elseif ((Get-Norm $c.what).Contains($n) -or $c.area.Contains($n)) { $s = 1 }
+    $hay = ($c.what + ' ' + $c.say + ' ' + ($c.aka -join ' ')).ToLower()
+    $o = @($ws | Where-Object { $hay.Contains($_.TrimEnd('s')) }).Count
+    if ($s * 10 + $o -gt 0) { [pscustomobject]@{ C = $c; Score = $s * 10 + $o } }
+  }
+  @($scored | Sort-Object Score -Descending | ForEach-Object { $_.C })
+}
+
 # UI Automation control type -> glossary key (the glossary uses the macOS role names)
 $roles = @{
   Button='role:AXButton'; SplitButton='role:AXMenuButton'; CheckBox='role:AXCheckBox'; RadioButton='role:AXRadioButton'
@@ -90,6 +112,12 @@ if ($SelfTest) {
   Check ((Get-Term @{Type='Edit'; Password=$true}).Name -eq 'Password field') 'password'
   Check ((Select-Index @(@{Type='Text'}, @{Type='Button'})) -eq 1) 'control wins'
   Check ((Select-Index @(@{Type='Edit'}, @{Type='Button'})) -eq 0) 'field stays'
+  Check ((Search-Concepts 'agg')[0].term -eq 'Aggro') 'prefix search'
+  $asks = @{ 'limit how many requests one user can make' = 'Rate limiting'; 'keeping a copy of slow results' = 'Cache'
+             'two things waiting on each other' = 'Deadlock'; 'enemy wants to attack me' = 'Aggro'
+             'wait before I can use the ability again' = 'Cooldown'; 'snapping back because of lag' = 'Rubber banding'
+             'run on a schedule' = 'Cron job'; 'on screen health and ammo' = 'HUD' }
+  foreach ($q in $asks.Keys) { Check (@(Search-Concepts $q | Select-Object -First 3 | ForEach-Object { $_.term }) -contains $asks[$q]) "ask: $q" }
   foreach ($k in $roles.Values) { Check ($glossary.PSObject.Properties[$k]) "glossary has $k" }
   'selftest ok'
   exit 0
@@ -113,11 +141,27 @@ $edges = 1..4 | ForEach-Object { $f = New-Object Overlay; $f.BackColor = [Drawin
 $state = @{ On = $true; Say = ''; Held = 0; Inspect = $false; Pinned = $false }
 function Hide-All { $card.Hide(); $edges | ForEach-Object { $_.Hide() } }
 function Stop-Inspect { [ClickTrap]::Stop(); $state.Inspect = $false; $state.Pinned = $false; $tray.Text = 'QuickVocab' }
+$lookup = New-Object Windows.Forms.Form
+$lookup.Text = 'QuickVocab'; $lookup.Size = New-Object Drawing.Size 500, 420; $lookup.StartPosition = 'CenterScreen'; $lookup.TopMost = $true
+$box = New-Object Windows.Forms.TextBox
+$box.Dock = 'Top'; $box.Font = New-Object Drawing.Font 'Segoe UI', 12
+$out = New-Object Windows.Forms.Label
+$out.Dock = 'Fill'; $out.Padding = New-Object Windows.Forms.Padding 8; $out.Font = New-Object Drawing.Font 'Segoe UI', 10; $out.UseMnemonic = $false
+$lookup.Controls.Add($out); $lookup.Controls.Add($box)
+$box.add_TextChanged({
+  $hits = @(Search-Concepts $box.Text | Select-Object -First 4)
+  $lq = [string][char]0x201C; $rq = [string][char]0x201D
+  $out.Text = if (-not $box.Text) { '' } elseif (-not $hits.Count) { "Nothing yet for $lq$($box.Text)$rq. Add it to glossary\concepts.json." }
+              else { ($hits | ForEach-Object { "$($_.term)  ($($_.area))`n$($_.what)`n$lq$($_.say)$rq" }) -join "`n`n" }
+  if ($hits.Count) { $state.Say = $hits[0].say }
+})
+$lookup.add_FormClosing({ param($s, $e) $e.Cancel = $true; $s.Hide() })
+function Open-Lookup { $lookup.Show(); $lookup.Activate(); $box.Focus() }
 function Switch-Inspect {
   if ($state.Inspect) { Stop-Inspect; return }
   if (-not [ClickTrap]::Start()) { return }
   $state.On = $true; $state.Inspect = $true; $tray.Text = 'QuickVocab: inspecting (Esc to exit)'
-  $tray.ShowBalloonTip(3000, 'Inspect mode', 'Click to name things. Esc exits. Ctrl+click passes through.', 'Info')
+  $tray.ShowBalloonTip(3000, 'Inspect mode', 'Click to name things (the request is copied). Esc exits. Ctrl+click passes through.', 'Info')
 }
 function Switch-QuickVocab { Stop-Inspect; $state.On = -not $state.On; if (-not $state.On) { Hide-All } }
 function Copy-Request { if ($state.On -and $state.Say) { [Windows.Forms.Clipboard]::SetText($state.Say) } }
@@ -127,8 +171,8 @@ $tray.Icon = [Drawing.SystemIcons]::Information
 $tray.Text = 'QuickVocab'
 $menu = New-Object Windows.Forms.ContextMenuStrip
 $menu.Items.Add('Pause / resume  (Ctrl+Alt+V)').add_Click({ Switch-QuickVocab })
+$menu.Items.Add('Look up a term...  (Ctrl+Alt+L)').add_Click({ Open-Lookup })
 $menu.Items.Add('Inspect: click to name  (Ctrl+Alt+I)').add_Click({ Switch-Inspect })
-$menu.Items.Add('Copy request  (Ctrl+Alt+C)').add_Click({ Copy-Request })
 $menu.Items.Add('Quit QuickVocab').add_Click({ $tray.Visible = $false; [Windows.Forms.Application]::Exit() })
 $tray.ContextMenuStrip = $menu
 $tray.Visible = $true
@@ -178,22 +222,23 @@ function Update-Overlay {
 $timer = New-Object Windows.Forms.Timer
 $timer.Interval = 150
 $timer.add_Tick({
-  # Ctrl+Alt+V / C / I, acted on once per press
+  # Ctrl+Alt+V / I / L / Q, acted on once per press
   $held = 0
   if (([Overlay]::GetAsyncKeyState(0x11) -band 0x8000) -and ([Overlay]::GetAsyncKeyState(0x12) -band 0x8000)) {
-    foreach ($key in 0x56, 0x43, 0x49) { if ([Overlay]::GetAsyncKeyState($key) -band 0x8000) { $held = $key } }
+    foreach ($key in 0x56, 0x49, 0x4C, 0x51) { if ([Overlay]::GetAsyncKeyState($key) -band 0x8000) { $held = $key } }
   }
   $new = $held -ne $state.Held
   $state.Held = $held
   if ($new -and $held -eq 0x56) { Switch-QuickVocab }
-  if ($new -and $held -eq 0x43) { Copy-Request }
+  if ($new -and $held -eq 0x4C) { Open-Lookup }
+  if ($new -and $held -eq 0x51) { $tray.Visible = $false; [Windows.Forms.Application]::Exit() }
   if ($state.Inspect -and ([Overlay]::GetAsyncKeyState(0x1B) -band 0x8000)) { Stop-Inspect }
   if ($new -and $held -eq 0x49) { Switch-Inspect }
   # A click pins what it landed on until the next click.
   if ([ClickTrap]::Clicked) { [ClickTrap]::Clicked = $false; $state.Pinned = $false; $pin = $true } else { $pin = $false }
   # Elements can vanish mid-read; skip that tick.
   if ($state.On -and -not $held -and -not $state.Pinned) { try { Update-Overlay } catch { Hide-All } }
-  if ($pin) { $state.Pinned = $true }
+  if ($pin) { $state.Pinned = $true; Copy-Request }
 })
 $timer.Start()
 [Windows.Forms.Application]::Run()

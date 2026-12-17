@@ -1,32 +1,37 @@
 # quickvocab
 
-Hover anything on your Mac or Windows PC and see what it's called, plus a sentence you could say to an agent about it.
-It reads the macOS Accessibility tree: no screenshots, no network.
+Point at anything on your Mac or Windows PC and see what it is called, plus a sentence you could say to an agent about it.
+It reads the accessibility tree: no screenshots, no network, nothing saved. MIT licensed.
 
-    ./build.sh
-    open ~/Applications/QuickVocab.app
+## Use
 
-Allow it under System Settings → Privacy & Security → Accessibility. Builds are signed with your Apple Development identity if you have one, so the permission survives rebuilds; with no identity (ad-hoc) you must re-grant it after every build.
-⌃⌥V off/on · ⌃⌥Q quit · ⌃⌥C copy the request · "Aa" in the menu bar to quit.
+| | Mac | Windows |
+|---|---|---|
+| Start | `./build.sh`, then `open ~/Applications/QuickVocab.app` | double-click `windows\QuickVocab.cmd` |
+| Hover | the card follows the pointer | same |
+| Off / on | ⌃⌥V | Ctrl+Alt+V |
+| Look up a word or a question ("rate limit", "keeping a copy", "hitbox") | ⌃⌥L | Ctrl+Alt+L |
+| Click to name instead of click (copies the request) | ⌃⌥I, Esc to exit | Ctrl+Alt+I, Esc |
+| Quit | ⌃⌥Q | Ctrl+Alt+Q |
 
-**Look up a term (⌃⌥L):** type a word or what it does ("rate limit", "keeping a copy", "hitbox"). Backend and gaming
-words live in `glossary/concepts.json`; add your own there.
+Everything is also in the **Aa** menu (tray icon on Windows). ⌘/⌥-click (Ctrl-click on Windows) passes through in click mode.
 
-**Word under the pointer (⌃⌥W):** for things apps don't expose (games, terminals, canvas), QuickVocab reads the few words
-around the pointer on this Mac with Apple's Vision and looks them up. Needs Screen Recording; nothing is saved or sent.
-It names words, not pictures: a health bar with no text is not recognised.
+Mac needs Accessibility (System Settings → Privacy & Security). Builds are signed with your Apple Development identity if you
+have one, so the permission survives rebuilds; ad-hoc builds must be re-granted every time.
 
-Test it: `build/QuickVocab.app/Contents/MacOS/QuickVocab --ocr-test` draws every concept as on-screen text, reads it back
-with Vision and checks the lookup (197 of 198 pass). `./build.sh` also checks that plain-words questions find the right term.
+## Words, not just buttons
 
-**Inspect mode (⌃⌥I):** the screen stays live, but clicking something names it and pins the card instead of
-activating it. ⌘-click or ⌥-click passes through. Esc exits.
+`glossary/terms.json` names UI parts; `glossary/concepts.json` holds 99 backend and gaming words. Add your own: the card says
+"No entry yet" for anything missing.
 
-## Windows (not yet tested on a Windows machine)
+Games, terminals and canvas drawings expose nothing to accessibility. On Mac, menu → "Read words in games and terminals…" asks
+for Screen Recording once; after that QuickVocab reads the few words around the pointer on-device with Vision and looks them up.
+It names words, not pictures (a health bar with no text isn't recognised). Not on Windows yet.
 
-Download the repo and double-click `windows\QuickVocab.cmd`. No install.
-Ctrl+Alt+V pause/resume, Ctrl+Alt+C copy, Ctrl+Alt+I inspect mode (Esc exits), tray icon to quit.
+## Tests
 
-Limit: it can only name what apps expose. Canvas drawings, games and the contents of images are invisible to it.
+`./build.sh` self-tests the glossary, matching and plain-words search. `build/QuickVocab.app/Contents/MacOS/QuickVocab --ocr-test`
+draws every concept as text and reads it back (197 of 198). On Windows: `powershell -File windows\quickvocab.ps1 -SelfTest`.
+GitHub runs all of these on every push. Hovering and clicking themselves are tested by hand.
 
-MIT licensed. The skill is in `skills/quickvocab`: `npx skills add IdoCohen560/quickvocab --skill quickvocab`.
+The skill is in `skills/quickvocab`: `npx skills add IdoCohen560/quickvocab --skill quickvocab`.

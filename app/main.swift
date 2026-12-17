@@ -134,7 +134,10 @@ func floating(_ rect: NSRect) -> NSPanel {
     return p
 }
 
-final class KeyPanel: NSPanel { override var canBecomeKey: Bool { true } }
+final class KeyPanel: NSPanel {
+    override var canBecomeKey: Bool { true }
+    override func cancelOperation(_ sender: Any?) { orderOut(nil) }
+}
 
 final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
     let results = NSTextField(wrappingLabelWithString: "")
@@ -173,8 +176,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
         onItem = menu.addItem(withTitle: "Turn off  ⌃⌥V", action: #selector(toggle), keyEquivalent: "")
         menu.addItem(withTitle: "Inspect: click to name  ⌃⌥I", action: #selector(toggleInspect), keyEquivalent: "")
         menu.addItem(withTitle: "Look up a term…  ⌃⌥L", action: #selector(openLookup), keyEquivalent: "")
-        menu.addItem(withTitle: "Name the word under the pointer  ⌃⌥W", action: #selector(readWordMenu), keyEquivalent: "")
-        menu.addItem(withTitle: "Copy request  ⌃⌥C", action: #selector(copyRequest), keyEquivalent: "")
+        menu.addItem(withTitle: "Read words in games and terminals…", action: #selector(readWordMenu), keyEquivalent: "")
         menu.addItem(.separator())
         let quit = menu.addItem(withTitle: "Quit QuickVocab  ⌃⌥Q", action: #selector(quitApp), keyEquivalent: "q")
         quit.target = self
@@ -188,15 +190,13 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
             let app = NSApp.delegate as! App
             switch id.id {
             case 1: app.toggle()
-            case 2: app.copyRequest()
-            case 3: app.toggleInspect()
-            case 4: app.openLookup()
-            case 6: app.quitApp()
-            default: app.readWord(at: NSEvent.mouseLocation, force: true)
+            case 2: app.toggleInspect()
+            case 3: app.openLookup()
+            default: app.quitApp()
             }
             return noErr
         }, 1, &spec, nil, nil)
-        for (i, key) in [kVK_ANSI_V, kVK_ANSI_C, kVK_ANSI_I, kVK_ANSI_L, kVK_ANSI_W, kVK_ANSI_Q].enumerated() {
+        for (i, key) in [kVK_ANSI_V, kVK_ANSI_I, kVK_ANSI_L, kVK_ANSI_Q].enumerated() {
             var ref: EventHotKeyRef?
             let err = RegisterEventHotKey(UInt32(key), UInt32(controlKey | optionKey),
                                           EventHotKeyID(signature: 0x51564F43, id: UInt32(i + 1)),
@@ -218,22 +218,22 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
         if !on { hide() }
     }
 
-    @objc func copyRequest() {
-        guard on, !request.isEmpty else { return }
+    /// Clicking in inspect mode copies the example request, ready to paste to an agent.
+    func copyRequest() {
+        guard !request.isEmpty else { return }
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(request, forType: .string)
-        text.stringValue = "Copied ✓\n" + request
     }
 
     // MARK: Typed lookup: "what is the word for ...", any area.
     lazy var lookupWindow: NSPanel = {
         let p = KeyPanel(contentRect: NSRect(x: 0, y: 0, width: 460, height: 360),
-                         styleMask: [.titled, .closable, .fullSizeContentView, .utilityWindow], backing: .buffered, defer: false)
+                         styleMask: [.titled, .closable], backing: .buffered, defer: false)
         p.title = "QuickVocab"
         p.level = .floating
         p.hidesOnDeactivate = false
         let field = NSSearchField(frame: NSRect(x: 12, y: 316, width: 436, height: 28))
-        field.placeholderString = "A word, or what it does: rate limit, hitbox, keeping a copy…"
+        field.placeholderString = "A word or a question: hitbox, rate limit…"
         field.delegate = self
         results.frame = NSRect(x: 12, y: 12, width: 436, height: 290)
         p.contentView?.addSubview(field)
@@ -261,6 +261,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
 
     // MARK: The word under the pointer, read on this Mac by Vision. For what the accessibility tree cannot see:
     // games, terminals, canvas, images. Needs Screen Recording; nothing is saved or sent.
+    /// Asks for Screen Recording the first time; after that words are read automatically wherever the accessibility tree is blank.
     @objc func readWordMenu() { readWord(at: NSEvent.mouseLocation, force: true) }
 
     func readWord(at mouse: NSPoint, force: Bool) {
@@ -353,7 +354,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
             swallowedDown = !inMenuBar && event.flags.intersection([.maskCommand, .maskAlternate]).isEmpty
             if swallowedDown {
                 // Read outside the tap callback: a slow app must not stall the system's clicks.
-                DispatchQueue.main.async { self.pinned = false; self.read(at: mouse); self.pinned = true }
+                DispatchQueue.main.async { self.pinned = false; self.read(at: mouse); self.pinned = true; self.copyRequest() }
             }
             return swallowedDown
         case .leftMouseUp:
@@ -398,7 +399,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
               var element = hit else { return hide() }
         var pid: pid_t = 0
         AXUIElementGetPid(element, &pid)
-        if pid == getpid() { return }
+        if pid == getpid() { return hide() }
         wake(pid)
 
         var elements: [AXUIElement] = [], chain: [Node] = []
