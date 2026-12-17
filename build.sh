@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")"
 APP=build/QuickVocab.app
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-swiftc -O app/Core.swift app/main.swift -o "$APP/Contents/MacOS/QuickVocab"
+swiftc -O app/Core.swift app/Ocr.swift app/main.swift -o "$APP/Contents/MacOS/QuickVocab"
 "$APP/Contents/MacOS/QuickVocab" --selftest
 cp glossary/terms.json glossary/concepts.json "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<'P'

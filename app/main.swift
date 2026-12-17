@@ -4,7 +4,7 @@ import ScreenCaptureKit
 import Vision
 
 let resources = Bundle.main.resourcePath ?? "."
-let glossaryPath = CommandLine.arguments.contains("--selftest") ? "glossary/terms.json" : resources + "/terms.json"
+let glossaryPath = CommandLine.arguments.contains("--selftest") || CommandLine.arguments.contains("--ocr-test") ? "glossary/terms.json" : resources + "/terms.json"
 func loadGlossary() -> Glossary {
     guard let data = FileManager.default.contents(atPath: glossaryPath),
           let g = try? JSONDecoder().decode(Glossary.self, from: data) else {
@@ -14,7 +14,7 @@ func loadGlossary() -> Glossary {
 }
 let glossary = loadGlossary()
 let concepts: [Concept] = {
-    let path = CommandLine.arguments.contains("--selftest") ? "glossary/concepts.json" : resources + "/concepts.json"
+    let path = CommandLine.arguments.contains("--selftest") || CommandLine.arguments.contains("--ocr-test") ? "glossary/concepts.json" : resources + "/concepts.json"
     guard let d = FileManager.default.contents(atPath: path), let c = try? JSONDecoder().decode([Concept].self, from: d)
     else { fatalError("cannot read \(path)") }
     return c
@@ -34,9 +34,22 @@ if CommandLine.arguments.contains("--selftest") {
     precondition(findWord("Middleware,", concepts)?.term == "Middleware")
     precondition(findWord("caches", concepts)?.term == "Cache")
     precondition(findWord("zzz", concepts) == nil)
+    precondition(findWord("APl endpoint", concepts)?.term == "API endpoint")
+    precondition(findWord("client-side prediction", concepts)?.term == "Client-side prediction")
+    precondition(findWord("N+1", concepts)?.term == "N+1 query")
     precondition(search("agg", concepts).first?.term == "Aggro")
     precondition(search("keeping a copy", concepts).first?.term == "Cache")
     precondition(Set(concepts.map(\.term)).count == concepts.count)
+    // Questions in plain words must surface the right concept in the top 3.
+    let asks: [(String, String)] = [
+        ("limit how many requests one user can make", "Rate limiting"), ("keeping a copy of slow results", "Cache"),
+        ("two things waiting on each other", "Deadlock"), ("jobs that run later in the background", "Worker"),
+        ("proving who you are", "Authentication"), ("what do you call the invisible box that decides a hit", "Hitbox"),
+        ("enemy wants to attack me", "Aggro"), ("wait before I can use the ability again", "Cooldown"),
+        ("making a weapon weaker", "Nerf"), ("level generated randomly by rules", "Procedural generation"),
+        ("on screen health and ammo", "HUD"), ("snapping back because of lag", "Rubber banding"),
+        ("run on a schedule", "Cron job"), ("rows that stay but marked deleted", "Soft delete")]
+    for (q, want) in asks { precondition(search(q, concepts).prefix(3).contains { $0.term == want }, "ask failed: \(q)") }
     print("selftest ok (\(glossary.count) UI terms, \(concepts.count) concepts)")
     exit(0)
 }
@@ -56,6 +69,39 @@ func check(to path: String) {
     }
     try? lines.joined(separator: "\n").write(toFile: path, atomically: true, encoding: .utf8)
 }
+
+// `--ocr-test`: draw every concept as on-screen text (small HUD size and large), read it back with Vision, look it up.
+// The only thing this does not cover is capturing the real screen, which needs the Screen Recording permission.
+func ocrTest() {
+    var failures: [String] = [], total = 0
+    for size in [13.0, 26.0] {
+        for c in concepts {
+            let word = c.term
+            let first = String(word.split(separator: " ")[0])
+            let font = NSFont.systemFont(ofSize: size)
+            let img = NSImage(size: NSSize(width: 400, height: 80), flipped: false) { rect in
+                NSColor(white: 0.1, alpha: 1).setFill()
+                rect.fill()
+                let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.white]
+                let lead = "now    "
+                let x = 40.0
+                (lead + word + "     here" as NSString).draw(at: NSPoint(x: x, y: 28), withAttributes: attrs)
+                return true
+            }
+            guard let cg = img.cgImage(forProposedRect: nil, context: nil, hints: nil) else { continue }
+            let lead = ("now    " as NSString).size(withAttributes: [.font: font]).width
+            let w = (first as NSString).size(withAttributes: [.font: font]).width
+            let center = CGPoint(x: (40 + lead + w / 2) / 400, y: (28 + size * 0.6) / 80)
+            total += 1
+            let got = pickWord(in: cg, near: center, concepts)
+            if got?.concept == nil || (got?.concept?.term != c.term && got?.concept?.term != findWord(first, concepts)?.term) { failures.append("\(Int(size))pt \(c.term) -> read \(got?.word ?? "nothing") / \(got?.concept?.term ?? "no entry")") }
+        }
+    }
+    print("ocr-test: \(total - failures.count)/\(total) found their concept")
+    failures.forEach { print("  miss: \($0)") }
+    exit(failures.count * 100 > total * 3 ? 1 : 0) // more than 3% missed is a regression
+}
+if CommandLine.arguments.contains("--ocr-test") { ocrTest() }
 
 // MARK: Accessibility reading. Never reads AXValue, so typed text and passwords are not touched.
 func attr(_ e: AXUIElement, _ name: String) -> CFTypeRef? {
@@ -102,6 +148,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
     var on = true
     var request = ""
     var enabled = Set<pid_t>()
+    var onItem: NSMenuItem!
     var inspecting = false, pinned = false
     var tap: CFMachPort?
     var frames: [NSPanel] = []
@@ -123,12 +170,14 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         status.button?.title = "Aa"
         let menu = NSMenu()
-        menu.addItem(withTitle: "Pause / resume  ⌃⌥V", action: #selector(toggle), keyEquivalent: "")
+        onItem = menu.addItem(withTitle: "Turn off  ⌃⌥V", action: #selector(toggle), keyEquivalent: "")
         menu.addItem(withTitle: "Inspect: click to name  ⌃⌥I", action: #selector(toggleInspect), keyEquivalent: "")
         menu.addItem(withTitle: "Look up a term…  ⌃⌥L", action: #selector(openLookup), keyEquivalent: "")
         menu.addItem(withTitle: "Name the word under the pointer  ⌃⌥W", action: #selector(readWordMenu), keyEquivalent: "")
         menu.addItem(withTitle: "Copy request  ⌃⌥C", action: #selector(copyRequest), keyEquivalent: "")
-        menu.addItem(withTitle: "Quit QuickVocab", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        menu.addItem(.separator())
+        let quit = menu.addItem(withTitle: "Quit QuickVocab  ⌃⌥Q", action: #selector(quitApp), keyEquivalent: "q")
+        quit.target = self
         status.menu = menu
 
         var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
@@ -142,11 +191,12 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
             case 2: app.copyRequest()
             case 3: app.toggleInspect()
             case 4: app.openLookup()
+            case 6: app.quitApp()
             default: app.readWord(at: NSEvent.mouseLocation, force: true)
             }
             return noErr
         }, 1, &spec, nil, nil)
-        for (i, key) in [kVK_ANSI_V, kVK_ANSI_C, kVK_ANSI_I, kVK_ANSI_L, kVK_ANSI_W].enumerated() {
+        for (i, key) in [kVK_ANSI_V, kVK_ANSI_C, kVK_ANSI_I, kVK_ANSI_L, kVK_ANSI_W, kVK_ANSI_Q].enumerated() {
             var ref: EventHotKeyRef?
             let err = RegisterEventHotKey(UInt32(key), UInt32(controlKey | optionKey),
                                           EventHotKeyID(signature: 0x51564F43, id: UInt32(i + 1)),
@@ -158,10 +208,13 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
 
     func hide() { card.orderOut(nil); edges.forEach { $0.orderOut(nil) } }
 
+    @objc func quitApp() { NSApp.terminate(nil) }
+
     @objc func toggle() {
         if inspecting { toggleInspect() }
         on.toggle()
-        status.button?.title = on ? "Aa" : "Aa⏸"
+        status.button?.title = on ? "Aa" : "Aa off"
+        onItem.title = on ? "Turn off  ⌃⌥V" : "Turn on  ⌃⌥V"
         if !on { hide() }
     }
 
@@ -230,27 +283,9 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
             cfg.showsCursor = false
             let filter = SCContentFilter(display: display, excludingApplications: [], exceptingWindows: [])
             guard let image = try? await SCScreenshotManager.captureImage(contentFilter: filter, configuration: cfg) else { return }
-            let req = VNRecognizeTextRequest()
-            req.recognitionLevel = .accurate
-            req.usesLanguageCorrection = false
-            try? VNImageRequestHandler(cgImage: image).perform([req])
             let center = CGPoint(x: (point.x - display.frame.minX - box.minX) / box.width,
                                  y: 1 - (point.y - display.frame.minY - box.minY) / box.height)
-            var best: (word: String, concept: Concept?, dist: CGFloat)?
-            for obs in req.results ?? [] {
-                guard let cand = obs.topCandidates(1).first else { continue }
-                var ws: [(String, CGRect)] = []
-                cand.string.enumerateSubstrings(in: cand.string.startIndex..., options: .byWords) { w, r, _, _ in
-                    if let w, let b = try? cand.boundingBox(for: r)?.boundingBox { ws.append((w, b)) }
-                }
-                for (i, (w, b)) in ws.enumerated() {
-                    let d = hypot(b.midX - center.x, b.midY - center.y) * (b.contains(center) ? 0 : 1) + (b.contains(center) ? 0 : 0.001)
-                    guard d < 0.15, best == nil || d < best!.dist else { continue }
-                    let pair = [i > 0 ? ws[i - 1].0 + " " + w : nil, i + 1 < ws.count ? w + " " + ws[i + 1].0 : nil].compactMap { $0 }
-                    best = (w, ([w] + pair).lazy.compactMap { findWord($0, concepts) }.first, d)
-                }
-            }
-            let found = best
+            let found = pickWord(in: image, near: center, concepts)
             await MainActor.run {
                 guard let best = found else { return self.show("No text under the pointer", at: mouse) }
                 guard let c = best.concept else { return self.show("“\(best.word)”\nNo entry yet.  ⌃⌥L to search, or add it to glossary/concepts.json", at: mouse) }

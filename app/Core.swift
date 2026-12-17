@@ -45,8 +45,13 @@ private func names(_ c: Concept) -> [String] { ([c.term] + c.aka).map(norm) }
 func findWord(_ w: String, _ cs: [Concept]) -> Concept? {
     let n = norm(w)
     guard n.count > 1 else { return nil }
-    return cs.first { names($0).contains { $0 == n || $0 + "s" == n } }
+    if let c = cs.first(where: { names($0).contains { $0 == n || $0 + "s" == n } }) { return c }
+    // Text recognition reads a capital I as a lowercase l ("APl"): retry with the two folded together.
+    func fold(_ s: String) -> String { s.replacingOccurrences(of: "l", with: "i") }
+    return cs.first { names($0).contains { fold($0) == fold(n) || fold($0) + "s" == fold(n) } }
 }
+
+private let stop: Set<String> = ["what", "that", "this", "with", "when", "word", "term", "called", "does", "have", "from", "thing", "make", "like", "your", "about", "which", "where", "there", "their"]
 
 /// Typed lookup: exact name beats prefix beats words inside the definition.
 func search(_ q: String, _ cs: [Concept]) -> [Concept] {
@@ -59,5 +64,11 @@ func search(_ q: String, _ cs: [Concept]) -> [Concept] {
         if ns.contains(where: { $0.contains(n) }) { return 2 }
         return norm(c.what).contains(n) || c.area.contains(n) ? 1 : 0
     }
-    return cs.map { ($0, score($0)) }.filter { $0.1 > 0 }.sorted { $0.1 > $1.1 }.map { $0.0 }
+    // A question in your own words: count the meaningful words that also appear in the definition or example.
+    let ws = q.lowercased().split { !$0.isLetter }.map(String.init).filter { $0.count > 3 && !stop.contains($0) }
+    func overlap(_ c: Concept) -> Int {
+        let hay = (c.what + " " + c.say + " " + c.aka.joined(separator: " ")).lowercased()
+        return ws.filter { hay.contains($0.dropLast($0.hasSuffix("s") ? 1 : 0)) }.count
+    }
+    return cs.map { ($0, score($0) * 10 + overlap($0)) }.filter { $0.1 > 0 }.sorted { $0.1 > $1.1 }.map { $0.0 }
 }
