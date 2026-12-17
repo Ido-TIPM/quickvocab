@@ -112,7 +112,8 @@ if ($SelfTest) {
   Check ((Get-Term @{Type='Edit'; Password=$true}).Name -eq 'Password field') 'password'
   Check ((Select-Index @(@{Type='Text'}, @{Type='Button'})) -eq 1) 'control wins'
   Check ((Select-Index @(@{Type='Edit'}, @{Type='Button'})) -eq 0) 'field stays'
-  Check ((Search-Concepts 'agg')[0].term -eq 'Aggro') 'prefix search'
+  $r = @(Search-Concepts 'agg')
+  Check ($r.Count -gt 0 -and $r[0].term -eq 'Aggro') ('prefix search: got ' + $r.Count + ' results: ' + (($r | Select-Object -First 3 | ForEach-Object { $_.term }) -join ', ') + ' | concepts loaded: ' + $concepts.Count + ' | type ' + $concepts.GetType().Name)
   $asks = @{ 'limit how many requests one user can make' = 'Rate limiting'; 'keeping a copy of slow results' = 'Cache'
              'two things waiting on each other' = 'Deadlock'; 'enemy wants to attack me' = 'Aggro'
              'wait before I can use the ability again' = 'Cooldown'; 'snapping back because of lag' = 'Rubber banding'
