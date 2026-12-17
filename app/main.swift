@@ -244,15 +244,12 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
         _ = label("Pin on click", 226)
         clickSwitch = NSSwitch(frame: NSRect(x: 182, y: 438, width: 38, height: 22))
         clickSwitch.target = self; clickSwitch.action = #selector(clickChanged)
-        let quit = NSButton(title: "Quit", target: self, action: #selector(quitApp))
-        quit.frame = NSRect(x: 408, y: 434, width: 80, height: 28)
-        quit.bezelStyle = .rounded
         let field = NSSearchField(frame: NSRect(x: 12, y: 396, width: 476, height: 28))
         field.placeholderString = "Ask: a word or a question (hitbox, rate limit…)"
         field.delegate = self
         results.frame = NSRect(x: 12, y: 12, width: 476, height: 370)
         results.stringValue = hint
-        [liveSwitch, clickSwitch, quit, field, results].forEach { v.addSubview($0) }
+        [liveSwitch, clickSwitch, field, results].forEach { v.addSubview($0) }
         lookupField = field
         liveSwitch.state = on ? .on : .off // initial state; syncUI keeps it current afterwards
         return w

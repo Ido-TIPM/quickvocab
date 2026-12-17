@@ -161,12 +161,9 @@ $liveBox = New-Object Windows.Forms.CheckBox
 $liveBox.Text = 'Live view'; $liveBox.Checked = $true; $liveBox.Location = New-Object Drawing.Point 8, 8; $liveBox.AutoSize = $true
 $clickBox = New-Object Windows.Forms.CheckBox
 $clickBox.Text = 'Pin on click'; $clickBox.Location = New-Object Drawing.Point 110, 8; $clickBox.AutoSize = $true
-$quitBtn = New-Object Windows.Forms.Button
-$quitBtn.Text = 'Quit'; $quitBtn.Anchor = 'Top,Right'; $quitBtn.Location = New-Object Drawing.Point 400, 4
-$quitBtn.add_Click({ Exit-QuickVocab })
 $liveBox.add_Click({ if ($liveBox.Checked -ne $state.On) { Switch-QuickVocab } })
 $clickBox.add_Click({ if ($clickBox.Checked -ne $state.Inspect) { Switch-Inspect } })
-$bar.Controls.AddRange(@($liveBox, $clickBox, $quitBtn))
+$bar.Controls.AddRange(@($liveBox, $clickBox))
 $hint = "Point at anything on screen: its name appears in a card by your pointer.`n`nOr type above: a word (hitbox, middleware) or a question (enemy wants to attack me).`n`nPin on click: your click pins the name and copies the request instead of pressing the button. Esc turns it off."
 $out.Text = $hint
 $lookup.Controls.Add($out); $lookup.Controls.Add($box); $lookup.Controls.Add($bar)

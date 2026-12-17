@@ -14,7 +14,7 @@ It reads the accessibility tree: no screenshots, no network, nothing saved. MIT 
 | Pin on click: a click pins the name instead of pressing (and copies the request) | ⌃⌥I, Esc to exit | Ctrl+Alt+I, Esc |
 | Quit | ⌃⌥Q | Ctrl+Alt+Q |
 
-Launching opens a window (on Windows also from the tray icon) with the **Live view** switch, **Pin on click**, an ask box and **Quit**; the Dock icon reopens it. Everything is also in the **Aa** menu (tray icon on Windows). ⌘/⌥-click (Ctrl-click on Windows) passes through in click mode.
+Launching opens a window (on Windows also from the tray icon) with the **Live view** switch, **Pin on click**, and an ask box. Closing it with the X keeps QuickVocab running; the Dock icon reopens it. Quit with ⌘Q, ⌃⌥Q or the menu. Everything is also in the **Aa** menu (tray icon on Windows). ⌘/⌥-click (Ctrl-click on Windows) passes through in click mode.
 
 Mac needs Accessibility (System Settings → Privacy & Security). Builds are signed with your Apple Development identity if you
 have one, so the permission survives rebuilds; ad-hoc builds must be re-granted every time.
