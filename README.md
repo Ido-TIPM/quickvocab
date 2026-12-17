@@ -6,8 +6,15 @@ It reads the macOS Accessibility tree: no screenshots, no network.
     ./build.sh
     open ~/Applications/QuickVocab.app
 
-Allow it under System Settings → Privacy & Security → Accessibility.
+Allow it under System Settings → Privacy & Security → Accessibility. Builds are signed with your Apple Development identity if you have one, so the permission survives rebuilds; with no identity (ad-hoc) you must re-grant it after every build.
 ⌃⌥V pause/resume · ⌃⌥C copy the request · "Aa" in the menu bar to quit.
+
+**Look up a term (⌃⌥L):** type a word or what it does ("rate limit", "keeping a copy", "hitbox"). Backend and gaming
+words live in `glossary/concepts.json`; add your own there.
+
+**Word under the pointer (⌃⌥W):** for things apps don't expose (games, terminals, canvas), QuickVocab reads the few words
+around the pointer on this Mac with Apple's Vision and looks them up. Needs Screen Recording; nothing is saved or sent.
+It names words, not pictures: a health bar with no text is not recognised.
 
 **Inspect mode (⌃⌥I):** the screen stays live, but clicking something names it and pins the card instead of
 activating it. ⌘-click or ⌥-click passes through. Esc exits.

@@ -1,0 +1,905 @@
+[
+ {
+  "term": "API endpoint",
+  "aka": [
+   "endpoint",
+   "route"
+  ],
+  "area": "backend",
+  "what": "A URL path a server answers, like GET /users/42.",
+  "say": "Add an endpoint that returns a user's orders."
+ },
+ {
+  "term": "REST",
+  "aka": [
+   "restful"
+  ],
+  "area": "backend",
+  "what": "API style where URLs are things and HTTP verbs are actions.",
+  "say": "Make these routes follow REST conventions."
+ },
+ {
+  "term": "GraphQL",
+  "aka": [],
+  "area": "backend",
+  "what": "API where the client asks for exactly the fields it wants in one request.",
+  "say": "Expose orders through GraphQL instead of three REST calls."
+ },
+ {
+  "term": "Middleware",
+  "aka": [],
+  "area": "backend",
+  "what": "Code that runs on every request before your handler, e.g. auth or logging.",
+  "say": "Add middleware that logs request time."
+ },
+ {
+  "term": "Rate limiting",
+  "aka": [
+   "rate limit",
+   "throttling",
+   "throttle"
+  ],
+  "area": "backend",
+  "what": "Capping how many requests one client may make per period.",
+  "say": "Rate limit this endpoint to 60 requests a minute."
+ },
+ {
+  "term": "Load balancer",
+  "aka": [
+   "load balancing"
+  ],
+  "area": "backend",
+  "what": "Spreads incoming traffic across several servers.",
+  "say": "Put a load balancer in front of the API."
+ },
+ {
+  "term": "Cache",
+  "aka": [
+   "caching"
+  ],
+  "area": "backend",
+  "what": "Keeping a copy of slow results so the next request is fast.",
+  "say": "Cache this query for five minutes."
+ },
+ {
+  "term": "TTL",
+  "aka": [
+   "time to live"
+  ],
+  "area": "backend",
+  "what": "How long a cached value or record lives before it expires.",
+  "say": "Set a one hour TTL on sessions."
+ },
+ {
+  "term": "Cache invalidation",
+  "aka": [
+   "invalidate"
+  ],
+  "area": "backend",
+  "what": "Dropping cached data when the original changes.",
+  "say": "Invalidate the cache when a profile is updated."
+ },
+ {
+  "term": "Database index",
+  "aka": [
+   "index",
+   "indexes",
+   "indices"
+  ],
+  "area": "backend",
+  "what": "A lookup structure that makes a column fast to search.",
+  "say": "Add an index on orders.user_id."
+ },
+ {
+  "term": "Migration",
+  "aka": [
+   "migrations"
+  ],
+  "area": "backend",
+  "what": "A versioned script that changes the database schema.",
+  "say": "Write a migration that adds a phone column."
+ },
+ {
+  "term": "Schema",
+  "aka": [],
+  "area": "backend",
+  "what": "The shape of the data: tables, columns and types.",
+  "say": "Show me the schema for users and orders."
+ },
+ {
+  "term": "ORM",
+  "aka": [
+   "object relational mapper"
+  ],
+  "area": "backend",
+  "what": "A library that maps database rows to objects in code.",
+  "say": "Replace this raw SQL with the ORM."
+ },
+ {
+  "term": "N+1 query",
+  "aka": [
+   "n+1"
+  ],
+  "area": "backend",
+  "what": "One query for a list plus one more per item: slow.",
+  "say": "Fix the N+1 query on the orders page."
+ },
+ {
+  "term": "Transaction",
+  "aka": [
+   "transactions"
+  ],
+  "area": "backend",
+  "what": "A group of database changes that all succeed or all roll back.",
+  "say": "Wrap the transfer in a transaction."
+ },
+ {
+  "term": "Deadlock",
+  "aka": [],
+  "area": "backend",
+  "what": "Two operations each waiting for the other, so both stop.",
+  "say": "Find why these two jobs deadlock."
+ },
+ {
+  "term": "Race condition",
+  "aka": [
+   "race"
+  ],
+  "area": "backend",
+  "what": "A bug where the result depends on which thing happens first.",
+  "say": "Fix the race condition when two users book the same seat."
+ },
+ {
+  "term": "Idempotent",
+  "aka": [
+   "idempotency"
+  ],
+  "area": "backend",
+  "what": "Doing it twice has the same effect as once.",
+  "say": "Make the payment endpoint idempotent."
+ },
+ {
+  "term": "Webhook",
+  "aka": [
+   "webhooks"
+  ],
+  "area": "backend",
+  "what": "A URL another service calls to tell you something happened.",
+  "say": "Handle the payment webhook and verify its signature."
+ },
+ {
+  "term": "Message queue",
+  "aka": [
+   "queue",
+   "rabbitmq",
+   "sqs",
+   "kafka"
+  ],
+  "area": "backend",
+  "what": "A line of jobs that workers take from, so slow work happens later.",
+  "say": "Move email sending onto a message queue."
+ },
+ {
+  "term": "Worker",
+  "aka": [
+   "background job",
+   "job"
+  ],
+  "area": "backend",
+  "what": "A process that takes jobs off a queue and does them.",
+  "say": "Run image resizing in a background worker."
+ },
+ {
+  "term": "Cron job",
+  "aka": [
+   "cron"
+  ],
+  "area": "backend",
+  "what": "A task that runs on a schedule.",
+  "say": "Add a cron job that cleans old sessions nightly."
+ },
+ {
+  "term": "Retry with backoff",
+  "aka": [
+   "backoff",
+   "retry"
+  ],
+  "area": "backend",
+  "what": "Trying again after growing delays instead of hammering.",
+  "say": "Retry failed calls with exponential backoff."
+ },
+ {
+  "term": "Circuit breaker",
+  "aka": [],
+  "area": "backend",
+  "what": "Stops calling a failing service for a while so it can recover.",
+  "say": "Add a circuit breaker around the payments API."
+ },
+ {
+  "term": "Timeout",
+  "aka": [
+   "timeouts"
+  ],
+  "area": "backend",
+  "what": "The longest you will wait before giving up on a call.",
+  "say": "Set a 3 second timeout on the upstream call."
+ },
+ {
+  "term": "Latency",
+  "aka": [],
+  "area": "backend",
+  "what": "How long one request takes.",
+  "say": "Show p95 latency per endpoint."
+ },
+ {
+  "term": "Throughput",
+  "aka": [],
+  "area": "backend",
+  "what": "How many requests are handled per second.",
+  "say": "Measure throughput before and after the change."
+ },
+ {
+  "term": "p99",
+  "aka": [
+   "p95",
+   "percentile"
+  ],
+  "area": "backend",
+  "what": "The time 99% of requests beat; shows the slow tail.",
+  "say": "Alert when p99 latency passes 800 ms."
+ },
+ {
+  "term": "Authentication",
+  "aka": [
+   "authn",
+   "auth"
+  ],
+  "area": "backend",
+  "what": "Proving who you are.",
+  "say": "Add authentication to the admin routes."
+ },
+ {
+  "term": "Authorization",
+  "aka": [
+   "authz",
+   "permissions"
+  ],
+  "area": "backend",
+  "what": "Deciding what you are allowed to do.",
+  "say": "Only let owners delete a project."
+ },
+ {
+  "term": "JWT",
+  "aka": [
+   "json web token"
+  ],
+  "area": "backend",
+  "what": "A signed token the client sends to prove its login.",
+  "say": "Switch sessions to short-lived JWTs."
+ },
+ {
+  "term": "OAuth",
+  "aka": [
+   "oauth2"
+  ],
+  "area": "backend",
+  "what": "Letting users sign in or grant access through another service.",
+  "say": "Add Sign in with Google using OAuth."
+ },
+ {
+  "term": "CORS",
+  "aka": [
+   "cross origin"
+  ],
+  "area": "backend",
+  "what": "Browser rule about which sites may call your API.",
+  "say": "Allow our web app origin in CORS."
+ },
+ {
+  "term": "CSRF",
+  "aka": [],
+  "area": "backend",
+  "what": "Tricking a logged-in browser into sending an unwanted request.",
+  "say": "Add CSRF protection to the forms."
+ },
+ {
+  "term": "SQL injection",
+  "aka": [
+   "injection"
+  ],
+  "area": "backend",
+  "what": "Attacker input that becomes part of your query.",
+  "say": "Use parameterised queries to stop SQL injection."
+ },
+ {
+  "term": "Environment variable",
+  "aka": [
+   "env var",
+   "env",
+   "dotenv"
+  ],
+  "area": "backend",
+  "what": "A setting, often a secret, supplied outside the code.",
+  "say": "Move the API key into an environment variable."
+ },
+ {
+  "term": "Docker",
+  "aka": [
+   "container",
+   "containers"
+  ],
+  "area": "backend",
+  "what": "Packages an app and its dependencies so it runs the same everywhere.",
+  "say": "Write a Dockerfile for the API."
+ },
+ {
+  "term": "Kubernetes",
+  "aka": [
+   "k8s"
+  ],
+  "area": "backend",
+  "what": "Runs and scales many containers across machines.",
+  "say": "Add a Kubernetes deployment with three replicas."
+ },
+ {
+  "term": "CI/CD",
+  "aka": [
+   "ci",
+   "cd",
+   "pipeline"
+  ],
+  "area": "backend",
+  "what": "Automatic tests and deploys on every change.",
+  "say": "Add a CI job that runs tests on each push."
+ },
+ {
+  "term": "Horizontal scaling",
+  "aka": [
+   "scale out",
+   "scaling"
+  ],
+  "area": "backend",
+  "what": "Handling more load by adding machines.",
+  "say": "Make the service stateless so it can scale out."
+ },
+ {
+  "term": "Stateless",
+  "aka": [],
+  "area": "backend",
+  "what": "Keeps nothing between requests, so any server can answer.",
+  "say": "Move session state out of memory so it is stateless."
+ },
+ {
+  "term": "Observability",
+  "aka": [
+   "logging",
+   "metrics",
+   "tracing"
+  ],
+  "area": "backend",
+  "what": "Logs, metrics and traces that show what the system is doing.",
+  "say": "Add tracing across the three services."
+ },
+ {
+  "term": "Health check",
+  "aka": [
+   "healthcheck",
+   "liveness"
+  ],
+  "area": "backend",
+  "what": "An endpoint that says whether the service is OK.",
+  "say": "Add a health check that tests the database."
+ },
+ {
+  "term": "Pagination",
+  "aka": [
+   "paginate",
+   "cursor"
+  ],
+  "area": "backend",
+  "what": "Returning big lists in pages.",
+  "say": "Paginate the list endpoint with a cursor."
+ },
+ {
+  "term": "Soft delete",
+  "aka": [],
+  "area": "backend",
+  "what": "Marking a row deleted instead of removing it.",
+  "say": "Make deletes soft so we can restore."
+ },
+ {
+  "term": "Sharding",
+  "aka": [
+   "shard"
+  ],
+  "area": "backend",
+  "what": "Splitting one big database across several by key.",
+  "say": "Explain whether we need sharding yet."
+ },
+ {
+  "term": "Replica",
+  "aka": [
+   "read replica",
+   "replication"
+  ],
+  "area": "backend",
+  "what": "A copy of the database used for reads or backup.",
+  "say": "Send reports to a read replica."
+ },
+ {
+  "term": "Microservice",
+  "aka": [
+   "microservices"
+  ],
+  "area": "backend",
+  "what": "A small separately deployed service with one job.",
+  "say": "Split billing into its own microservice."
+ },
+ {
+  "term": "Monolith",
+  "aka": [],
+  "area": "backend",
+  "what": "One deployable app containing everything.",
+  "say": "Keep this a monolith until it hurts."
+ },
+ {
+  "term": "Dependency injection",
+  "aka": [
+   "di"
+  ],
+  "area": "backend",
+  "what": "Passing a component its helpers instead of making them inside.",
+  "say": "Use dependency injection so the mailer can be faked in tests."
+ },
+ {
+  "term": "Aggro",
+  "aka": [
+   "aggro",
+   "threat"
+  ],
+  "area": "gaming",
+  "what": "How much an enemy wants to attack you.",
+  "say": "Lower the boss's aggro on the healer."
+ },
+ {
+  "term": "Tank",
+  "aka": [],
+  "area": "gaming",
+  "what": "A role that soaks damage so others survive.",
+  "say": "Rebalance the tank's health."
+ },
+ {
+  "term": "DPS",
+  "aka": [
+   "damage per second"
+  ],
+  "area": "gaming",
+  "what": "Damage dealt per second.",
+  "say": "Show DPS on the results screen."
+ },
+ {
+  "term": "Cooldown",
+  "aka": [
+   "cd"
+  ],
+  "area": "gaming",
+  "what": "The wait before an ability can be used again.",
+  "say": "Add a 5 second cooldown to dash."
+ },
+ {
+  "term": "Buff",
+  "aka": [
+   "buffs"
+  ],
+  "area": "gaming",
+  "what": "A temporary or permanent boost.",
+  "say": "Add a speed buff for 10 seconds."
+ },
+ {
+  "term": "Debuff",
+  "aka": [
+   "debuffs"
+  ],
+  "area": "gaming",
+  "what": "A temporary or permanent penalty.",
+  "say": "Make the poison debuff stack."
+ },
+ {
+  "term": "Nerf",
+  "aka": [
+   "nerfed"
+  ],
+  "area": "gaming",
+  "what": "Making something weaker.",
+  "say": "Nerf the shotgun's range."
+ },
+ {
+  "term": "Hitbox",
+  "aka": [
+   "hit box",
+   "hitboxes"
+  ],
+  "area": "gaming",
+  "what": "The invisible shape that decides what counts as a hit.",
+  "say": "Shrink the player's hitbox."
+ },
+ {
+  "term": "Hurtbox",
+  "aka": [],
+  "area": "gaming",
+  "what": "The area where a character can be hit.",
+  "say": "Show the hurtbox in debug view."
+ },
+ {
+  "term": "Spawn point",
+  "aka": [
+   "spawn",
+   "respawn"
+  ],
+  "area": "gaming",
+  "what": "Where players or enemies appear.",
+  "say": "Move the spawn point away from the cliff."
+ },
+ {
+  "term": "HUD",
+  "aka": [
+   "heads up display"
+  ],
+  "area": "gaming",
+  "what": "On-screen info like health and ammo.",
+  "say": "Make the HUD health bar bigger."
+ },
+ {
+  "term": "Health bar",
+  "aka": [
+   "hp",
+   "hp bar"
+  ],
+  "area": "gaming",
+  "what": "Meter showing remaining health.",
+  "say": "Make the health bar flash when low."
+ },
+ {
+  "term": "Minimap",
+  "aka": [
+   "mini map"
+  ],
+  "area": "gaming",
+  "what": "A small overview map in the corner.",
+  "say": "Show enemies on the minimap."
+ },
+ {
+  "term": "Skill tree",
+  "aka": [
+   "talent tree"
+  ],
+  "area": "gaming",
+  "what": "Branching upgrades the player unlocks.",
+  "say": "Add a skill tree with three branches."
+ },
+ {
+  "term": "Loot table",
+  "aka": [
+   "loot",
+   "drop table",
+   "drops"
+  ],
+  "area": "gaming",
+  "what": "The list of items something can drop, with chances.",
+  "say": "Give the boss a loot table with a rare drop."
+ },
+ {
+  "term": "RNG",
+  "aka": [
+   "random",
+   "rng"
+  ],
+  "area": "gaming",
+  "what": "Random chance deciding outcomes.",
+  "say": "Reduce how much RNG affects crits."
+ },
+ {
+  "term": "Procedural generation",
+  "aka": [
+   "procgen",
+   "procedural"
+  ],
+  "area": "gaming",
+  "what": "Levels or items built by rules and randomness.",
+  "say": "Generate dungeons procedurally."
+ },
+ {
+  "term": "NPC",
+  "aka": [
+   "non player character"
+  ],
+  "area": "gaming",
+  "what": "A character the computer controls.",
+  "say": "Give the NPC a daily routine."
+ },
+ {
+  "term": "Quest",
+  "aka": [
+   "quests",
+   "mission"
+  ],
+  "area": "gaming",
+  "what": "A task with a goal and a reward.",
+  "say": "Add a quest to deliver three herbs."
+ },
+ {
+  "term": "XP",
+  "aka": [
+   "experience",
+   "experience points",
+   "level up"
+  ],
+  "area": "gaming",
+  "what": "Points earned toward the next level.",
+  "say": "Award XP for each kill."
+ },
+ {
+  "term": "Respec",
+  "aka": [],
+  "area": "gaming",
+  "what": "Resetting spent skill points.",
+  "say": "Add a respec button."
+ },
+ {
+  "term": "Meta",
+  "aka": [
+   "metagame"
+  ],
+  "area": "gaming",
+  "what": "The strategies most players currently pick.",
+  "say": "Change the patch so the meta is not just one weapon."
+ },
+ {
+  "term": "Matchmaking",
+  "aka": [],
+  "area": "gaming",
+  "what": "Pairing players into a game.",
+  "say": "Match players within 100 rating points."
+ },
+ {
+  "term": "Lobby",
+  "aka": [],
+  "area": "gaming",
+  "what": "Waiting room before a match starts.",
+  "say": "Show who is ready in the lobby."
+ },
+ {
+  "term": "Ping",
+  "aka": [
+   "lag",
+   "latency"
+  ],
+  "area": "gaming",
+  "what": "Network delay between you and the server.",
+  "say": "Show ping in the corner."
+ },
+ {
+  "term": "Tick rate",
+  "aka": [
+   "tickrate",
+   "tick"
+  ],
+  "area": "gaming",
+  "what": "How many times per second the server updates the game.",
+  "say": "Raise the server tick rate to 60."
+ },
+ {
+  "term": "Netcode",
+  "aka": [],
+  "area": "gaming",
+  "what": "The code that keeps players in sync online.",
+  "say": "Add rollback netcode for the fighting game."
+ },
+ {
+  "term": "Client-side prediction",
+  "aka": [
+   "prediction"
+  ],
+  "area": "gaming",
+  "what": "The client guesses movement before the server confirms.",
+  "say": "Add client-side prediction so movement feels instant."
+ },
+ {
+  "term": "Rubber banding",
+  "aka": [
+   "rubberbanding"
+  ],
+  "area": "gaming",
+  "what": "Snapping back after the server disagrees.",
+  "say": "Fix the rubber banding when lag spikes."
+ },
+ {
+  "term": "Frame rate",
+  "aka": [
+   "fps",
+   "frames per second"
+  ],
+  "area": "gaming",
+  "what": "How many images are drawn each second.",
+  "say": "Lock the frame rate to 60 fps."
+ },
+ {
+  "term": "Delta time",
+  "aka": [
+   "dt",
+   "deltatime"
+  ],
+  "area": "gaming",
+  "what": "Seconds since the last frame, used to keep speed steady.",
+  "say": "Multiply movement by delta time."
+ },
+ {
+  "term": "Game loop",
+  "aka": [],
+  "area": "gaming",
+  "what": "The cycle of input, update and draw.",
+  "say": "Explain the game loop in this code."
+ },
+ {
+  "term": "Collision",
+  "aka": [
+   "collider",
+   "collisions"
+  ],
+  "area": "gaming",
+  "what": "Detecting when two objects touch.",
+  "say": "Make crates collide with the player."
+ },
+ {
+  "term": "Raycast",
+  "aka": [
+   "raycasting"
+  ],
+  "area": "gaming",
+  "what": "A line sent out to see what it hits.",
+  "say": "Raycast from the gun to find what we shot."
+ },
+ {
+  "term": "Pathfinding",
+  "aka": [
+   "a*",
+   "navmesh",
+   "nav mesh"
+  ],
+  "area": "gaming",
+  "what": "Finding a route around obstacles.",
+  "say": "Make enemies pathfind around walls."
+ },
+ {
+  "term": "State machine",
+  "aka": [
+   "fsm",
+   "finite state machine"
+  ],
+  "area": "gaming",
+  "what": "A character is in exactly one state, like idle or run.",
+  "say": "Add a state machine for the enemy: patrol, chase, attack."
+ },
+ {
+  "term": "Sprite",
+  "aka": [
+   "sprites",
+   "spritesheet"
+  ],
+  "area": "gaming",
+  "what": "A 2D image or animation frame.",
+  "say": "Use a sprite sheet for the walk cycle."
+ },
+ {
+  "term": "Tilemap",
+  "aka": [
+   "tile map",
+   "tileset",
+   "tiles"
+  ],
+  "area": "gaming",
+  "what": "A grid of reusable tiles for a level.",
+  "say": "Paint the cave with a tilemap."
+ },
+ {
+  "term": "Shader",
+  "aka": [
+   "shaders"
+  ],
+  "area": "gaming",
+  "what": "A small program that decides how pixels or vertices look.",
+  "say": "Add a dissolve shader for dying enemies."
+ },
+ {
+  "term": "Particle effect",
+  "aka": [
+   "particles",
+   "vfx"
+  ],
+  "area": "gaming",
+  "what": "Many tiny sprites for fire, smoke or sparks.",
+  "say": "Add a particle effect when the crate breaks."
+ },
+ {
+  "term": "Camera shake",
+  "aka": [
+   "screenshake",
+   "screen shake"
+  ],
+  "area": "gaming",
+  "what": "Rattling the view to add impact.",
+  "say": "Add a little camera shake on hit."
+ },
+ {
+  "term": "Juice",
+  "aka": [
+   "game feel"
+  ],
+  "area": "gaming",
+  "what": "Small feedback effects that make actions feel good.",
+  "say": "Add juice to coin pickups."
+ },
+ {
+  "term": "Cutscene",
+  "aka": [
+   "cinematic"
+  ],
+  "area": "gaming",
+  "what": "A scripted non-interactive scene.",
+  "say": "Let players skip the cutscene."
+ },
+ {
+  "term": "Checkpoint",
+  "aka": [
+   "save point"
+  ],
+  "area": "gaming",
+  "what": "A place that saves progress.",
+  "say": "Add a checkpoint before the boss."
+ },
+ {
+  "term": "Speedrun",
+  "aka": [
+   "speedrunning"
+  ],
+  "area": "gaming",
+  "what": "Finishing as fast as possible.",
+  "say": "Add an in-game timer for speedrunners."
+ },
+ {
+  "term": "Easter egg",
+  "aka": [],
+  "area": "gaming",
+  "what": "A hidden secret.",
+  "say": "Hide an easter egg behind the waterfall."
+ },
+ {
+  "term": "Gacha",
+  "aka": [
+   "loot box",
+   "lootbox"
+  ],
+  "area": "gaming",
+  "what": "Paying for random rewards.",
+  "say": "Show the odds clearly on the gacha screen."
+ },
+ {
+  "term": "Sandbox",
+  "aka": [
+   "open world"
+  ],
+  "area": "gaming",
+  "what": "A game with freedom to roam and build.",
+  "say": "Let players build anywhere in the sandbox."
+ },
+ {
+  "term": "Roguelike",
+  "aka": [
+   "roguelite",
+   "permadeath"
+  ],
+  "area": "gaming",
+  "what": "Randomised runs where dying resets progress.",
+  "say": "Keep one unlock between roguelike runs."
+ }
+]

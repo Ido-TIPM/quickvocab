@@ -1,5 +1,7 @@
 import AppKit
 import Carbon.HIToolbox
+import ScreenCaptureKit
+import Vision
 
 let resources = Bundle.main.resourcePath ?? "."
 let glossaryPath = CommandLine.arguments.contains("--selftest") ? "glossary/terms.json" : resources + "/terms.json"
@@ -11,6 +13,12 @@ func loadGlossary() -> Glossary {
     return g
 }
 let glossary = loadGlossary()
+let concepts: [Concept] = {
+    let path = CommandLine.arguments.contains("--selftest") ? "glossary/concepts.json" : resources + "/concepts.json"
+    guard let d = FileManager.default.contents(atPath: path), let c = try? JSONDecoder().decode([Concept].self, from: d)
+    else { fatalError("cannot read \(path)") }
+    return c
+}()
 
 if CommandLine.arguments.contains("--selftest") {
     precondition(glossary.values.allSatisfy { $0.count == 2 })
@@ -23,7 +31,13 @@ if CommandLine.arguments.contains("--selftest") {
     precondition(lookup(Node(role: "AXFoo", roleDescription: "color well"), glossary).name == "Color Well")
     precondition(pick([Node(role: "AXStaticText"), Node(role: "AXButton")], glossary) == 1)
     precondition(pick([Node(role: "AXTextField"), Node(role: "AXButton")], glossary) == 0)
-    print("selftest ok (\(glossary.count) terms)")
+    precondition(findWord("Middleware,", concepts)?.term == "Middleware")
+    precondition(findWord("caches", concepts)?.term == "Cache")
+    precondition(findWord("zzz", concepts) == nil)
+    precondition(search("agg", concepts).first?.term == "Aggro")
+    precondition(search("keeping a copy", concepts).first?.term == "Cache")
+    precondition(Set(concepts.map(\.term)).count == concepts.count)
+    print("selftest ok (\(glossary.count) UI terms, \(concepts.count) concepts)")
     exit(0)
 }
 
@@ -74,7 +88,11 @@ func floating(_ rect: NSRect) -> NSPanel {
     return p
 }
 
-final class App: NSObject, NSApplicationDelegate {
+final class KeyPanel: NSPanel { override var canBecomeKey: Bool { true } }
+
+final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
+    let results = NSTextField(wrappingLabelWithString: "")
+    var lookupField: NSSearchField!
     let system = AXUIElementCreateSystemWide()
     let card = floating(NSRect(x: 0, y: 0, width: 340, height: 100))
     let text = NSTextField(wrappingLabelWithString: "")
@@ -107,6 +125,8 @@ final class App: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         menu.addItem(withTitle: "Pause / resume  ⌃⌥V", action: #selector(toggle), keyEquivalent: "")
         menu.addItem(withTitle: "Inspect: click to name  ⌃⌥I", action: #selector(toggleInspect), keyEquivalent: "")
+        menu.addItem(withTitle: "Look up a term…  ⌃⌥L", action: #selector(openLookup), keyEquivalent: "")
+        menu.addItem(withTitle: "Name the word under the pointer  ⌃⌥W", action: #selector(readWordMenu), keyEquivalent: "")
         menu.addItem(withTitle: "Copy request  ⌃⌥C", action: #selector(copyRequest), keyEquivalent: "")
         menu.addItem(withTitle: "Quit QuickVocab", action: #selector(NSApplication.terminate), keyEquivalent: "q")
         status.menu = menu
@@ -120,11 +140,13 @@ final class App: NSObject, NSApplicationDelegate {
             switch id.id {
             case 1: app.toggle()
             case 2: app.copyRequest()
-            default: app.toggleInspect()
+            case 3: app.toggleInspect()
+            case 4: app.openLookup()
+            default: app.readWord(at: NSEvent.mouseLocation, force: true)
             }
             return noErr
         }, 1, &spec, nil, nil)
-        for (i, key) in [kVK_ANSI_V, kVK_ANSI_C, kVK_ANSI_I].enumerated() {
+        for (i, key) in [kVK_ANSI_V, kVK_ANSI_C, kVK_ANSI_I, kVK_ANSI_L, kVK_ANSI_W].enumerated() {
             var ref: EventHotKeyRef?
             let err = RegisterEventHotKey(UInt32(key), UInt32(controlKey | optionKey),
                                           EventHotKeyID(signature: 0x51564F43, id: UInt32(i + 1)),
@@ -148,6 +170,94 @@ final class App: NSObject, NSApplicationDelegate {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(request, forType: .string)
         text.stringValue = "Copied ✓\n" + request
+    }
+
+    // MARK: Typed lookup: "what is the word for ...", any area.
+    lazy var lookupWindow: NSPanel = {
+        let p = KeyPanel(contentRect: NSRect(x: 0, y: 0, width: 460, height: 360),
+                         styleMask: [.titled, .closable, .fullSizeContentView, .utilityWindow], backing: .buffered, defer: false)
+        p.title = "QuickVocab"
+        p.level = .floating
+        p.hidesOnDeactivate = false
+        let field = NSSearchField(frame: NSRect(x: 12, y: 316, width: 436, height: 28))
+        field.placeholderString = "A word, or what it does: rate limit, hitbox, keeping a copy…"
+        field.delegate = self
+        results.frame = NSRect(x: 12, y: 12, width: 436, height: 290)
+        p.contentView?.addSubview(field)
+        p.contentView?.addSubview(results)
+        lookupField = field
+        return p
+    }()
+
+    @objc func openLookup() {
+        NSApp.activate(ignoringOtherApps: true)
+        lookupWindow.center()
+        lookupWindow.makeKeyAndOrderFront(nil)
+        lookupWindow.makeFirstResponder(lookupField)
+    }
+
+    func controlTextDidChange(_ n: Notification) {
+        let q = lookupField.stringValue
+        let hits = Array(search(q, concepts).prefix(4))
+        let ui = glossary.filter { $0.value[0].lowercased().contains(q.lowercased()) && q.count > 1 }.prefix(2).map { $0.value }
+        var out = hits.map { "\($0.term)  (\($0.area))\n\($0.what)\n“\($0.say)”" }
+        out += ui.map { "\($0[0])  (ui)\n“\($0[1])”" }
+        results.stringValue = q.isEmpty ? "" : out.isEmpty ? "Nothing yet for “\(q)”. Add it to glossary/concepts.json." : out.joined(separator: "\n\n")
+        request = hits.first?.say ?? request
+    }
+
+    // MARK: The word under the pointer, read on this Mac by Vision. For what the accessibility tree cannot see:
+    // games, terminals, canvas, images. Needs Screen Recording; nothing is saved or sent.
+    @objc func readWordMenu() { readWord(at: NSEvent.mouseLocation, force: true) }
+
+    func readWord(at mouse: NSPoint, force: Bool) {
+        guard CGPreflightScreenCaptureAccess() else {
+            if force { CGRequestScreenCaptureAccess() }
+            if force { show("Word lookup needs Screen Recording.\nAllow QuickVocab in System Settings → Privacy & Security → Screen Recording, then reopen it.", at: mouse) }
+            return
+        }
+        let top = NSScreen.screens[0].frame.maxY
+        let point = CGPoint(x: mouse.x, y: top - mouse.y)
+        Task {
+            guard let content = try? await SCShareableContent.current,
+                  let display = content.displays.first(where: { $0.frame.contains(point) }) else { return }
+            let box = CGRect(x: point.x - display.frame.minX - 200, y: point.y - display.frame.minY - 40, width: 400, height: 80)
+                .intersection(CGRect(origin: .zero, size: display.frame.size))
+            let cfg = SCStreamConfiguration()
+            cfg.sourceRect = box
+            cfg.width = Int(box.width * 2)
+            cfg.height = Int(box.height * 2)
+            cfg.showsCursor = false
+            let filter = SCContentFilter(display: display, excludingApplications: [], exceptingWindows: [])
+            guard let image = try? await SCScreenshotManager.captureImage(contentFilter: filter, configuration: cfg) else { return }
+            let req = VNRecognizeTextRequest()
+            req.recognitionLevel = .accurate
+            req.usesLanguageCorrection = false
+            try? VNImageRequestHandler(cgImage: image).perform([req])
+            let center = CGPoint(x: (point.x - display.frame.minX - box.minX) / box.width,
+                                 y: 1 - (point.y - display.frame.minY - box.minY) / box.height)
+            var best: (word: String, concept: Concept?, dist: CGFloat)?
+            for obs in req.results ?? [] {
+                guard let cand = obs.topCandidates(1).first else { continue }
+                var ws: [(String, CGRect)] = []
+                cand.string.enumerateSubstrings(in: cand.string.startIndex..., options: .byWords) { w, r, _, _ in
+                    if let w, let b = try? cand.boundingBox(for: r)?.boundingBox { ws.append((w, b)) }
+                }
+                for (i, (w, b)) in ws.enumerated() {
+                    let d = hypot(b.midX - center.x, b.midY - center.y) * (b.contains(center) ? 0 : 1) + (b.contains(center) ? 0 : 0.001)
+                    guard d < 0.15, best == nil || d < best!.dist else { continue }
+                    let pair = [i > 0 ? ws[i - 1].0 + " " + w : nil, i + 1 < ws.count ? w + " " + ws[i + 1].0 : nil].compactMap { $0 }
+                    best = (w, ([w] + pair).lazy.compactMap { findWord($0, concepts) }.first, d)
+                }
+            }
+            let found = best
+            await MainActor.run {
+                guard let best = found else { return self.show("No text under the pointer", at: mouse) }
+                guard let c = best.concept else { return self.show("“\(best.word)”\nNo entry yet.  ⌃⌥L to search, or add it to glossary/concepts.json", at: mouse) }
+                self.request = c.say
+                self.show("\(c.term)\n\(c.what)\n“\(c.say)”", at: mouse)
+            }
+        }
     }
 
     // MARK: Inspect mode. The screen stays visible and live; a click names the thing instead of activating it.
@@ -269,6 +379,7 @@ final class App: NSObject, NSApplicationDelegate {
         let i = pick(chain, glossary)
         let term = lookup(chain[i], glossary)
         request = term.say
+        if ["Container", "Window", "Page", "Image / icon"].contains(term.name) { readWord(at: mouse, force: false) }
         var path: [String] = []
         for n in chain[(i + 1)...].reversed() where n.role != "AXGroup" || !n.classes.isEmpty {
             let name = lookup(n, glossary).name

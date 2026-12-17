@@ -34,3 +34,30 @@ func pick(_ chain: [Node], _ g: Glossary) -> Int {
           !first.classes.contains(where: { g["class:" + (words($0).last ?? "")] != nil }) else { return 0 }
     return chain.indices.prefix(4).first { controls.contains(chain[$0].role) } ?? 0
 }
+
+// MARK: Concepts: words you can look up or hover over that no UI element names (backend, games, ...).
+struct Concept: Decodable { let term: String; let aka: [String]; let area: String; let what: String; let say: String }
+
+private func norm(_ s: String) -> String { s.lowercased().filter { $0.isLetter || $0.isNumber || $0 == "+" || $0 == "*" } }
+private func names(_ c: Concept) -> [String] { ([c.term] + c.aka).map(norm) }
+
+/// Exact term or alias, with a plural "s" forgiven. Used for the word under the pointer.
+func findWord(_ w: String, _ cs: [Concept]) -> Concept? {
+    let n = norm(w)
+    guard n.count > 1 else { return nil }
+    return cs.first { names($0).contains { $0 == n || $0 + "s" == n } }
+}
+
+/// Typed lookup: exact name beats prefix beats words inside the definition.
+func search(_ q: String, _ cs: [Concept]) -> [Concept] {
+    let n = norm(q)
+    guard !n.isEmpty else { return [] }
+    func score(_ c: Concept) -> Int {
+        let ns = names(c)
+        if ns.contains(n) { return 4 }
+        if ns.contains(where: { $0.hasPrefix(n) }) { return 3 }
+        if ns.contains(where: { $0.contains(n) }) { return 2 }
+        return norm(c.what).contains(n) || c.area.contains(n) ? 1 : 0
+    }
+    return cs.map { ($0, score($0)) }.filter { $0.1 > 0 }.sorted { $0.1 > $1.1 }.map { $0.0 }
+}

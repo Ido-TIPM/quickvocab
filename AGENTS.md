@@ -2,7 +2,7 @@
 
 | Task | Go to |
 |------|-------|
-| Add or fix a word | `glossary/terms.json` (keys: `role:`, `subrole:`, `class:`), then `./build.sh` |
+| Add or fix a word | `glossary/terms.json` (UI; keys: `role:`, `subrole:`, `class:`), or `glossary/concepts.json` (any area), then `./build.sh` |
 | Change how the app behaves | `app/CONTEXT.md` |
 | Windows version | `windows/CONTEXT.md` |
 | Make a vocabulary board or use the live app as an agent | `skills/quickvocab/SKILL.md` |
