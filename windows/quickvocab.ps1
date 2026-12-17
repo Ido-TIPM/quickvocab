@@ -5,7 +5,9 @@ $ErrorActionPreference = 'Stop'
 $path = Join-Path $PSScriptRoot '..\glossary\terms.json'
 $glossary = Get-Content -Raw -Encoding UTF8 $path | ConvertFrom-Json
 
-$concepts = @(Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '..\glossary\concepts.json') | ConvertFrom-Json)
+# Windows PowerShell 5.1 hands a JSON array over as ONE object; foreach unrolls it (found by CI: 1 concept instead of 99).
+$raw = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '..\glossary\concepts.json') | ConvertFrom-Json
+$concepts = @(foreach ($c in $raw) { $c })
 $stop = 'what','that','this','with','when','word','term','called','does','have','from','thing','make','like','your','about','which','where','there','their'
 function Get-Norm($s) { -join ($s.ToLower().ToCharArray() | Where-Object { [char]::IsLetterOrDigit($_) -or $_ -eq '+' -or $_ -eq '*' }) }
 # Typed lookup: exact name beats prefix beats words inside the definition; a question in plain words scores by shared words.
@@ -113,6 +115,7 @@ if ($SelfTest) {
   Check ((Select-Index @(@{Type='Text'}, @{Type='Button'})) -eq 1) 'control wins'
   Check ((Select-Index @(@{Type='Edit'}, @{Type='Button'})) -eq 0) 'field stays'
   $r = @(Search-Concepts 'agg')
+  Check ($concepts.Count -eq 99) "all 99 concepts load, got $($concepts.Count)"
   Check ($r.Count -gt 0 -and $r[0].term -eq 'Aggro') ('prefix search: got ' + $r.Count + ' results: ' + (($r | Select-Object -First 3 | ForEach-Object { $_.term }) -join ', ') + ' | concepts loaded: ' + $concepts.Count + ' | type ' + $concepts.GetType().Name)
   $asks = @{ 'limit how many requests one user can make' = 'Rate limiting'; 'keeping a copy of slow results' = 'Cache'
              'two things waiting on each other' = 'Deadlock'; 'enemy wants to attack me' = 'Aggro'
