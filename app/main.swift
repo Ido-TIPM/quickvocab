@@ -27,6 +27,22 @@ if CommandLine.arguments.contains("--selftest") {
     exit(0)
 }
 
+// `open QuickVocab.app --args --check out.txt` reports what the installed app itself can read.
+func check(to path: String) {
+    var lines = ["trusted: \(AXIsProcessTrusted())"]
+    if AXIsProcessTrusted() {
+        let screen = NSScreen.screens[0].frame
+        for (fx, fy) in [(0.02, 0.01), (0.5, 0.5), (0.25, 0.3), (0.75, 0.7), (0.5, 0.97)] {
+            var hit: AXUIElement?
+            let err = AXUIElementCopyElementAtPosition(AXUIElementCreateSystemWide(),
+                                                       Float(screen.width * fx), Float(screen.height * fy), &hit)
+            let found = hit.map { e -> String in let n = node(e); return "\(n.role) -> \(lookup(n, glossary).name)" }
+            lines.append("\(fx),\(fy): \(found ?? "error \(err.rawValue)")")
+        }
+    }
+    try? lines.joined(separator: "\n").write(toFile: path, atomically: true, encoding: .utf8)
+}
+
 // MARK: Accessibility reading. Never reads AXValue, so typed text and passwords are not touched.
 func attr(_ e: AXUIElement, _ name: String) -> CFTypeRef? {
     var v: CFTypeRef?
@@ -68,6 +84,9 @@ final class App: NSObject, NSApplicationDelegate {
     var on = true
     var request = ""
     var enabled = Set<pid_t>()
+    var inspecting = false, pinned = false
+    var tap: CFMachPort?
+    var frames: [NSPanel] = []
 
     func applicationDidFinishLaunching(_: Notification) {
         _ = AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary)
@@ -87,6 +106,7 @@ final class App: NSObject, NSApplicationDelegate {
         status.button?.title = "Aa"
         let menu = NSMenu()
         menu.addItem(withTitle: "Pause / resume  ⌃⌥V", action: #selector(toggle), keyEquivalent: "")
+        menu.addItem(withTitle: "Inspect: click to name  ⌃⌥I", action: #selector(toggleInspect), keyEquivalent: "")
         menu.addItem(withTitle: "Copy request  ⌃⌥C", action: #selector(copyRequest), keyEquivalent: "")
         menu.addItem(withTitle: "Quit QuickVocab", action: #selector(NSApplication.terminate), keyEquivalent: "q")
         status.menu = menu
@@ -97,10 +117,14 @@ final class App: NSObject, NSApplicationDelegate {
             GetEventParameter(event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID),
                               nil, MemoryLayout<EventHotKeyID>.size, nil, &id)
             let app = NSApp.delegate as! App
-            id.id == 1 ? app.toggle() : app.copyRequest()
+            switch id.id {
+            case 1: app.toggle()
+            case 2: app.copyRequest()
+            default: app.toggleInspect()
+            }
             return noErr
         }, 1, &spec, nil, nil)
-        for (i, key) in [kVK_ANSI_V, kVK_ANSI_C].enumerated() {
+        for (i, key) in [kVK_ANSI_V, kVK_ANSI_C, kVK_ANSI_I].enumerated() {
             var ref: EventHotKeyRef?
             let err = RegisterEventHotKey(UInt32(key), UInt32(controlKey | optionKey),
                                           EventHotKeyID(signature: 0x51564F43, id: UInt32(i + 1)),
@@ -113,6 +137,7 @@ final class App: NSObject, NSApplicationDelegate {
     func hide() { card.orderOut(nil); edges.forEach { $0.orderOut(nil) } }
 
     @objc func toggle() {
+        if inspecting { toggleInspect() }
         on.toggle()
         status.button?.title = on ? "Aa" : "Aa⏸"
         if !on { hide() }
@@ -123,6 +148,75 @@ final class App: NSObject, NSApplicationDelegate {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(request, forType: .string)
         text.stringValue = "Copied ✓\n" + request
+    }
+
+    // MARK: Inspect mode. The screen stays visible and live; a click names the thing instead of activating it.
+    @objc func toggleInspect() {
+        if inspecting { return stopInspecting() }
+        let types: [CGEventType] = [.leftMouseDown, .leftMouseUp, .keyDown]
+        let mask = types.reduce(CGEventMask(0)) { $0 | (1 << $1.rawValue) }
+        tap = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .headInsertEventTap, options: .defaultTap,
+                                eventsOfInterest: mask, callback: { _, type, event, _ in
+            (NSApp.delegate as! App).handle(type, event) ? nil : Unmanaged.passUnretained(event)
+        }, userInfo: nil)
+        guard let tap else {
+            show("Inspect mode needs the Accessibility permission", at: NSEvent.mouseLocation)
+            return
+        }
+        CFRunLoopAddSource(CFRunLoopGetMain(), CFMachPortCreateRunLoopSource(nil, tap, 0), .commonModes)
+        if !on { toggle() }
+        inspecting = true
+        status.button?.title = "Aa🔍"
+        frames = NSScreen.screens.flatMap { screen -> [NSPanel] in
+            let f = screen.visibleFrame
+            return [NSRect(x: f.minX, y: f.maxY - 3, width: f.width, height: 3),
+                    NSRect(x: f.minX, y: f.minY, width: f.width, height: 3),
+                    NSRect(x: f.minX, y: f.minY, width: 3, height: f.height),
+                    NSRect(x: f.maxX - 3, y: f.minY, width: 3, height: f.height)].map {
+                let p = floating($0)
+                p.backgroundColor = .systemOrange
+                p.orderFrontRegardless()
+                return p
+            }
+        }
+    }
+
+    func stopInspecting() {
+        if let tap { CFMachPortInvalidate(tap) }
+        tap = nil
+        inspecting = false
+        pinned = false
+        frames.forEach { $0.orderOut(nil) }
+        status.button?.title = "Aa"
+        lastRead = .distantPast
+    }
+
+    var swallowedDown = false
+
+    /// True means the event is ours and the app underneath never sees it.
+    func handle(_ type: CGEventType, _ event: CGEvent) -> Bool {
+        switch type {
+        case .tapDisabledByTimeout, .tapDisabledByUserInput:
+            if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
+        case .keyDown where event.getIntegerValueField(.keyboardEventKeycode) == Int64(kVK_Escape):
+            stopInspecting()
+            return true
+        case .leftMouseDown:
+            // Modified clicks and the menu bar pass through, so you can always get out or operate the app.
+            let mouse = NSEvent.mouseLocation
+            let inMenuBar = NSScreen.screens.contains { $0.frame.contains(mouse) && mouse.y >= $0.visibleFrame.maxY }
+            swallowedDown = !inMenuBar && event.flags.intersection([.maskCommand, .maskAlternate]).isEmpty
+            if swallowedDown {
+                // Read outside the tap callback: a slow app must not stall the system's clicks.
+                DispatchQueue.main.async { self.pinned = false; self.read(at: mouse); self.pinned = true }
+            }
+            return swallowedDown
+        case .leftMouseUp:
+            defer { swallowedDown = false }
+            return swallowedDown
+        default: break
+        }
+        return false
     }
 
     /// Chrome and Electron build their accessibility tree only when asked.
@@ -139,12 +233,16 @@ final class App: NSObject, NSApplicationDelegate {
     var lastMouse = NSPoint.zero, lastRead = Date.distantPast
 
     func tick() {
-        guard on else { return }
+        guard on, !pinned else { return }
         let mouse = NSEvent.mouseLocation
         // Re-read a still pointer twice a second: content can change under it.
         guard mouse != lastMouse || Date().timeIntervalSince(lastRead) > 0.5 else { return }
         lastMouse = mouse
         lastRead = Date()
+        read(at: mouse)
+    }
+
+    func read(at mouse: NSPoint) {
         guard AXIsProcessTrusted() else {
             show("Allow QuickVocab in System Settings → Privacy & Security → Accessibility", at: mouse)
             return
@@ -205,6 +303,11 @@ final class App: NSObject, NSApplicationDelegate {
         card.setFrame(NSRect(origin: o, size: NSSize(width: 340, height: h + 20)), display: true)
         card.orderFrontRegardless()
     }
+}
+
+if let i = CommandLine.arguments.firstIndex(of: "--check"), i + 1 < CommandLine.arguments.count {
+    check(to: CommandLine.arguments[i + 1])
+    exit(0)
 }
 
 let app = NSApplication.shared
