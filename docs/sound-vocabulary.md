@@ -2,6 +2,8 @@
 
 Look up one action at a time. For “combat feels clunky and all the swords sound alike,” start with **combat responsiveness** and **sound variation**. The [game guide](game-vocabulary.md) covers other combat and equipment terms. The [example questions](../tests/sound-queries.json) include informal descriptions and longer requests.
 
+For a hit that sounds late, gets cut off or disappears under music, compare [sound timing, visibility and multiplayer equipment](voice-vocabulary.md).
+
 ## Find the moment that feels wrong
 
 | What the player means | Term to try | What to check |

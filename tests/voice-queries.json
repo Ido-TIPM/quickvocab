@@ -1,0 +1,698 @@
+[
+ {
+  "query": "one attack sound cuts off the previous one",
+  "term": "Voice stealing"
+ },
+ {
+  "query": "the next sword swing cuts off the last sound",
+  "term": "Voice stealing"
+ },
+ {
+  "query": "the first sound stops when another one starts",
+  "term": "Voice stealing"
+ },
+ {
+  "query": "don't kill the old sound when a new one plays",
+  "term": "Voice stealing"
+ },
+ {
+  "query": "too many hit sounds playing at once",
+  "term": "Sound concurrency"
+ },
+ {
+  "query": "limit each player to two weapon sounds at once",
+  "term": "Sound concurrency"
+ },
+ {
+  "query": "all the attack sounds overlap",
+  "term": "Sound concurrency"
+ },
+ {
+  "query": "stop two copies of the same hit sound starting a few milliseconds apart",
+  "term": "Retrigger time"
+ },
+ {
+  "query": "always play the warning even when we run out of voices",
+  "term": "Audio priority"
+ },
+ {
+  "query": "keep the important sounds when a lot is going on",
+  "term": "Audio priority"
+ },
+ {
+  "query": "play the boss warning before less important sounds",
+  "term": "Audio priority"
+ },
+ {
+  "query": "the warning gets drowned out by the fighting",
+  "term": "Audio masking"
+ },
+ {
+  "query": "I can't hear the warning over the music",
+  "term": "Audio masking"
+ },
+ {
+  "query": "the sword sounds are getting buried in the mix",
+  "term": "Audio masking"
+ },
+ {
+  "query": "the weapon sounds are too loud compared to the voices",
+  "term": "Audio mix"
+ },
+ {
+  "query": "make the footsteps louder and the music quieter",
+  "term": "Audio mix"
+ },
+ {
+  "query": "turn down the music whenever someone talks",
+  "term": "Ducking"
+ },
+ {
+  "query": "lower the other sounds while the warning plays",
+  "term": "Ducking"
+ },
+ {
+  "query": "let the inaudible loop keep its place so it comes back in sync",
+  "term": "Audio virtualization"
+ },
+ {
+  "query": "why does the sound disappear when I back away",
+  "term": "Sound attenuation"
+ },
+ {
+  "query": "enemy sounds muffled behind walls",
+  "term": "Audio occlusion"
+ },
+ {
+  "query": "show a visual cue for sounds I can't hear",
+  "term": "Visual sound cues"
+ },
+ {
+  "query": "I can't hear the attack warning at all",
+  "term": "Audibility"
+ },
+ {
+  "query": "fade out the old sound instead of cutting it off",
+  "term": "Voice steal release time"
+ },
+ {
+  "query": "a tree blocks my view of the fight",
+  "term": "Occlusion"
+ },
+ {
+  "query": "a wall hides my character",
+  "term": "Occlusion"
+ },
+ {
+  "query": "my player disappears behind a pillar",
+  "term": "Occlusion"
+ },
+ {
+  "query": "the camera goes through the wall",
+  "term": "Camera collision"
+ },
+ {
+  "query": "the camera clips into the ceiling",
+  "term": "Camera collision"
+ },
+ {
+  "query": "make walls transparent when they hide the player",
+  "term": "Occluder fading"
+ },
+ {
+  "query": "fade trees that get between the camera and my character",
+  "term": "Occluder fading"
+ },
+ {
+  "query": "icons above my character are hiding enemies",
+  "term": "HUD occlusion"
+ },
+ {
+  "query": "don't draw objects hidden behind walls",
+  "term": "Occlusion culling"
+ },
+ {
+  "query": "keep both of us in view when we move apart",
+  "term": "Shared camera"
+ },
+ {
+  "query": "swap the arms and legs on the character model",
+  "term": "Modular character"
+ },
+ {
+  "query": "change the helmet without replacing the whole character",
+  "term": "Modular character"
+ },
+ {
+  "query": "let me pick how my character looks",
+  "term": "Modular character"
+ },
+ {
+  "query": "show the armor I put on my character",
+  "term": "Equipment visualization"
+ },
+ {
+  "query": "the gear I equip should show up on my body",
+  "term": "Equipment visualization"
+ },
+ {
+  "query": "everyone should see what I'm wearing",
+  "term": "Equipment replication"
+ },
+ {
+  "query": "when I change outfits my teammates still see the old one",
+  "term": "Equipment replication"
+ },
+ {
+  "query": "the other player should see my new armor too",
+  "term": "Equipment replication"
+ },
+ {
+  "query": "only send the contents of my bag to me",
+  "term": "Owner-only replication"
+ },
+ {
+  "query": "other players shouldn't get a copy of my inventory",
+  "term": "Owner-only replication"
+ },
+ {
+  "query": "my inventory should stay private",
+  "term": "Owner-only replication"
+ },
+ {
+  "query": "give each player a separate inventory",
+  "term": "Personal inventory"
+ },
+ {
+  "query": "my teammate and I need our own bags",
+  "term": "Personal inventory"
+ },
+ {
+  "query": "my teammate's score shouldn't replace mine",
+  "term": "Player state"
+ },
+ {
+  "query": "only show the button when I'm signed in",
+  "term": "Conditional rendering"
+ },
+ {
+  "query": "show a different message if the cart is empty",
+  "term": "Conditional rendering"
+ },
+ {
+  "query": "stop polling while I'm looking at a different tab",
+  "term": "Page Visibility API"
+ },
+ {
+  "query": "pause the video when I switch tabs",
+  "term": "Page Visibility API"
+ },
+ {
+  "query": "tell me when this card scrolls into view",
+  "term": "IntersectionObserver"
+ },
+ {
+  "query": "only load images once they enter the viewport",
+  "term": "IntersectionObserver"
+ },
+ {
+  "query": "keep what I typed when I switch tabs in this form",
+  "term": "State preservation"
+ },
+ {
+  "query": "remember the draft while this panel is hidden",
+  "term": "State preservation"
+ },
+ {
+  "query": "reset the form when I switch to a different customer",
+  "term": "State reset"
+ },
+ {
+  "query": "keep two sibling components in sync",
+  "term": "Lifting state"
+ },
+ {
+  "query": "let both panels share the same selection",
+  "term": "Lifting state"
+ },
+ {
+  "query": "one place for shared app data so different screens agree",
+  "term": "State store"
+ },
+ {
+  "query": "calculate the total instead of saving a second copy",
+  "term": "Derived state"
+ },
+ {
+  "query": "my timer uses an old value of the counter",
+  "term": "Stale closure"
+ },
+ {
+  "query": "the callback still sees the previous state",
+  "term": "Stale closure"
+ },
+ {
+  "query": "three increments only increase my counter by one",
+  "term": "Updater function"
+ },
+ {
+  "query": "workers spend most of their time waiting on a lock",
+  "term": "Lock contention"
+ },
+ {
+  "query": "everyone is fighting over the same database row",
+  "term": "Lock contention"
+ },
+ {
+  "query": "two jobs compete for the same resources",
+  "term": "Resource contention"
+ },
+ {
+  "query": "one process slows down another by hogging the disk",
+  "term": "Resource contention"
+ },
+ {
+  "query": "requests are stuck waiting for a free database connection",
+  "term": "Connection pool exhaustion"
+ },
+ {
+  "query": "we ran out of database connections in the pool",
+  "term": "Connection pool exhaustion"
+ },
+ {
+  "query": "the server slows down because all worker threads are blocked",
+  "term": "Thread pool starvation"
+ },
+ {
+  "query": "the low priority job never gets to run",
+  "term": "Starvation"
+ },
+ {
+  "query": "two workers are waiting on each other forever",
+  "term": "Deadlock"
+ },
+ {
+  "query": "one slow job holds up everything behind it in line",
+  "term": "Head-of-line blocking"
+ },
+ {
+  "query": "slow the sender down when the workers can't keep up",
+  "term": "Backpressure"
+ },
+ {
+  "query": "only process ten requests at once",
+  "term": "Concurrency limit"
+ },
+ {
+  "query": "the model takes forever to start replying",
+  "term": "Time to first token"
+ },
+ {
+  "query": "how long before the model starts writing",
+  "term": "Time to first token"
+ },
+ {
+  "query": "the model pauses between words",
+  "term": "Inter-token latency"
+ },
+ {
+  "query": "long gaps between generated tokens",
+  "term": "Inter-token latency"
+ },
+ {
+  "query": "how long does it take to get the whole answer",
+  "term": "End-to-end latency"
+ },
+ {
+  "query": "how many tokens can the model generate per second",
+  "term": "Output token throughput"
+ },
+ {
+  "query": "display the answer as the model writes it",
+  "term": "Response streaming"
+ },
+ {
+  "query": "how do we know if the model got better",
+  "term": "Model evaluation"
+ },
+ {
+  "query": "pick the better of two replies to the same prompt",
+  "term": "Pairwise evaluation"
+ },
+ {
+  "query": "give the grader rules for scoring model answers",
+  "term": "Evaluation rubric"
+ },
+ {
+  "query": "run the same set of questions against both models",
+  "term": "Evaluation dataset"
+ },
+ {
+  "query": "the model got to see the answer in one of the inputs",
+  "term": "Data leakage"
+ },
+ {
+  "query": "we scaled all the rows before the train test split",
+  "term": "Data leakage"
+ },
+ {
+  "query": "the model saw the benchmark questions during training",
+  "term": "Benchmark contamination"
+ },
+ {
+  "query": "test questions were in the training set",
+  "term": "Benchmark contamination"
+ },
+ {
+  "query": "don't put the same user in both train and test",
+  "term": "Grouped split"
+ },
+ {
+  "query": "train on the past and test on the future",
+  "term": "Time series split"
+ },
+ {
+  "query": "features are computed differently in production",
+  "term": "Training-serving skew"
+ },
+ {
+  "query": "when two enemies surround me my pet makes space",
+  "term": "Peel"
+ },
+ {
+  "query": "let my companion push attackers away when I get cornered",
+  "term": "Peel"
+ },
+ {
+  "query": "hitting an opponent sends them flying backward",
+  "term": "Knockback"
+ },
+ {
+  "query": "the clash makes the warning hard to hear",
+  "term": "Audio masking"
+ },
+ {
+  "query": "how long should the replaced voice fade before it stops",
+  "term": "Voice steal release time"
+ },
+ {
+  "query": "move the camera so scenery doesn't block the hero",
+  "term": "Camera deocclusion"
+ },
+ {
+  "query": "reposition the camera when a wall gets in the way",
+  "term": "Camera deocclusion"
+ },
+ {
+  "query": "nearby players should get updates but distant ones should not",
+  "term": "Network relevancy"
+ },
+ {
+  "query": "hide this button but keep the space",
+  "term": "CSS visibility"
+ },
+ {
+  "query": "hide the banner without leaving a gap",
+  "term": "display: none"
+ },
+ {
+  "query": "keep the label for screen readers only",
+  "term": "Visually hidden"
+ },
+ {
+  "query": "clear the draft when I change recipients",
+  "term": "State reset"
+ },
+ {
+  "query": "one customer slows the app down for everyone else",
+  "term": "Noisy neighbor"
+ },
+ {
+  "query": "can a service reuse the same database connections across requests",
+  "term": "Connection pool"
+ },
+ {
+  "query": "preview an arm before choosing it",
+  "term": "Equipment preview"
+ },
+ {
+  "query": "my second strike cuts off the sound from the first one",
+  "term": "Voice stealing"
+ },
+ {
+  "query": "everyone should see my equipped organs but keep my spare parts private",
+  "term": "Equipment replication"
+ },
+ {
+  "query": "the other players can see what I'm wearing but not everything in my bag",
+  "term": "Owner-only replication"
+ },
+ {
+  "query": "don't send unspent coins and spare parts to everyone",
+  "term": "Owner-only replication"
+ },
+ {
+  "query": "show the organs I've fitted on the body during combat",
+  "term": "Equipment visualization"
+ },
+ {
+  "query": "stop all the sword sound effects from overlapping",
+  "term": "Sound concurrency"
+ },
+ {
+  "query": "don't play the same sound twice in 20 milliseconds",
+  "term": "Retrigger time"
+ },
+ {
+  "query": "show that my companion activated even if sound is off",
+  "term": "Visual sound cues"
+ },
+ {
+  "query": "if I'm surrounded my pet pushes enemies away",
+  "term": "Peel"
+ },
+ {
+  "query": "when the camera is behind a wall move it so I can see",
+  "term": "Camera deocclusion"
+ },
+ {
+  "query": "time between a quick hit and its sound",
+  "term": "Audio latency"
+ },
+ {
+  "query": "make sure I can hear a hit over the music",
+  "term": "Audio masking"
+ },
+ {
+  "query": "verify the recording has the blade clash and shield at once",
+  "term": "Sound concurrency"
+ },
+ {
+  "query": "the sword impact sound plays late",
+  "term": "Audio latency"
+ },
+ {
+  "query": "my attack sounds are delayed",
+  "term": "Audio latency"
+ },
+ {
+  "query": "there's a delay before I hear the shot",
+  "term": "Audio latency"
+ },
+ {
+  "query": "the picture and sound don't line up in the recording",
+  "term": "Audio sync"
+ },
+ {
+  "query": "move the audio in the capture forward by 50 ms",
+  "term": "Sync offset"
+ },
+ {
+  "query": "sounds are in time at first but further behind by the end",
+  "term": "Audio drift"
+ },
+ {
+  "query": "both the blade and shield should be audible at the same time",
+  "term": "Sound concurrency"
+ },
+ {
+  "query": "combine a metallic clang and a heavy thud for one strike",
+  "term": "Sound layering"
+ },
+ {
+  "query": "I want the hits louder in the mix",
+  "term": "Audio mix"
+ },
+ {
+  "query": "automatically lower the music for the attack sound",
+  "term": "Ducking"
+ },
+ {
+  "query": "the music is covering up the clang",
+  "term": "Audio masking"
+ },
+ {
+  "query": "my next hit cuts the previous clang short",
+  "term": "Voice stealing"
+ },
+ {
+  "query": "sync outfits across screens when a new player joins",
+  "term": "Network replication"
+ },
+ {
+  "query": "which sounds should play first when there are no free voices",
+  "term": "Audio priority"
+ },
+ {
+  "query": "keep silent sounds in sync until I can hear them again",
+  "term": "Audio virtualization"
+ },
+ {
+  "query": "when a couple of guards crowd me give my pet a way to get them off me",
+  "term": "Peel"
+ },
+ {
+  "query": "show what I'm wearing on the actual character",
+  "term": "Equipment visualization"
+ },
+ {
+  "query": "my friends don't see my outfit change on their screens",
+  "term": "Equipment replication"
+ },
+ {
+  "query": "keep every player's bag separate",
+  "term": "Personal inventory"
+ },
+ {
+  "query": "notify me as each product enters the screen",
+  "term": "IntersectionObserver"
+ },
+ {
+  "query": "only render an admin link if I'm an admin",
+  "term": "Conditional rendering"
+ },
+ {
+  "query": "I want my half written reply there when I reopen the panel",
+  "term": "State preservation"
+ },
+ {
+  "query": "wipe this form whenever a different user is selected",
+  "term": "State reset"
+ },
+ {
+  "query": "one slow request delays all the others lined up after it",
+  "term": "Head-of-line blocking"
+ },
+ {
+  "query": "how long until the AI begins its reply",
+  "term": "Time to first token"
+ },
+ {
+  "query": "show the response piece by piece as it's generated",
+  "term": "Response streaming"
+ },
+ {
+  "query": "how should we assign points to each answer",
+  "term": "Evaluation rubric"
+ },
+ {
+  "query": "we fit our scaler on the test data too",
+  "term": "Data leakage"
+ },
+ {
+  "query": "keep every customer's rows together when splitting the data",
+  "term": "Grouped split"
+ },
+ {
+  "query": "keep dialogue audible ahead of other effects when voices run out",
+  "term": "Audio priority"
+ },
+ {
+  "query": "can the ambient loop run silently until we're closer",
+  "term": "Audio virtualization"
+ },
+ {
+  "query": "there's a lag from hitting something to hearing the sound",
+  "term": "Audio latency"
+ },
+ {
+  "query": "make a pillar transparent if it hides my character",
+  "term": "Occluder fading"
+ },
+ {
+  "query": "move the camera to get a clear shot around the trees",
+  "term": "Camera deocclusion"
+ },
+ {
+  "query": "only send bag contents to the owning client",
+  "term": "Owner-only replication"
+ },
+ {
+  "query": "can each of us carry items in our own backpack",
+  "term": "Personal inventory"
+ },
+ {
+  "query": "tell me when these photos are inside the viewport",
+  "term": "IntersectionObserver"
+ },
+ {
+  "query": "everyone is waiting on a single lock",
+  "term": "Lock contention"
+ },
+ {
+  "query": "compare the number of tokens we deliver each second",
+  "term": "Output token throughput"
+ },
+ {
+  "query": "some benchmark examples already appear in the training data",
+  "term": "Benchmark contamination"
+ },
+ {
+  "query": "1 coins should say 1 coin",
+  "term": "Pluralization"
+ },
+ {
+  "query": "my wallet says 1 coins",
+  "term": "Pluralization"
+ },
+ {
+  "query": "say one coin not one coins",
+  "term": "Pluralization"
+ },
+ {
+  "query": "change singular and plural depending on the number",
+  "term": "Pluralization"
+ },
+ {
+  "query": "plural rules for item counts",
+  "term": "Pluralization"
+ },
+ {
+  "query": "use the singular form for 1",
+  "term": "Pluralization"
+ },
+ {
+  "query": "real metal sounds keep getting cut off",
+  "term": "Voice stealing"
+ },
+ {
+  "query": "the sword clang gets cut off at the next parry",
+  "term": "Voice stealing"
+ },
+ {
+  "query": "the new sound interrupts the old one",
+  "term": "Voice stealing"
+ },
+ {
+  "query": "I want to fight a pit champion with a broken spar",
+  "term": "Improvised weapon"
+ },
+ {
+  "query": "let me fight using a chair as a weapon",
+  "term": "Improvised weapon"
+ },
+ {
+  "query": "could my character turn junk into a weapon",
+  "term": "Improvised weapon"
+ }
+]

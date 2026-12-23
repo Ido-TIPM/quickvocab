@@ -1210,7 +1210,10 @@
    "send them flying backwards",
    "push nearby enemies back",
    "send monsters skidding backwards",
-   "knock foes away from the player"
+   "knock foes away from the player",
+   "send the opponent flying",
+   "sends them flying backward",
+   "pet shoves enemies away to make space"
   ],
   "area": "gaming",
   "what": "How far and in what direction a hit pushes a character.",
@@ -1507,7 +1510,11 @@
    "body covers",
    "standing right on",
    "hide the loot",
-   "underneath my character"
+   "underneath my character",
+   "scenery blocks",
+   "tree blocks my view",
+   "wall hides",
+   "blocking my view"
   ],
   "area": "gaming",
   "what": "Something nearer the camera hides an important object.",
@@ -5156,7 +5163,9 @@
   "term": "Camera collision",
   "aka": [
    "camera clipping",
-   "camera through walls"
+   "camera through walls",
+   "camera clips into",
+   "camera inside a wall"
   ],
   "area": "gaming",
   "what": "Stopping the camera from going through walls and other solid scenery.",
@@ -5617,7 +5626,10 @@
    "character customization",
    "replacement part",
    "swap pieces on the character model",
-   "visible body parts"
+   "visible body parts",
+   "pick how my character looks",
+   "swap helmets",
+   "swap the arms and legs"
   ],
   "area": "gaming",
   "what": "A character assembled from interchangeable pieces such as heads, armor and clothing.",
@@ -7431,7 +7443,11 @@
    "distant enemies quieter",
    "quieter with distance",
    "quieter as I move away",
-   "far away enemies"
+   "far away enemies",
+   "sound disappears as I move away",
+   "sound fades with distance",
+   "quieter far away",
+   "sound fades as I back away"
   ],
   "area": "gaming",
   "what": "How sound level decreases as the listener moves farther from its source.",
@@ -7492,7 +7508,13 @@
    "effects up",
    "music is too loud",
    "balance music and effects",
-   "relative volume"
+   "relative volume",
+   "sounds are too loud",
+   "balance voices and effects",
+   "footsteps louder",
+   "music quieter",
+   "louder in the mix",
+   "hits over music"
   ],
   "area": "gaming",
   "what": "The balance of volume, placement and processing across sounds.",
@@ -7519,7 +7541,11 @@
   "term": "Ducking",
   "aka": [
    "audio ducking",
-   "sidechain ducking"
+   "sidechain ducking",
+   "dip the music as the narrator speaks",
+   "music dips when a character talks",
+   "lower sounds for a warning",
+   "dip the music to hear the hit"
   ],
   "area": "gaming",
   "what": "Lowering one sound automatically to let another sound through.",
@@ -7627,7 +7653,14 @@
    "clashing sounds",
    "playing on top of one another",
    "simultaneous clangs",
-   "how many sounds at once"
+   "how many sounds at once",
+   "sounds overlap",
+   "sounds playing at once",
+   "per owner sound limit",
+   "sound effects from overlapping",
+   "blade and shield sounds at once",
+   "audible at the same time",
+   "overlap the previous attack sound"
   ],
   "area": "gaming",
   "what": "How many sound instances can play at the same time and which ones get priority.",
@@ -7637,7 +7670,19 @@
   "term": "Voice stealing",
   "aka": [
    "voice priority",
-   "replace quiet sounds"
+   "replace quiet sounds",
+   "sound cuts off",
+   "cuts off the previous sound",
+   "cuts off the last sound",
+   "cuts off the sound",
+   "first sound stops",
+   "cuts a clang short",
+   "replace the oldest sound",
+   "kill the old sound",
+   "sounds keep getting cut off",
+   "sounds get cut off",
+   "clang gets cut off",
+   "new sound interrupts the old one"
   ],
   "area": "gaming",
   "what": "Stopping or replacing an active sound to make room when playback slots run out.",
@@ -8567,7 +8612,10 @@
    "visual audio cues",
    "visible warning",
    "attack I can't hear",
-   "see where sounds come from"
+   "see where sounds come from",
+   "visual cue for sounds",
+   "show sounds on screen",
+   "even if sound is off"
   ],
   "area": "gaming",
   "what": "Visual indicators that convey important events normally heard in the game.",
@@ -8837,7 +8885,8 @@
    "keep both screens updated",
    "sync chest and door states",
    "every player sees the same door open",
-   "same on both screens"
+   "same on both screens",
+   "sync outfits across screens"
   ],
   "area": "gaming",
   "what": "Keeping copies of game objects and their state updated across connected machines.",
@@ -8847,7 +8896,10 @@
   "term": "Network relevancy",
   "aka": [
    "interest management",
-   "area of interest"
+   "area of interest",
+   "updates for nearby players",
+   "skip distant players",
+   "nearby players get updates"
   ],
   "area": "gaming",
   "what": "Rules deciding which updates matter enough to send to each player.",
@@ -9396,7 +9448,9 @@
  {
   "term": "Occlusion culling",
   "aka": [
-   "hidden object culling"
+   "hidden object culling",
+   "objects hidden behind walls",
+   "skip drawing hidden objects"
   ],
   "area": "gaming",
   "what": "Skipping objects hidden from view by other geometry.",
@@ -12739,7 +12793,8 @@
   "aka": [
    "sr only",
    "screen reader only",
-   "hidden label"
+   "hidden label",
+   "for screen readers only"
   ],
   "area": "accessibility",
   "what": "Content hidden from sight while still available to assistive tools.",
@@ -14583,7 +14638,13 @@
   "aka": [
    "intersection observer API",
    "element in view",
-   "viewport intersection"
+   "viewport intersection",
+   "scrolls into view",
+   "enter the viewport",
+   "comes into view",
+   "enters the screen",
+   "element enters the viewport",
+   "inside the viewport"
   ],
   "area": "frontend",
   "what": "An API that reports how much an element overlaps a viewport or root.",
@@ -14846,7 +14907,10 @@
   "term": "Lifting state",
   "aka": [
    "lift state up",
-   "shared parent state"
+   "shared parent state",
+   "share the same selection",
+   "two sibling components",
+   "move state to the parent"
   ],
   "area": "frontend",
   "what": "Putting shared data in a parent to keep sibling components in sync.",
@@ -15449,7 +15513,13 @@
   "aka": [
    "streaming response",
    "send the answer as it arrives",
-   "answer as it arrives"
+   "answer as it arrives",
+   "display the answer as it arrives",
+   "show an answer as it is written",
+   "stream the answer",
+   "partial answer",
+   "stream as it is generated",
+   "response piece by piece"
   ],
   "area": "api",
   "what": "Sending parts of a result as they become ready, before the whole reply is done.",
@@ -16774,7 +16844,8 @@
   "term": "Connection pool",
   "aka": [
    "connection pooling",
-   "reuse database connections"
+   "reuse database connections",
+   "reuse the same database connections"
   ],
   "area": "database",
   "what": "A managed set of connections shared across operations to avoid opening new ones.",
@@ -19252,7 +19323,11 @@
   "term": "Lock contention",
   "aka": [
    "threads waiting for the same lock",
-   "blocked by another worker"
+   "blocked by another worker",
+   "waiting on a lock",
+   "same database row",
+   "competing for a lock",
+   "waiting on a single lock"
   ],
   "area": "performance",
   "what": "A slowdown when several threads compete for access to the same locked resource.",
@@ -20356,7 +20431,8 @@
   "term": "Starvation",
   "aka": [
    "task starvation",
-   "worker never gets a turn"
+   "worker never gets a turn",
+   "low priority job never gets to run"
   ],
   "area": "engineering",
   "what": "A task waits indefinitely because other work keeps getting priority or resources.",
@@ -20558,7 +20634,12 @@
    "model sees answers during training",
    "test data affects training",
    "answer hidden in the inputs",
-   "future data in training"
+   "future data in training",
+   "scaled all the rows before",
+   "preprocessing before the split",
+   "test data used to fit",
+   "fit the scaler on test data",
+   "test set influences feature selection"
   ],
   "area": "ai",
   "what": "Information unavailable at prediction time improperly influences training or evaluation.",
@@ -21190,7 +21271,10 @@
    "eval set",
    "reference examples for judging model quality",
    "test prompts and expected answers",
-   "fixed set for comparing models"
+   "fixed set for comparing models",
+   "same set of questions",
+   "fixed test prompts",
+   "questions for comparing models"
   ],
   "area": "ai",
   "what": "A collection of representative cases used to measure a system's performance.",
@@ -21203,7 +21287,10 @@
    "measure AI answer quality",
    "test the model's answers",
    "compare model quality",
-   "check AI responses"
+   "check AI responses",
+   "model got better",
+   "model improved",
+   "evaluate answer quality"
   ],
   "area": "ai",
   "what": "Testing model outputs against selected tasks, metrics and human judgments.",
@@ -22432,7 +22519,11 @@
    "audio video synchronization",
    "lip movements out of sync",
    "voice doesn't line up",
-   "words don't match the lips"
+   "words don't match the lips",
+   "picture and sound",
+   "sound and video don't line up",
+   "match sound to picture",
+   "match the sound to the hit"
   ],
   "area": "media",
   "what": "How closely the sound in a recording lines up with the corresponding action in the picture.",
@@ -23210,7 +23301,9 @@
    "active effects",
    "per player bonuses",
    "right player",
-   "my buffs back"
+   "my buffs back",
+   "teammate's score",
+   "individual player scores"
   ],
   "area": "gaming",
   "what": "Information attached to an individual participant, such as score, team or lives remaining.",
@@ -23616,7 +23709,9 @@
    "preview outfit",
    "how this looks on my character",
    "appearance preview",
-   "try it before buying"
+   "try it before buying",
+   "preview an arm",
+   "see it before equipping"
   ],
   "area": "gaming",
   "what": "A view of how gear looks on a character before buying or equipping it.",
@@ -24411,7 +24506,13 @@
    "separate bags",
    "equipment separate",
    "opening theirs",
-   "touch my inventory"
+   "touch my inventory",
+   "separate inventory",
+   "own bags",
+   "separate inventories",
+   "player's bag",
+   "keep bags separate",
+   "own backpack"
   ],
   "area": "gaming",
   "what": "An inventory belonging to one player or character, separate from shared storage.",
@@ -25552,7 +25653,11 @@
    "tab is in the background",
    "switch to another tab",
    "tab is hidden",
-   "page is hidden"
+   "page is hidden",
+   "switch tabs",
+   "different browser tab",
+   "stop polling in the background",
+   "tab goes into the background"
   ],
   "area": "frontend",
   "what": "A way for a page to tell when it becomes hidden or visible, such as when someone switches tabs.",
@@ -25833,7 +25938,10 @@
    "jobs to run at the same time",
    "parallel job limit",
    "operations in flight",
-   "how many jobs can run together"
+   "how many jobs can run together",
+   "process requests in parallel",
+   "maximum simultaneous requests",
+   "requests in progress"
   ],
   "area": "backend",
   "what": "A cap on the amount of work in progress at once. A slot becomes free when one operation finishes.",
@@ -26511,7 +26619,12 @@
    "grouped cross validation",
    "group k fold",
    "split by customer",
-   "records from one person"
+   "records from one person",
+   "same user in both",
+   "split records by user",
+   "keep a customer's rows in one partition",
+   "keep related rows together",
+   "group records when splitting the data"
   ],
   "area": "ai",
   "what": "A split that keeps related observations in the same partition so the same group cannot appear in training and evaluation.",
@@ -27007,7 +27120,14 @@
    "wait for the first word",
    "starts answering",
    "first word of a reply",
-   "AI sends its first word"
+   "AI sends its first word",
+   "model starts writing",
+   "start replying",
+   "starts generating",
+   "before the first word appears",
+   "AI begins replying",
+   "start of a reply",
+   "time until the reply starts"
   ],
   "area": "ai",
   "what": "The elapsed time from sending a generation request to receiving the first output token at the chosen measurement point.",
@@ -28875,7 +28995,14 @@
    "lost in the mix",
    "disappear in the music",
    "music drowns out",
-   "music overpowers"
+   "music overpowers",
+   "drowned out",
+   "hear the warning over",
+   "buried in the mix",
+   "hard to hear over",
+   "warning hard to hear",
+   "over the music",
+   "music is covering up"
   ],
   "area": "media",
   "what": "One sound makes another harder to hear, often because their energy overlaps in frequency and time.",
@@ -28893,7 +29020,10 @@
    "duplicate impact sounds",
    "second impact sound",
    "duplicate hit sounds",
-   "sound triggers too quickly"
+   "sound triggers too quickly",
+   "sound twice in a few milliseconds",
+   "sound triggers milliseconds apart",
+   "a few milliseconds apart"
   ],
   "area": "gaming",
   "what": "The minimum delay before a repeated sound is allowed to start again under a playback rule.",
@@ -28905,7 +29035,13 @@
    "sound priority",
    "prioritize important sounds",
    "playback priority",
-   "sounds compete"
+   "sounds compete",
+   "keep the important sounds",
+   "less important sounds",
+   "run out of voices",
+   "which sounds play first",
+   "keep dialogue audible",
+   "voices run out"
   ],
   "area": "gaming",
   "what": "The relative importance of a sound when the engine must choose which voices to play or keep audible.",
@@ -28917,7 +29053,13 @@
    "virtual voice",
    "virtualized sound",
    "inaudible looping sound",
-   "keep playing silently"
+   "keep playing silently",
+   "inaudible loop",
+   "continue silently",
+   "inaudible but still in sync",
+   "keep silent sounds in sync",
+   "silent playback",
+   "loop runs silently"
   ],
   "area": "gaming",
   "what": "A playback state in which a voice can be represented without being actively mixed. The engine's policy determines how it resumes.",
@@ -29542,7 +29684,13 @@
    "pet that steps in",
    "protect a teammate from attackers",
    "give my friend room to escape",
-   "save an ally by knocking enemies away"
+   "save an ally by knocking enemies away",
+   "enemies surround me",
+   "pet makes space",
+   "push attackers away",
+   "pet pushes enemies away",
+   "get them off me",
+   "space when enemies crowd me"
   ],
   "area": "gaming",
   "what": "Protecting a teammate by interfering with the enemies pursuing them. A companion can do this for the player by knocking attackers back or slowing them.",
@@ -29566,5 +29714,380 @@
   "area": "gaming",
   "what": "A temporary effect that makes a character flee from a threat. Their own movement carries them away. Knockback uses an external force.",
   "say": "Make the nearest monsters turn and run away from the lamp for two seconds. Keep bosses immune and check that a fleeing creature stops at the edge."
+ },
+ {
+  "term": "Audibility",
+  "aka": [
+   "effective sound level",
+   "can't hear the attack",
+   "can't hear the cue",
+   "barely audible",
+   "sound is too quiet",
+   "warning is inaudible"
+  ],
+  "area": "gaming",
+  "what": "Whether a sound reaches a level a listener can hear in context. An audio profiler may estimate this from the effective level after distance and mixer adjustments.",
+  "say": "Check the attack warning at the player's position. Listen in isolation and again with all effects playing."
+ },
+ {
+  "term": "Voice steal release time",
+  "aka": [
+   "voice stealing fade",
+   "stolen voice fade",
+   "fade out the old sound",
+   "replaced voice fade"
+  ],
+  "area": "gaming",
+  "what": "The fade duration used when a new sound displaces an active voice at a playback limit.",
+  "say": "Fade the previous attack sound when a new hit cuts it short. Listen for clicks at the handoff."
+ },
+ {
+  "term": "Camera deocclusion",
+  "aka": [
+   "camera deoccluder",
+   "reposition the camera",
+   "camera moves to avoid obstacles",
+   "keep the player in sight",
+   "move around scenery"
+  ],
+  "area": "gaming",
+  "what": "Adjusting a camera's position to restore a clear view of a target when an obstacle comes between them.",
+  "say": "If the camera gets stuck behind a wall, move it to keep the hero in view. Return to the original angle once the trees clear."
+ },
+ {
+  "term": "Occluder fading",
+  "aka": [
+   "fade obstructing objects",
+   "occlusion fade",
+   "make walls transparent",
+   "fade trees",
+   "fade out the wall",
+   "see through foreground objects",
+   "transparent foreground",
+   "turn scenery transparent"
+  ],
+  "area": "gaming",
+  "what": "Making an obstacle more transparent when it hides the target character from the camera. Its appearance returns to normal when the view clears.",
+  "say": "Fade trees or a pillar between the camera and the player. Verify the obstacle still blocks movement."
+ },
+ {
+  "term": "Equipment visualization",
+  "aka": [
+   "visible equipment",
+   "visible gear",
+   "show the armor",
+   "show up on my body",
+   "fitted on the body",
+   "on the actual character",
+   "armor on the model"
+  ],
+  "area": "gaming",
+  "what": "Showing equipped gear on the character in the game world, such as a helmet on the head or a weapon in the hand.",
+  "say": "Show the armor I equip on the character during combat. Remove its model as soon as I take it off."
+ },
+ {
+  "term": "Equipment replication",
+  "aka": [
+   "replicated equipment",
+   "sync outfit changes",
+   "sync appearance",
+   "see my new armor",
+   "see what I'm wearing",
+   "see my equipped organs",
+   "see my outfit change",
+   "sync equipment across screens"
+  ],
+  "area": "gaming",
+  "what": "Keeping a character's equipped items or visible attachments in sync for other players. Everyone can see what the character is wearing without seeing the full inventory.",
+  "say": "When I change outfits, teammates and late joiners should see my new armor. Check for old helmets or missing parts."
+ },
+ {
+  "term": "Owner-only replication",
+  "aka": [
+   "COND_OwnerOnly",
+   "private inventory",
+   "keep my inventory private",
+   "bag contents stay private",
+   "copy of my inventory",
+   "to the owning client",
+   "spare parts private",
+   "not everything in my bag",
+   "friends can't see my inventory"
+  ],
+  "area": "gaming",
+  "what": "Sending selected properties of a networked object from the server only to its owning client.",
+  "say": "Send the bag contents, spare parts and coins only to their owner. Verify that other players receive only the public outfit."
+ },
+ {
+  "term": "CSS visibility",
+  "aka": [
+   "visibility hidden",
+   "keep the space",
+   "invisible but still takes up space",
+   "hide without changing the layout"
+  ],
+  "area": "css",
+  "what": "A CSS property that shows or hides a box. In ordinary layout, visibility: hidden keeps its space. Descendants can override the inherited setting.",
+  "say": "Hide the button without shifting its neighbors. Check that it leaves the tab order."
+ },
+ {
+  "term": "display: none",
+  "aka": [
+   "CSS display none",
+   "remove from layout",
+   "hide and collapse",
+   "without leaving a gap"
+  ],
+  "area": "css",
+  "what": "A CSS declaration that removes an element and its descendants from layout. The nodes can remain in the document.",
+  "say": "Hide the banner and verify that the next section moves up to fill the space."
+ },
+ {
+  "term": "Conditional rendering",
+  "aka": [
+   "render conditionally",
+   "only show the button",
+   "show when signed in",
+   "hide if empty",
+   "only render"
+  ],
+  "area": "frontend",
+  "what": "Choosing which interface elements to render based on data such as sign-in status, permissions or the contents of a list.",
+  "say": "Show a different message if the cart is empty. Only show the checkout button when there are items to buy."
+ },
+ {
+  "term": "State preservation",
+  "aka": [
+   "preserve state",
+   "retain form state",
+   "keep what I typed",
+   "remember the draft",
+   "keep unsaved edits",
+   "keep my draft",
+   "remember unsent text"
+  ],
+  "area": "frontend",
+  "what": "Keeping a component's existing data when its interface changes. In React this depends on the component's identity and position in the rendered tree.",
+  "say": "Keep what I typed when I switch tabs in a form. Restore my unfinished reply if I reopen the panel."
+ },
+ {
+  "term": "State reset",
+  "aka": [
+   "reset component state",
+   "reset the form",
+   "clear the draft",
+   "wipe the form",
+   "clear a form for a different user"
+  ],
+  "area": "frontend",
+  "what": "Returning a component's data to initial values. A new React key can start a fresh instance.",
+  "say": "Clear the draft when I change recipients to avoid sending a message to the wrong person."
+ },
+ {
+  "term": "Stale closure",
+  "aka": [
+   "outdated callback",
+   "callback still sees",
+   "old value of the counter",
+   "stale state in a callback"
+  ],
+  "area": "frontend",
+  "what": "A function keeps reading a value captured from an earlier render after newer data arrives.",
+  "say": "My timer repeats the old count. Check what value its callback captured."
+ },
+ {
+  "term": "Updater function",
+  "aka": [
+   "functional state update",
+   "state updater",
+   "update from previous state",
+   "increment multiple times"
+  ],
+  "area": "frontend",
+  "what": "A function passed to a state setter that computes the next value from the pending state. Queued updates can then build on each other.",
+  "say": "When I increment a counter three times in one click it only increases by one. Use the previous value for each update."
+ },
+ {
+  "term": "Resource contention",
+  "aka": [
+   "compete for the same resources",
+   "competing for disk access",
+   "shared resource bottleneck",
+   "hogging the disk"
+  ],
+  "area": "backend",
+  "what": "A slowdown when several operations compete for a limited shared resource such as CPU time, disk access or memory bandwidth.",
+  "say": "Profile the jobs separately and together. Is one process hogging the disk and slowing down the other?"
+ },
+ {
+  "term": "Noisy neighbor",
+  "aka": [
+   "noisy neighbour",
+   "one customer slows",
+   "one tenant slows",
+   "customer hogging resources"
+  ],
+  "area": "backend",
+  "what": "A workload using enough shared capacity to degrade service for other tenants on the same system.",
+  "say": "Check whether one customer's large import slows the app down for everyone else. Compare response times by tenant."
+ },
+ {
+  "term": "Connection pool exhaustion",
+  "aka": [
+   "database pool exhausted",
+   "out of database connections",
+   "waiting for a free connection",
+   "no free connections left",
+   "all connections are busy"
+  ],
+  "area": "backend",
+  "what": "A pool has no free connections and cannot open more within its limit. A request for one may wait, fail or time out.",
+  "say": "Check how long requests spend waiting for a free database connection and whether every borrower returns its connection."
+ },
+ {
+  "term": "Thread pool starvation",
+  "aka": [
+   "out of worker threads",
+   "all worker threads are blocked",
+   "no free worker threads"
+  ],
+  "area": "backend",
+  "what": "Work cannot start promptly because no worker threads in the pool are available. Blocking calls can keep the workers busy even with low CPU use.",
+  "say": "Compare queue length and blocked threads when requests stall despite spare CPU capacity."
+ },
+ {
+  "term": "Head-of-line blocking",
+  "aka": [
+   "HOL blocking",
+   "slow job holds up",
+   "holds up the whole queue",
+   "first request blocks the rest",
+   "stuck behind a slow job",
+   "slow request delays"
+  ],
+  "area": "backend",
+  "what": "A slow or blocked item at the front of an ordered queue delays later items that could otherwise proceed.",
+  "say": "Put a slow request ahead of two fast ones. Check whether either fast request can finish before the first one."
+ },
+ {
+  "term": "Inter-token latency",
+  "aka": [
+   "ITL",
+   "time per output token",
+   "TPOT",
+   "model pauses between words",
+   "delay between tokens",
+   "gaps between generated tokens"
+  ],
+  "area": "ai",
+  "what": "Time between successive output tokens in a generated response. A mean over a single reply excludes the initial wait for its first token.",
+  "say": "Measure long pauses after the model begins answering. Report gaps between tokens separately from the delay before the reply starts."
+ },
+ {
+  "term": "End-to-end latency",
+  "aka": [
+   "end to end request latency",
+   "e2e latency",
+   "wait for the whole answer",
+   "time for the full response",
+   "time to last token"
+  ],
+  "area": "ai",
+  "what": "Elapsed time from sending a request to receiving the complete result. For a generated answer, specify whether the endpoint is the last token or a later completion event.",
+  "say": "Measure the full wait for the whole answer, including the queue and network, for short and long replies."
+ },
+ {
+  "term": "Output token throughput",
+  "aka": [
+   "generation throughput",
+   "token generation rate",
+   "tokens per second",
+   "output tokens per second",
+   "output tokens each second"
+  ],
+  "area": "ai",
+  "what": "The number of generated tokens a system delivers per unit of time. Specify the measurement window and whether it covers one user or all concurrent requests.",
+  "say": "Report how many tokens the model generates per second across all requests, excluding the input tokens."
+ },
+ {
+  "term": "Evaluation rubric",
+  "aka": [
+   "grading rubric",
+   "scoring guide",
+   "grading criteria",
+   "rules for scoring",
+   "assign points",
+   "points for each answer"
+  ],
+  "area": "ai",
+  "what": "A set of scoring criteria describing what counts as a good, partial or unacceptable answer. A human or a model can apply it.",
+  "say": "Give graders rules for scoring model answers. Show what earns full credit for accuracy and what earns partial credit."
+ },
+ {
+  "term": "Benchmark contamination",
+  "aka": [
+   "test set contamination",
+   "evaluation data contamination",
+   "benchmark leakage",
+   "test questions in training",
+   "questions were in the training set",
+   "benchmark questions during training",
+   "training data overlaps the benchmark",
+   "benchmark examples in training",
+   "appear in the training data"
+  ],
+  "area": "ai",
+  "what": "Evaluation questions, answers or close variants appeared in a model's training material. This can inflate scores on a supposedly unseen benchmark.",
+  "say": "Check whether test questions were included in training. Compare scores on fresh, independently written questions."
+ },
+ {
+  "term": "Audio latency",
+  "aka": [
+   "audio output latency",
+   "sound delay",
+   "hit and its sound",
+   "sound plays late",
+   "sounds are delayed",
+   "delay before I hear",
+   "sound lag",
+   "delay after hitting an object",
+   "delay before hearing the sound"
+  ],
+  "area": "gaming",
+  "what": "Delay along an audio path. For playback, output latency is the time from producing a sample to hearing it. A game event can add delay before the sample is ready.",
+  "say": "Measure the delay from a sword impact to its sound at the speakers. Log when playback was scheduled to locate the delay."
+ },
+ {
+  "term": "Pluralization",
+  "area": "ui",
+  "what": "Choosing the right word form for a count in each language. Some languages use more than two forms.",
+  "say": "Show 1 coin, 0 coins and 2 coins using the player’s language.",
+  "aka": [
+   "plural rules",
+   "singular and plural",
+   "1 coins should say 1 coin",
+   "one coin not one coins",
+   "plural forms",
+   "singular form",
+   "count based wording",
+   "quantity dependent text",
+   "says 1 coins"
+  ]
+ },
+ {
+  "term": "Improvised weapon",
+  "aka": [
+   "makeshift weapon",
+   "weapon of opportunity",
+   "fight with a broken spar",
+   "broken spar",
+   "using a table leg",
+   "using a chair as a weapon",
+   "makeshift club",
+   "turn junk into a weapon"
+  ],
+  "area": "gaming",
+  "what": "An ordinary object or broken part used as a weapon. Its reach and durability can differ from purpose-built gear.",
+  "say": "Let the player pick up a table leg in the pit. Use a short swing that breaks the wood on impact."
  }
 ]
