@@ -1,0 +1,58 @@
+[
+  {
+    "query": "show me the organ screen",
+    "term": "Inventory"
+  },
+  {
+    "query": "more monsters at once",
+    "term": "Enemy cap"
+  },
+  {
+    "query": "the text goes outside of the button",
+    "term": "Overflow"
+  },
+  {
+    "query": "I keep pressing attack but have to wait until the animation ends",
+    "term": "Recovery"
+  },
+  {
+    "query": "choose one reward per boss",
+    "term": "Loot draft"
+  },
+  {
+    "query": "pick up drops",
+    "term": "Item pickup"
+  },
+  {
+    "query": "camera moving on its own",
+    "term": "Camera recentering"
+  },
+  {
+    "query": "can't open inventory until the fight is over",
+    "term": "Inventory lock"
+  },
+  {
+    "query": "boar knocks me over",
+    "term": "Knockdown"
+  },
+  {
+    "query": "what can i sell the organs for",
+    "term": "Resale value"
+  },
+  {
+    "query": "the drop rate seems too high",
+    "term": "Drop rate"
+  },
+  {
+    "query": "stop once you beat the first boss",
+    "term": "Boss encounter"
+  },
+  {
+    "query": "letters are so close that they touch",
+    "term": "Kerning"
+  },
+  {
+    "query": "how long does the server take to respond",
+    "term": "Latency"
+  }
+]

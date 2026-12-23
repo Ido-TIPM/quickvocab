@@ -1,0 +1,738 @@
+[
+ {
+  "query": "What is a clickable control that runs an action when pressed?",
+  "term": "Button"
+ },
+ {
+  "query": "Which button should stand out as the main next step?",
+  "term": "Primary action"
+ },
+ {
+  "query": "What is a button with just a picture and no words?",
+  "term": "Icon button"
+ },
+ {
+  "query": "What is the round plus button hovering in the corner?",
+  "term": "Floating button"
+ },
+ {
+  "query": "What is the Save button with a separate arrow for more choices?",
+  "term": "Split button"
+ },
+ {
+  "query": "What do you call the row of connected Day Week Month buttons?",
+  "term": "Segmented control"
+ },
+ {
+  "query": "Which square boxes let me select several choices?",
+  "term": "Checkbox"
+ },
+ {
+  "query": "Why is there a dash in the box when only some items are checked?",
+  "term": "Mixed state"
+ },
+ {
+  "query": "What are the round dots where choosing one clears the other?",
+  "term": "Radio button"
+ },
+ {
+  "query": "What is the little switch for turning a setting on and off?",
+  "term": "Toggle switch"
+ },
+ {
+  "query": "What opens a list of countries when I click the arrow?",
+  "term": "Dropdown"
+ },
+ {
+  "query": "What is a dropdown where I can type to filter the options?",
+  "term": "Combo box"
+ },
+ {
+  "query": "What do you call a volume control with a knob I can drag?",
+  "term": "Slider"
+ },
+ {
+  "query": "What is the price filter with two handles for minimum and maximum?",
+  "term": "Range slider"
+ },
+ {
+  "query": "What are the plus and minus buttons beside a quantity?",
+  "term": "Stepper"
+ },
+ {
+  "query": "How do I ask for a comment box with several lines?",
+  "term": "Text area"
+ },
+ {
+  "query": "What is the field where typed characters turn into dots?",
+  "term": "Password field"
+ },
+ {
+  "query": "What does the eye icon beside a password do?",
+  "term": "Password reveal"
+ },
+ {
+  "query": "What is the faint text that disappears when I start typing?",
+  "term": "Placeholder"
+ },
+ {
+  "query": "What does the star beside a mandatory form field mean?",
+  "term": "Required field"
+ },
+ {
+  "query": "What adds the dashes while I type my phone number?",
+  "term": "Input mask"
+ },
+ {
+  "query": "What is the counter showing how many characters I have left?",
+  "term": "Character count"
+ },
+ {
+  "query": "What suggests matching names while I type in a search box?",
+  "term": "Autocomplete"
+ },
+ {
+  "query": "What fills in my saved address automatically?",
+  "term": "Autofill"
+ },
+ {
+  "query": "What is the upload area I can drag files into?",
+  "term": "Drop zone"
+ },
+ {
+  "query": "What is the red error message right under the field?",
+  "term": "Inline error"
+ },
+ {
+  "query": "What lists all my mistakes at the top of a form?",
+  "term": "Error summary"
+ },
+ {
+  "query": "What is the name for a greyed out button I can't click?",
+  "term": "Disabled state"
+ },
+ {
+  "query": "What is it called when a link changes as my mouse moves over it?",
+  "term": "Hover state"
+ },
+ {
+  "query": "What is the row of File Edit View menus at the top?",
+  "term": "Menu bar"
+ },
+ {
+  "query": "What is the menu that appears when I right click a file?",
+  "term": "Context menu"
+ },
+ {
+  "query": "What is that three dots button hiding more options?",
+  "term": "Overflow menu"
+ },
+ {
+  "query": "What are those three horizontal lines that open navigation?",
+  "term": "Hamburger menu"
+ },
+ {
+  "query": "What lets me search for commands instead of opening menus?",
+  "term": "Command palette"
+ },
+ {
+  "query": "What is a popup that stops me clicking the page behind it?",
+  "term": "Modal"
+ },
+ {
+  "query": "What is the panel I pull up from the bottom of a map?",
+  "term": "Bottom sheet"
+ },
+ {
+  "query": "What is the little hint that appears when I hover over an icon?",
+  "term": "Tooltip"
+ },
+ {
+  "query": "What is a panel that slides in from the side?",
+  "term": "Drawer"
+ },
+ {
+  "query": "What do you call the dark layer behind the popup?",
+  "term": "Backdrop"
+ },
+ {
+  "query": "What is the little bottom message with an Undo button?",
+  "term": "Snackbar"
+ },
+ {
+  "query": "What is the bar that fills up as my file uploads?",
+  "term": "Progress bar"
+ },
+ {
+  "query": "What is the spinning circle while the page is loading?",
+  "term": "Spinner"
+ },
+ {
+  "query": "What are the grey boxes that appear before the content loads?",
+  "term": "Skeleton screen"
+ },
+ {
+  "query": "What should an empty list show before I add anything?",
+  "term": "Empty state"
+ },
+ {
+  "query": "What is the little number on the corner of the mail icon?",
+  "term": "Badge"
+ },
+ {
+  "query": "What are the little pills with an X for selected filters?",
+  "term": "Chip"
+ },
+ {
+  "query": "What is the row of photos I can swipe through?",
+  "term": "Carousel"
+ },
+ {
+  "query": "What are the FAQ headings I can click to expand the answers?",
+  "term": "Accordion"
+ },
+ {
+  "query": "What is the branching list of folders with arrows?",
+  "term": "Tree view"
+ },
+ {
+  "query": "What is the row of page numbers with Next and Previous?",
+  "term": "Pager"
+ },
+ {
+  "query": "What is it called when more posts load as I scroll down?",
+  "term": "Infinite scroll"
+ },
+ {
+  "query": "What is the line I drag to resize two panels?",
+  "term": "Splitter"
+ },
+ {
+  "query": "What is the area at the bottom with contact and privacy links?",
+  "term": "Footer"
+ },
+ {
+  "query": "What is the trail of links showing how I got to this section?",
+  "term": "Breadcrumbs"
+ },
+ {
+  "query": "What is a link that jumps to a section on the same page?",
+  "term": "Anchor link"
+ },
+ {
+  "query": "What is the big photo and headline at the top of a homepage?",
+  "term": "Hero section"
+ },
+ {
+  "query": "What shows which step I'm on during checkout?",
+  "term": "Step indicator"
+ },
+ {
+  "query": "What is a header that stays at the top when I scroll?",
+  "term": "Sticky header"
+ },
+ {
+  "query": "What is the tiny logo next to the website name in my browser tab?",
+  "term": "Favicon"
+ },
+ {
+  "query": "What is the arrow that changes to a hand over links?",
+  "term": "Mouse pointer"
+ },
+ {
+  "query": "What is that blinking line where the next letter will appear?",
+  "term": "Caret"
+ },
+ {
+  "query": "What is the X inside a search box that clears the field?",
+  "term": "Clear button"
+ },
+ {
+  "query": "What do you call how a site organizes and labels its content?",
+  "term": "Information architecture"
+ },
+ {
+  "query": "What is the study where users group topics into categories?",
+  "term": "Card sorting"
+ },
+ {
+  "query": "What is a rough sketch of a screen before colors and images?",
+  "term": "Wireframe"
+ },
+ {
+  "query": "What is a clickable version of a design for trying it out?",
+  "term": "Prototype"
+ },
+ {
+  "query": "What is it called when you watch users try to complete tasks?",
+  "term": "Usability testing"
+ },
+ {
+  "query": "What do you call a visual clue that tells me I can drag something?",
+  "term": "Signifier"
+ },
+ {
+  "query": "What is it called when you hide advanced settings until needed?",
+  "term": "Progressive disclosure"
+ },
+ {
+  "query": "What do designers call the tiny bits of text on buttons and hints?",
+  "term": "Microcopy"
+ },
+ {
+  "query": "What is the page where I check and correct details before submitting?",
+  "term": "Review step"
+ },
+ {
+  "query": "What software reads buttons and menus aloud to blind users?",
+  "term": "Screen reader"
+ },
+ {
+  "query": "What lets me use the whole site without touching a mouse?",
+  "term": "Keyboard navigation"
+ },
+ {
+  "query": "How do I show an outline around a link when I Tab to it?",
+  "term": ":focus-visible"
+ },
+ {
+  "query": "What controls the order I move through fields by pressing Tab?",
+  "term": "Tab order"
+ },
+ {
+  "query": "How do I keep keyboard focus inside a popup while it's open?",
+  "term": "Focus trap"
+ },
+ {
+  "query": "Why am I stuck inside the editor and unable to tab out?",
+  "term": "Keyboard trap"
+ },
+ {
+  "query": "How do I jump past all the menu links to the main content?",
+  "term": "Skip link"
+ },
+ {
+  "query": "What text describes a picture for someone who cannot see it?",
+  "term": "Alt text"
+ },
+ {
+  "query": "How do I give a button with no text a name for screen readers?",
+  "term": "Accessible name"
+ },
+ {
+  "query": "How can screen readers announce new results without moving focus?",
+  "term": "Live region"
+ },
+ {
+  "query": "How do I measure the contrast between text and its background?",
+  "term": "Contrast ratio"
+ },
+ {
+  "query": "How do I show errors without relying on red alone?",
+  "term": "Color independence"
+ },
+ {
+  "query": "Which setting reduces animations that make me dizzy?",
+  "term": "prefers-reduced-motion"
+ },
+ {
+  "query": "How can I make a tiny icon easier to tap without enlarging it?",
+  "term": "Target size"
+ },
+ {
+  "query": "What lets zoomed text fit the screen without scrolling sideways?",
+  "term": "Reflow"
+ },
+ {
+  "query": "What is the narration explaining what happens on screen between lines?",
+  "term": "Audio description"
+ },
+ {
+  "query": "How can a toolbar have one tab stop and use arrows inside?",
+  "term": "Roving tabindex"
+ },
+ {
+  "query": "What is the shared value I change once to update spacing everywhere?",
+  "term": "Design token"
+ },
+ {
+  "query": "What makes my eyes notice the title before the other details?",
+  "term": "Visual hierarchy"
+ },
+ {
+  "query": "What is the empty space around text and buttons called?",
+  "term": "White space"
+ },
+ {
+  "query": "What is the space between two newspaper columns called?",
+  "term": "Gutter"
+ },
+ {
+  "query": "How do I make the colors less intense without making them darker?",
+  "term": "Saturation"
+ },
+ {
+  "query": "What changes how round the corners of a button are?",
+  "term": "Corner radius"
+ },
+ {
+  "query": "What controls how thick or bold the letters look?",
+  "term": "Font weight"
+ },
+ {
+  "query": "Which font gives every character the same width?",
+  "term": "Monospace"
+ },
+ {
+  "query": "What is the invisible line that letters sit on?",
+  "term": "Baseline"
+ },
+ {
+  "query": "What is the vertical space between lines of text?",
+  "term": "Line height"
+ },
+ {
+  "query": "What do you call the number of characters on each line?",
+  "term": "Line length"
+ },
+ {
+  "query": "How do I fix an awkward gap between just two letters?",
+  "term": "Kerning"
+ },
+ {
+  "query": "How do I spread all the letters in a heading farther apart?",
+  "term": "Tracking"
+ },
+ {
+  "query": "What are the three dots at the end of a cut off title?",
+  "term": "Truncation"
+ },
+ {
+  "query": "What makes numbers line up even when a timer changes?",
+  "term": "Tabular figures"
+ },
+ {
+  "query": "What is the space inside a button between the text and border?",
+  "term": "Padding"
+ },
+ {
+  "query": "What is the space outside the border of a box?",
+  "term": "Margin"
+ },
+ {
+  "query": "What layout lets buttons share a row and wrap if they run out of room?",
+  "term": "Flexbox"
+ },
+ {
+  "query": "How do I align cards in both rows and columns?",
+  "term": "CSS Grid"
+ },
+ {
+  "query": "What decides which overlapping box appears in front?",
+  "term": "Z-index"
+ },
+ {
+  "query": "Why is my dropdown still behind another panel with a huge z-index?",
+  "term": "Stacking context"
+ },
+ {
+  "query": "What makes a website adapt to different screen sizes?",
+  "term": "Responsive design"
+ },
+ {
+  "query": "What do you call the width where the layout switches to one column?",
+  "term": "CSS breakpoint"
+ },
+ {
+  "query": "How can a card change layout based on its own container width?",
+  "term": "Container query"
+ },
+ {
+  "query": "Why does one selector beat another when both set the same color?",
+  "term": "Specificity"
+ },
+ {
+  "query": "What makes the area behind a clear panel look like frosted glass?",
+  "term": "Backdrop filter"
+ },
+ {
+  "query": "What is it called when I use real headings and buttons instead of divs?",
+  "term": "Semantic HTML"
+ },
+ {
+  "query": "What is the tree of page elements that JavaScript can change?",
+  "term": "DOM"
+ },
+ {
+  "query": "What lets me show another website inside my page?",
+  "term": "iframe"
+ },
+ {
+  "query": "Which web image format keeps a logo sharp at any zoom?",
+  "term": "SVG"
+ },
+ {
+  "query": "How do I send smaller photos to phones than to desktops?",
+  "term": "Responsive images"
+ },
+ {
+  "query": "How do I wait to load pictures until I scroll near them?",
+  "term": "Lazy loading"
+ },
+ {
+  "query": "What is it called when clicking a child also triggers the parent?",
+  "term": "Event bubbling"
+ },
+ {
+  "query": "How do I use one click listener for all the buttons in a list?",
+  "term": "Event delegation"
+ },
+ {
+  "query": "How do I wait until someone stops typing before searching?",
+  "term": "Debouncing"
+ },
+ {
+  "query": "How can I detect when a panel changes size without resizing the window?",
+  "term": "ResizeObserver"
+ },
+ {
+  "query": "How can I tell when an element scrolls into view?",
+  "term": "IntersectionObserver"
+ },
+ {
+  "query": "How can a web page copy a link to my clipboard?",
+  "term": "Clipboard API"
+ },
+ {
+  "query": "How does a site remember my theme after I close the browser?",
+  "term": "localStorage"
+ },
+ {
+  "query": "How can I keep a form after refresh but only in this tab?",
+  "term": "sessionStorage"
+ },
+ {
+  "query": "What lets a website serve saved pages while I'm offline?",
+  "term": "Service worker"
+ },
+ {
+  "query": "How can I run a slow calculation without freezing the page?",
+  "term": "Web worker"
+ },
+ {
+  "query": "What do you call a website I can install like an app?",
+  "term": "PWA"
+ },
+ {
+  "query": "What is a site that switches pages without a full reload?",
+  "term": "SPA"
+ },
+ {
+  "query": "What is it called when the server generates page HTML on request?",
+  "term": "Server-side rendering"
+ },
+ {
+  "query": "What makes server rendered HTML interactive in the browser?",
+  "term": "Hydration"
+ },
+ {
+  "query": "How do I keep two sibling components in sync through their parent?",
+  "term": "Lifting state"
+ },
+ {
+  "query": "What is passing props through many components that don't use them?",
+  "term": "Prop drilling"
+ },
+ {
+  "query": "What shows my like immediately before the server confirms it?",
+  "term": "Optimistic UI"
+ },
+ {
+  "query": "How do I render only visible rows in a list of thousands?",
+  "term": "List virtualization"
+ },
+ {
+  "query": "What measures buttons jumping around while images load?",
+  "term": "CLS"
+ },
+ {
+  "query": "How can I keep dragging when the pointer leaves the handle?",
+  "term": "Pointer capture"
+ },
+ {
+  "query": "What text identifies a form field even after I start typing?",
+  "term": "Field label"
+ },
+ {
+  "query": "What is the hint below an input that explains the date format?",
+  "term": "Helper text"
+ },
+ {
+  "query": "What label shrinks above the input when I start typing?",
+  "term": "Floating label"
+ },
+ {
+  "query": "What is a field where I can copy the text but can't edit it?",
+  "term": "Read-only field"
+ },
+ {
+  "query": "What floating panel opens beside a color swatch?",
+  "term": "Popover"
+ },
+ {
+  "query": "Where can I drag an app window by its title?",
+  "term": "Title bar"
+ },
+ {
+  "query": "What asks if I'm sure before deleting a file?",
+  "term": "Confirmation dialog"
+ },
+ {
+  "query": "What lets me narrow results to matching sizes?",
+  "term": "Filter"
+ },
+ {
+  "query": "What shows a preview of the selected email beside the list?",
+  "term": "Detail pane"
+ },
+ {
+  "query": "What is a diagram of all the pages of a website?",
+  "term": "Site map"
+ },
+ {
+  "query": "What takes me straight to a particular screen in the app?",
+  "term": "Deep link"
+ },
+ {
+  "query": "What is the guided setup split across several screens?",
+  "term": "Wizard"
+ },
+ {
+  "query": "What is the small icon shown in bookmarks?",
+  "term": "Favicon"
+ },
+ {
+  "query": "How can I test whether users find items in a text only hierarchy?",
+  "term": "Tree testing"
+ },
+ {
+  "query": "What visual shows a customer's steps and feelings around a goal?",
+  "term": "Journey map"
+ },
+ {
+  "query": "What is the mental effort needed to understand a task?",
+  "term": "Cognitive load"
+ },
+ {
+  "query": "What do you call changing text directly where it appears?",
+  "term": "Inline editing"
+ },
+ {
+  "query": "How do I apply one command to several selected items at once?",
+  "term": "Bulk action"
+ },
+ {
+  "query": "What is spreading two fingers apart to zoom in?",
+  "term": "Pinch zoom"
+ },
+ {
+  "query": "What is holding my finger on an item to trigger a menu?",
+  "term": "Long press"
+ },
+ {
+  "query": "What is moving an item by dragging and releasing it over a target?",
+  "term": "Drag-and-drop"
+ },
+ {
+  "query": "How should keyboard focus go back after a dialog closes?",
+  "term": "Focus return"
+ },
+ {
+  "query": "What hides a label from sight while screen readers can still read it?",
+  "term": "Visually hidden"
+ },
+ {
+  "query": "When should an image have empty alt text?",
+  "term": "Decorative image"
+ },
+ {
+  "query": "What mode replaces site colors with a system palette?",
+  "term": "Forced colors"
+ },
+ {
+  "query": "What is the written version of a podcast?",
+  "term": "Transcript"
+ },
+ {
+  "query": "What is a collection of reusable interface pieces?",
+  "term": "Component library"
+ },
+ {
+  "query": "What do you call a color with a meaning like warning?",
+  "term": "Semantic color"
+ },
+ {
+  "query": "What do you call a smooth transition between colors?",
+  "term": "Gradient"
+ },
+ {
+  "query": "What is the relationship between an image's width and height?",
+  "term": "Aspect ratio"
+ },
+ {
+  "query": "What tells me how many pixels fit in an inch?",
+  "term": "Pixel density"
+ },
+ {
+  "query": "What is the height of a lowercase x?",
+  "term": "X-height"
+ },
+ {
+  "query": "What is it called when two letters are drawn as one shape?",
+  "term": "Ligature"
+ },
+ {
+  "query": "How can I limit an article preview to three lines?",
+  "term": "Line clamp"
+ },
+ {
+  "query": "What makes individual letters easy to tell apart?",
+  "term": "Legibility"
+ },
+ {
+  "query": "How do I fit an image inside a differently shaped box?",
+  "term": "Object-fit"
+ },
+ {
+  "query": "How do I keep a preferred size between a minimum and maximum?",
+  "term": "CSS clamp"
+ },
+ {
+  "query": "Where can I define a CSS variable for other rules to reuse?",
+  "term": "Custom property"
+ },
+ {
+  "query": "How can I hide navigation when someone prints an article?",
+  "term": "Print styles"
+ },
+ {
+  "query": "What lets me search structured records offline in the browser?",
+  "term": "IndexedDB"
+ },
+ {
+  "query": "How does React keep track of list items after sorting?",
+  "term": "React key"
+ },
+ {
+  "query": "What can show fallback UI if a child component fails to render?",
+  "term": "Error boundary"
+ },
+ {
+  "query": "What is it called when the server HTML differs from the first client render?",
+  "term": "Hydration mismatch"
+ },
+ {
+  "query": "What measures when the largest image or text block appears on screen?",
+  "term": "LCP"
+ }
+]

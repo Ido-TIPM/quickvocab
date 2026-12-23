@@ -1,0 +1,902 @@
+[
+ {
+  "query": "Can we update just the phone number without replacing the entire profile?",
+  "term": "PATCH request"
+ },
+ {
+  "query": "Which HTTP request replaces the complete settings document at a known URL?",
+  "term": "PUT request"
+ },
+ {
+  "query": "What do you call the three digit number in a server reply?",
+  "term": "HTTP status code"
+ },
+ {
+  "query": "Put the selected filters in the address after the question mark",
+  "term": "Query string"
+ },
+ {
+  "query": "Validate the fields I send to the server before saving them",
+  "term": "Request body"
+ },
+ {
+  "query": "Can a big video continue uploading where it stopped when the connection dropped?",
+  "term": "Resumable upload"
+ },
+ {
+  "query": "How can I download just a slice of a large file?",
+  "term": "Range request"
+ },
+ {
+  "query": "Only download the report again if it changed",
+  "term": "Conditional request"
+ },
+ {
+  "query": "Get the next page starting after the last item I saw",
+  "term": "Cursor pagination"
+ },
+ {
+  "query": "Send ten operations in one call and give me errors for each item",
+  "term": "Batch request"
+ },
+ {
+  "query": "How can we recognize a repeated payment and avoid charging twice?",
+  "term": "Idempotency key"
+ },
+ {
+  "query": "Can the server hold a request open until an update arrives?",
+  "term": "Long polling"
+ },
+ {
+  "query": "Keep a two way connection open for live chat messages",
+  "term": "WebSocket"
+ },
+ {
+  "query": "Push live text events from the server to the browser over HTTP",
+  "term": "Server-sent events"
+ },
+ {
+  "query": "How does a GraphQL field get its value?",
+  "term": "GraphQL resolver"
+ },
+ {
+  "query": "Check that incoming JSON has all the required fields",
+  "term": "JSON Schema"
+ },
+ {
+  "query": "Make sure companies using the app cannot see another customer's data",
+  "term": "Tenant isolation"
+ },
+ {
+  "query": "How do running services find each other's addresses automatically?",
+  "term": "Service discovery"
+ },
+ {
+  "query": "Have separate models for reading data and changing it",
+  "term": "CQRS"
+ },
+ {
+  "query": "Release the reserved stock if payment fails in a later step",
+  "term": "Saga"
+ },
+ {
+  "query": "Save the outgoing event in the same transaction as the order",
+  "term": "Transactional outbox"
+ },
+ {
+  "query": "Let billing and shipping both subscribe to new order events",
+  "term": "Publish-subscribe"
+ },
+ {
+  "query": "How far behind is the reader on this message stream?",
+  "term": "Consumer lag"
+ },
+ {
+  "query": "Move jobs that keep failing to a separate queue",
+  "term": "Dead-letter queue"
+ },
+ {
+  "query": "The same bad job keeps crashing every worker",
+  "term": "Poison message"
+ },
+ {
+  "query": "Process urgent jobs first even if they arrive later",
+  "term": "Priority queue"
+ },
+ {
+  "query": "Slow down the sender if the receiver cannot keep up",
+  "term": "Backpressure"
+ },
+ {
+  "query": "Can simultaneous identical requests share a single result?",
+  "term": "Request coalescing"
+ },
+ {
+  "query": "Preload popular searches into the cache before traffic arrives",
+  "term": "Cache warming"
+ },
+ {
+  "query": "Spread retries out with random delays so clients don't all try again together",
+  "term": "Retry jitter"
+ },
+ {
+  "query": "What turns a website name into an IP address?",
+  "term": "DNS"
+ },
+ {
+  "query": "Why does the old IP still show after a domain change?",
+  "term": "DNS propagation"
+ },
+ {
+  "query": "I want the docs subdomain to point to another name",
+  "term": "CNAME"
+ },
+ {
+  "query": "Run the development server on this computer only",
+  "term": "Localhost"
+ },
+ {
+  "query": "Can I pick another port if the address is already in use?",
+  "term": "Network port"
+ },
+ {
+  "query": "How does a device automatically get network settings and an address?",
+  "term": "DHCP"
+ },
+ {
+  "query": "Warn me before our website certificate expires",
+  "term": "TLS certificate"
+ },
+ {
+  "query": "Reuse the same connection for later HTTP requests",
+  "term": "Keep-alive"
+ },
+ {
+  "query": "What causes uneven network delay and choppy voice calls?",
+  "term": "Jitter"
+ },
+ {
+  "query": "What percent of the packets sent never arrive?",
+  "term": "Packet loss"
+ },
+ {
+  "query": "Serve images from locations closer to visitors",
+  "term": "CDN"
+ },
+ {
+  "query": "Put a server in front of the app to forward incoming requests",
+  "term": "Reverse proxy"
+ },
+ {
+  "query": "What uniquely identifies a row in a table?",
+  "term": "Primary key"
+ },
+ {
+  "query": "How do I prevent orders from pointing at customers that don't exist?",
+  "term": "Foreign key"
+ },
+ {
+  "query": "Together the project and user identify each membership",
+  "term": "Composite key"
+ },
+ {
+  "query": "Stop duplicate email addresses from being stored in the database",
+  "term": "Unique constraint"
+ },
+ {
+  "query": "Automatically remove the child records when the parent is deleted",
+  "term": "Cascade delete"
+ },
+ {
+  "query": "Where should we store pairs of student and course IDs for enrollment?",
+  "term": "Junction table"
+ },
+ {
+  "query": "Show all customers even those with no matching orders",
+  "term": "Left join"
+ },
+ {
+  "query": "Filter groups after counting orders for each customer",
+  "term": "HAVING clause"
+ },
+ {
+  "query": "Give me a running balance beside every individual row",
+  "term": "Window function"
+ },
+ {
+  "query": "Get every folder under this one by following parent links",
+  "term": "Recursive CTE"
+ },
+ {
+  "query": "Create a contact if missing or update it if it already exists",
+  "term": "Upsert"
+ },
+ {
+  "query": "Store the query result for fast reads and refresh the report every morning",
+  "term": "Materialized view"
+ },
+ {
+  "query": "Run code automatically whenever a database row changes",
+  "term": "Database trigger"
+ },
+ {
+  "query": "Can we index only open tickets?",
+  "term": "Partial index"
+ },
+ {
+  "query": "The database reads every row to find one match",
+  "term": "Full table scan"
+ },
+ {
+  "query": "Reuse database connections instead of opening new ones for every request",
+  "term": "Connection pool"
+ },
+ {
+  "query": "How can I undo part of a transaction without losing the earlier changes?",
+  "term": "Transaction savepoint"
+ },
+ {
+  "query": "Check the record version before saving so edits don't overwrite each other",
+  "term": "Optimistic locking"
+ },
+ {
+  "query": "Restrict which database rows each tenant can read",
+  "term": "Row-level security"
+ },
+ {
+  "query": "Restore the database to the minute before an accidental update",
+  "term": "Point-in-time recovery"
+ },
+ {
+  "query": "How far behind is the database replica?",
+  "term": "Replication lag"
+ },
+ {
+  "query": "Store connections between suppliers as nodes and edges",
+  "term": "Graph database"
+ },
+ {
+  "query": "Clean supplier data before loading it into the reporting database",
+  "term": "ETL"
+ },
+ {
+  "query": "Load the raw sales data first then transform it in the warehouse",
+  "term": "ELT"
+ },
+ {
+  "query": "Only import records changed since the last successful run",
+  "term": "Incremental load"
+ },
+ {
+  "query": "Reprocess last month to fill in missing totals",
+  "term": "Backfill"
+ },
+ {
+  "query": "Trace where this revenue number originally came from",
+  "term": "Data lineage"
+ },
+ {
+  "query": "Tell me if a supplier renames a column or changes its type",
+  "term": "Schema drift"
+ },
+ {
+  "query": "Compare invoice totals after import and report any differences",
+  "term": "Data reconciliation"
+ },
+ {
+  "query": "Split the stream into fixed five minute buckets that don't overlap",
+  "term": "Tumbling window"
+ },
+ {
+  "query": "Put one JSON record on each line",
+  "term": "JSON Lines"
+ },
+ {
+  "query": "Accents and emoji look broken after exporting my text",
+  "term": "UTF-8"
+ },
+ {
+  "query": "Find names even when a letter is missing or a word is misspelled",
+  "term": "Fuzzy search"
+ },
+ {
+  "query": "How can staff use one login for multiple apps?",
+  "term": "Single sign-on"
+ },
+ {
+  "query": "Renew API access without asking the user to sign in again",
+  "term": "Refresh token"
+ },
+ {
+  "query": "Require an extra step at login for administrator accounts",
+  "term": "Multi-factor authentication"
+ },
+ {
+  "query": "Can I sign in with my fingerprint instead of typing a password?",
+  "term": "Passkey"
+ },
+ {
+  "query": "Sign users out automatically after a period of inactivity",
+  "term": "Session timeout"
+ },
+ {
+  "query": "Let me log out other devices if I lose my phone",
+  "term": "Session revocation"
+ },
+ {
+  "query": "Keep scripts from reading the login cookie",
+  "term": "HttpOnly cookie"
+ },
+ {
+  "query": "Give admins and editors different permissions based on their roles",
+  "term": "Role-based access control"
+ },
+ {
+  "query": "Grant only the minimum permissions needed to complete a task",
+  "term": "Least privilege"
+ },
+ {
+  "query": "Show who changed what and when",
+  "term": "Audit log"
+ },
+ {
+  "query": "Hide tokens and other sensitive values before storing the logs",
+  "term": "Log redaction"
+ },
+ {
+  "query": "Decide how long we keep old diagnostic logs",
+  "term": "Retention policy"
+ },
+ {
+  "query": "Pass user values separately from the SQL instructions",
+  "term": "Parameterized query"
+ },
+ {
+  "query": "Limit where the browser can load scripts from",
+  "term": "Content Security Policy"
+ },
+ {
+  "query": "Can we add more CPU and memory to the existing machine?",
+  "term": "Vertical scaling"
+ },
+ {
+  "query": "Add servers automatically when demand rises",
+  "term": "Autoscaling"
+ },
+ {
+  "query": "Run code in the cloud without managing any servers",
+  "term": "Serverless"
+ },
+ {
+  "query": "Why is the first request after being idle so slow?",
+  "term": "Cold start"
+ },
+ {
+  "query": "Give a customer a temporary download link to a private file",
+  "term": "Presigned URL"
+ },
+ {
+  "query": "Automatically move old files to cheaper storage",
+  "term": "Storage lifecycle"
+ },
+ {
+  "query": "Start the app and database containers together from one file",
+  "term": "Docker Compose"
+ },
+ {
+  "query": "What do you call containers that share a network address in Kubernetes?",
+  "term": "Pod"
+ },
+ {
+  "query": "Run a helper container alongside the main app",
+  "term": "Sidecar container"
+ },
+ {
+  "query": "Keep the database files when a pod gets replaced",
+  "term": "Persistent volume"
+ },
+ {
+  "query": "Wait until the app is ready before sending it traffic",
+  "term": "Readiness probe"
+ },
+ {
+  "query": "Choose exactly which files go into the next commit",
+  "term": "Staging area"
+ },
+ {
+  "query": "Put unfinished edits aside temporarily so I can switch tasks",
+  "term": "Git stash"
+ },
+ {
+  "query": "Work on two branches at once in separate directories",
+  "term": "Git worktree"
+ },
+ {
+  "query": "Download changes from the remote without merging them",
+  "term": "Git fetch"
+ },
+ {
+  "query": "Propose a branch for review before merging into main",
+  "term": "Pull request"
+ },
+ {
+  "query": "Two people changed the same lines and git cannot combine the edits",
+  "term": "Merge conflict"
+ },
+ {
+  "query": "Replay my commits on top of the latest main branch",
+  "term": "Git rebase"
+ },
+ {
+  "query": "Combine all the small commits from this branch into one",
+  "term": "Squash merge"
+ },
+ {
+  "query": "Take just one fix from another branch",
+  "term": "Cherry-pick"
+ },
+ {
+  "query": "Undo a committed change without rewriting shared history",
+  "term": "Git revert"
+ },
+ {
+  "query": "Which commit first introduced the regression?",
+  "term": "Git bisect"
+ },
+ {
+  "query": "Pin exact package versions for repeatable installs",
+  "term": "Dependency lockfile"
+ },
+ {
+  "query": "Run the same tests across multiple operating systems and versions",
+  "term": "Build matrix"
+ },
+ {
+  "query": "Give each pull request a temporary deployment for review",
+  "term": "Preview environment"
+ },
+ {
+  "query": "Let me turn the feature on without redeploying",
+  "term": "Feature flag"
+ },
+ {
+  "query": "Release to a small group of users first and watch the error rate",
+  "term": "Canary release"
+ },
+ {
+  "query": "Replace only a few servers at a time during deployment",
+  "term": "Rolling update"
+ },
+ {
+  "query": "Go back to the previous release because of high error rates",
+  "term": "Deployment rollback"
+ },
+ {
+  "query": "Show which files would change without applying anything",
+  "term": "Dry run"
+ },
+ {
+  "query": "Test just one function in isolation",
+  "term": "Unit test"
+ },
+ {
+  "query": "Check that the API and database work correctly together",
+  "term": "Integration test"
+ },
+ {
+  "query": "Test the whole checkout flow from adding an item to receiving a receipt",
+  "term": "End-to-end test"
+ },
+ {
+  "query": "Write a check so the fixed bug never comes back",
+  "term": "Regression test"
+ },
+ {
+  "query": "Run a quick check that the essential features work after deployment",
+  "term": "Smoke test"
+ },
+ {
+  "query": "Check values just above and below the allowed limit",
+  "term": "Boundary value analysis"
+ },
+ {
+  "query": "Give me the smallest example that still shows the bug",
+  "term": "Minimal reproduction"
+ },
+ {
+  "query": "The same test sometimes passes and sometimes fails without code changes",
+  "term": "Flaky test"
+ },
+ {
+  "query": "These tests affect each other and fail when I change their order",
+  "term": "Test isolation"
+ },
+ {
+  "query": "Run the same test with different sets of inputs",
+  "term": "Parameterized test"
+ },
+ {
+  "query": "Check the mailer was called exactly once",
+  "term": "Mock object"
+ },
+ {
+  "query": "Compare screenshots to catch unexpected changes in the layout",
+  "term": "Visual regression test"
+ },
+ {
+  "query": "Generate many inputs to check the same rule always holds",
+  "term": "Property-based testing"
+ },
+ {
+  "query": "Did we test both sides of this condition?",
+  "term": "Branch coverage"
+ },
+ {
+  "query": "Run under load for several hours to see if memory use grows",
+  "term": "Soak test"
+ },
+ {
+  "query": "How does it recover from a sudden burst of traffic?",
+  "term": "Spike test"
+ },
+ {
+  "query": "How can I see where the program spends most of its time?",
+  "term": "Profiling"
+ },
+ {
+  "query": "Compare performance before and after using the same files",
+  "term": "Benchmark"
+ },
+ {
+  "query": "Which step is holding everything up during the import?",
+  "term": "Bottleneck"
+ },
+ {
+  "query": "Find the longest chain of dependent tasks that determines the finish time",
+  "term": "Critical path"
+ },
+ {
+  "query": "It spends most of the time waiting for the disk or network",
+  "term": "I/O-bound"
+ },
+ {
+  "query": "How long did the entire operation take including waits?",
+  "term": "Wall-clock time"
+ },
+ {
+  "query": "RAM keeps growing every time I open and close the same file",
+  "term": "Memory leak"
+ },
+ {
+  "query": "Measure the pauses caused by automatic memory cleanup",
+  "term": "Garbage collection"
+ },
+ {
+  "query": "Reuse objects instead of creating new ones every time",
+  "term": "Object pooling"
+ },
+ {
+  "query": "How often does a lookup find a usable result in the cache?",
+  "term": "Cache hit rate"
+ },
+ {
+  "query": "Remember the result of a function for the same inputs",
+  "term": "Memoization"
+ },
+ {
+  "query": "Multiple threads are waiting for the same lock",
+  "term": "Lock contention"
+ },
+ {
+  "query": "The average response time looks fine but some requests are extremely slow",
+  "term": "Tail latency"
+ },
+ {
+  "query": "Write logs with named fields I can search",
+  "term": "Structured logging"
+ },
+ {
+  "query": "How do I connect all the logs belonging to the same request?",
+  "term": "Correlation ID"
+ },
+ {
+  "query": "Follow one checkout request across multiple services and see how long each took",
+  "term": "Distributed tracing"
+ },
+ {
+  "query": "There are too many different combinations of metric labels",
+  "term": "Metric cardinality"
+ },
+ {
+  "query": "How much downtime do we have left this month?",
+  "term": "Error budget"
+ },
+ {
+  "query": "Switch to the backup server automatically if the primary fails",
+  "term": "Failover"
+ },
+ {
+  "query": "Can the basic features stay usable during an outage even if other features stop working?",
+  "term": "Graceful degradation"
+ },
+ {
+  "query": "Finish the pending requests before stopping the server",
+  "term": "Graceful shutdown"
+ },
+ {
+  "query": "Reject excess work when demand exceeds capacity",
+  "term": "Load shedding"
+ },
+ {
+  "query": "What is the maximum tolerable downtime before service must be restored?",
+  "term": "RTO"
+ },
+ {
+  "query": "How much recent data can we lose measured in minutes?",
+  "term": "RPO"
+ },
+ {
+  "query": "Write a step by step guide for what to do during an outage",
+  "term": "Runbook"
+ },
+ {
+  "query": "Review the incident timeline and agree on actions to prevent it happening again",
+  "term": "Postmortem"
+ },
+ {
+  "query": "Clean up the code without changing what it does",
+  "term": "Refactoring"
+ },
+ {
+  "query": "We keep copying the same logic in different places",
+  "term": "Code duplication"
+ },
+ {
+  "query": "The export folder is built into the code and needs a setting",
+  "term": "Hardcoding"
+ },
+ {
+  "query": "Keep file handling separate from the calculation logic",
+  "term": "Separation of concerns"
+ },
+ {
+  "query": "These two modules import each other",
+  "term": "Circular dependency"
+ },
+ {
+  "query": "Keep old files working in the new version",
+  "term": "Backward compatibility"
+ },
+ {
+  "query": "Use a fixed set of named choices for order status",
+  "term": "Enum"
+ },
+ {
+  "query": "Make the calculation always give the same output for the same inputs",
+  "term": "Pure function"
+ },
+ {
+  "query": "What do you call a function that remembers its outer variables?",
+  "term": "Closure"
+ },
+ {
+  "query": "The function calls itself to visit nested folders",
+  "term": "Recursion"
+ },
+ {
+  "query": "Return early for invalid input to avoid deeply nested if statements",
+  "term": "Guard clause"
+ },
+ {
+  "query": "Look up each product by its ID using a dictionary",
+  "term": "Hash map"
+ },
+ {
+  "query": "Keep an undo history with the last item added coming out first",
+  "term": "Stack"
+ },
+ {
+  "query": "Can we search the sorted list by halving the remaining range?",
+  "term": "Binary search"
+ },
+ {
+  "query": "How does the amount of work grow with the size of the input?",
+  "term": "Time complexity"
+ },
+ {
+  "query": "Run these independent files at the same time on multiple CPU cores",
+  "term": "Parallelism"
+ },
+ {
+  "query": "Stop the previous search task when a new one starts",
+  "term": "Task cancellation"
+ },
+ {
+  "query": "Limit simultaneous uploads using a few permits",
+  "term": "Semaphore"
+ },
+ {
+  "query": "Show me which function calls led to the crash",
+  "term": "Stack trace"
+ },
+ {
+  "query": "Pause the debugger on this line before the total changes",
+  "term": "Breakpoint"
+ },
+ {
+  "query": "Check the code for problems without running it",
+  "term": "Static analysis"
+ },
+ {
+  "query": "Send warnings to a separate stream so the JSON output stays clean",
+  "term": "Standard error"
+ },
+ {
+  "query": "What are the examples the model actually learns from?",
+  "term": "Training data"
+ },
+ {
+  "query": "My model memorizes the training examples but fails on new data",
+  "term": "Overfitting"
+ },
+ {
+  "query": "Of the things flagged as duplicates how many really were duplicates?",
+  "term": "Precision"
+ },
+ {
+  "query": "Of all the real matches how many did the search find?",
+  "term": "Recall"
+ },
+ {
+  "query": "Show which categories the model mixes up in a table",
+  "term": "Confusion matrix"
+ },
+ {
+  "query": "Use a model that can read text and images together",
+  "term": "Multimodal model"
+ },
+ {
+  "query": "Can I adapt an existing model by training it further on my examples?",
+  "term": "Fine-tuning"
+ },
+ {
+  "query": "Make the model use less memory by storing weights with fewer bits",
+  "term": "Quantization"
+ },
+ {
+  "query": "How much text can the model see at once?",
+  "term": "Context window"
+ },
+ {
+  "query": "How can I make the model's answers less random?",
+  "term": "Temperature"
+ },
+ {
+  "query": "Rephrase my normal request in technical language while keeping my goal",
+  "term": "Prompt rewriting"
+ },
+ {
+  "query": "Give the model a few examples of the desired answer format",
+  "term": "Few-shot prompting"
+ },
+ {
+  "query": "Force the AI response to follow a specific JSON schema",
+  "term": "Structured output"
+ },
+ {
+  "query": "The AI made up facts and invented citations",
+  "term": "Hallucination"
+ },
+ {
+  "query": "Base the answer only on evidence from the documents I supplied",
+  "term": "Grounding"
+ },
+ {
+  "query": "Find concepts with similar meaning even if I use different words",
+  "term": "Semantic search"
+ },
+ {
+  "query": "Add synonyms and related words to the search",
+  "term": "Query expansion"
+ },
+ {
+  "query": "Split a long manual into smaller passages before indexing",
+  "term": "Chunking"
+ },
+ {
+  "query": "Look up relevant documents before generating an answer",
+  "term": "RAG"
+ },
+ {
+  "query": "Score the top search results a second time to improve relevance",
+  "term": "Reranking"
+ },
+ {
+  "query": "Extract the words from an image",
+  "term": "Optical character recognition"
+ },
+ {
+  "query": "Turn the spoken words in a recording into written text",
+  "term": "Speech recognition"
+ },
+ {
+  "query": "Move the slow calculation off the thread that handles the window so it stays responsive",
+  "term": "Main thread"
+ },
+ {
+  "query": "How do two separate running programs exchange data?",
+  "term": "IPC"
+ },
+ {
+  "query": "Open this app automatically when I sign in",
+  "term": "Login item"
+ },
+ {
+  "query": "Put a little icon by the Windows clock with pause and quit commands",
+  "term": "System tray"
+ },
+ {
+  "query": "Keep separate groups of open windows in their own workspaces",
+  "term": "Virtual desktop"
+ },
+ {
+  "query": "Keep this floating window above all the other windows",
+  "term": "Always on top"
+ },
+ {
+  "query": "Let mouse clicks pass through the overlay to the app underneath",
+  "term": "Click-through window"
+ },
+ {
+  "query": "A keyboard shortcut that works even when another app has focus",
+  "term": "Global hotkey"
+ },
+ {
+  "query": "How can I paste something I copied earlier?",
+  "term": "Clipboard history"
+ },
+ {
+  "query": "Keep the overlay aligned when the second screen has different scaling",
+  "term": "Per-monitor DPI"
+ },
+ {
+  "query": "Change which app opens this file type by default",
+  "term": "File association"
+ },
+ {
+  "query": "Make file references work when I move the entire project folder",
+  "term": "Relative path"
+ },
+ {
+  "query": "Point one folder path to another without copying the contents",
+  "term": "Symbolic link"
+ },
+ {
+  "query": "Detect changes in a folder and automatically reload the files",
+  "term": "File watcher"
+ },
+ {
+  "query": "Verify the publisher and integrity of the release build",
+  "term": "Code signing"
+ },
+ {
+  "query": "Send the output of one command into the next command",
+  "term": "Shell pipeline"
+ },
+ {
+  "query": "Save command output to a separate log file",
+  "term": "Redirection"
+ },
+ {
+  "query": "Which directories does the shell search to find a command?",
+  "term": "PATH variable"
+ },
+ {
+  "query": "Keep Python packages isolated for each project",
+  "term": "Virtual environment"
+ },
+ {
+  "query": "Run Linux command line tools on my Windows computer",
+  "term": "WSL"
+ }
+]

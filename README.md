@@ -56,9 +56,20 @@ Closing the window keeps QuickVocab running. Open it again from the Dock or **Aa
 ## 📚 What it knows
 
 - **Interface parts:** buttons, toggles, sheets, breadcrumbs, toasts and more, in [`glossary/terms.json`](glossary/terms.json)
-- **Technical vocabulary** covers rate limiting, idempotency, hitboxes, loot tables, attack timing and more, in [`glossary/concepts.json`](glossary/concepts.json)
+- **2,030 technical terms** across 22 areas in [the glossary](glossary/concepts.json), including 920 game terms. These counts refer to this source tree. Check the changelog for the contents of a downloaded release.
 
-Something missing? Add a line to either file.
+Try explaining what you saw and what you wanted.
+
+| What you type | What to look for |
+| --- | --- |
+| I pressed jump right before landing | Jump buffering |
+| I need more monsters at once | Enemy cap |
+| How long do I get to pick up drops? | Loot window |
+| What can I sell the organs for? | Resale value |
+| The text goes outside of the button | Overflow |
+| Two things waiting on each other | Deadlock |
+
+Browse the examples and sources for [games](docs/game-vocabulary.md), [interfaces and design](docs/interface-vocabulary.md) and [software](docs/software-vocabulary.md). If a result misses the point, add the phrasing to the matching concept and add a question under [tests](tests). See the [agent guide](skills/quickvocab/SKILL.md) for local text lookup.
 
 ## 🔒 Privacy
 

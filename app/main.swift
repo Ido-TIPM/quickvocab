@@ -1,10 +1,23 @@
+import Foundation
+#if os(macOS)
 import AppKit
 import Carbon.HIToolbox
 import ScreenCaptureKit
 import Vision
+#else
+guard CommandLine.arguments.contains("--selftest") || CommandLine.arguments.contains("--lookup") else {
+    print("Use --selftest or --lookup \"words\" from the repository root.")
+    exit(2)
+}
+#endif
 
-let resources = Bundle.main.resourcePath ?? "."
-let glossaryPath = CommandLine.arguments.contains("--selftest") || CommandLine.arguments.contains("--ocr-test") ? "glossary/terms.json" : resources + "/terms.json"
+#if os(macOS)
+let sourceTree = CommandLine.arguments.contains("--selftest") || CommandLine.arguments.contains("--ocr-test")
+let resources = sourceTree ? "glossary" : (Bundle.main.resourcePath ?? ".")
+#else
+let resources = "glossary"
+#endif
+let glossaryPath = resources + "/terms.json"
 func loadGlossary() -> Glossary {
     guard let data = FileManager.default.contents(atPath: glossaryPath),
           let g = try? JSONDecoder().decode(Glossary.self, from: data) else {
@@ -14,11 +27,24 @@ func loadGlossary() -> Glossary {
 }
 let glossary = loadGlossary()
 let concepts: [Concept] = {
-    let path = CommandLine.arguments.contains("--selftest") || CommandLine.arguments.contains("--ocr-test") ? "glossary/concepts.json" : resources + "/concepts.json"
+    let path = resources + "/concepts.json"
     guard let d = FileManager.default.contents(atPath: path), let c = try? JSONDecoder().decode([Concept].self, from: d)
     else { fatalError("cannot read \(path)") }
     return c
 }()
+let conceptIndex = ConceptIndex(concepts)
+
+// Match a phrase offline before creating the application or asking for permissions.
+if CommandLine.arguments.dropFirst().first == "--lookup" {
+    guard CommandLine.arguments.count == 3 else {
+        FileHandle.standardError.write(Data("Usage: --lookup \"words\"\n".utf8))
+        exit(2)
+    }
+    let results = Array(conceptIndex.search(CommandLine.arguments[2]).prefix(3))
+    FileHandle.standardOutput.write(try JSONEncoder().encode(results))
+    print()
+    exit(0)
+}
 
 if CommandLine.arguments.contains("--selftest") {
     precondition(glossary.values.allSatisfy { $0.count == 2 })
@@ -31,15 +57,29 @@ if CommandLine.arguments.contains("--selftest") {
     precondition(lookup(Node(role: "AXFoo", roleDescription: "color well"), glossary).name == "Color Well")
     precondition(pick([Node(role: "AXStaticText"), Node(role: "AXButton")], glossary) == 1)
     precondition(pick([Node(role: "AXTextField"), Node(role: "AXButton")], glossary) == 0)
-    precondition(findWord("Middleware,", concepts)?.term == "Middleware")
-    precondition(findWord("caches", concepts)?.term == "Cache")
-    precondition(findWord("zzz", concepts) == nil)
-    precondition(findWord("APl endpoint", concepts)?.term == "API endpoint")
-    precondition(findWord("client-side prediction", concepts)?.term == "Client-side prediction")
-    precondition(findWord("N+1", concepts)?.term == "N+1 query")
-    precondition(search("agg", concepts).first?.term == "Aggro")
-    precondition(search("keeping a copy", concepts).first?.term == "Cache")
+    precondition(conceptIndex.findWord("Middleware,")?.term == "Middleware")
+    precondition(conceptIndex.findWord("caches")?.term == "Cache")
+    precondition(conceptIndex.findWord("zzz") == nil)
+    precondition(conceptIndex.findWord("APl endpoint")?.term == "API endpoint")
+    precondition(conceptIndex.findWord("client-side prediction")?.term == "Client-side prediction")
+    precondition(conceptIndex.findWord("N+1")?.term == "N+1 query")
+    precondition(conceptIndex.search("agg").first?.term == "Aggro")
+    precondition(conceptIndex.search("keeping a copy").first?.term == "Cache")
     precondition(Set(concepts.map(\.term)).count == concepts.count)
+    precondition(conceptIndex.search("latency").first?.term == "Latency")
+    precondition(conceptIndex.search("  ?!  ").isEmpty)
+    precondition(conceptIndex.findWord("latency")?.term == "Latency")
+    let protocols = ConceptIndex(["HTTP", "HTTPS"].map { Concept(term: $0, aka: [], area: "network", what: "", say: "") })
+    precondition(protocols.findWord("HTTPS")?.term == "HTTPS")
+    precondition(conceptIndex.findPhrase(in: ["APl", "endpoint"], at: 0)?.term == "API endpoint")
+    precondition(conceptIndex.findPhrase(in: ["cache", "invalidation"], at: 0)?.term == "Cache invalidation")
+    // Exercise every word position without screen capture or a dependency on Vision.
+    for c in concepts {
+        let line = c.term.split(whereSeparator: \.isWhitespace).map(String.init)
+        for i in line.indices {
+            precondition(conceptIndex.findPhrase(in: line, at: i)?.term == c.term, "phrase: \(c.term) at \(i)")
+        }
+    }
     // Questions in plain words must surface the right concept in the top 3.
     let asks: [(String, String)] = [
         ("limit how many requests one user can make", "Rate limiting"), ("keeping a copy of slow results", "Cache"),
@@ -52,11 +92,32 @@ if CommandLine.arguments.contains("--selftest") {
         ("delay before the attack hits", "Startup"), ("what it sells for", "Resale value"),
         ("when can I roll out of an attack", "Cancel window"), ("one organ each from a boss", "Loot draft"),
         ("run on a schedule", "Cron job"), ("rows that stay but marked deleted", "Soft delete")]
-    for (q, want) in asks { precondition(search(q, concepts).prefix(3).contains { $0.term == want }, "ask failed: \(q)") }
+    for (q, want) in asks { precondition(conceptIndex.search(q).prefix(3).contains { $0.term == want }, "ask failed: \(q)") }
+    struct Query: Decodable { let query: String; let term: String }
+    let files = FileManager.default
+    if files.fileExists(atPath: "tests") {
+        let names = try files.contentsOfDirectory(atPath: "tests").sorted()
+        for name in names where name.hasSuffix("-queries.json") {
+            let data = try Data(contentsOf: URL(fileURLWithPath: "tests/" + name))
+            let checks = try JSONDecoder().decode([Query].self, from: data)
+            precondition(!checks.isEmpty, "No queries in \(name)")
+            var misses = 0
+            for test in checks {
+                let top = conceptIndex.search(test.query).prefix(3).map(\.term)
+                if !top.contains(test.term) {
+                    print("Miss in \(name): \(test.query) expected \(test.term), got \(top)")
+                    misses += 1
+                }
+            }
+            print("\(name): \(checks.count - misses)/\(checks.count) in the first three results")
+            if misses > 0 { exit(1) }
+        }
+    }
     print("selftest ok (\(glossary.count) UI terms, \(concepts.count) concepts)")
     exit(0)
 }
 
+#if os(macOS)
 // `open QuickVocab.app --args --check out.txt` reports what the installed app itself can read.
 func check(to path: String) {
     var lines = ["trusted: \(AXIsProcessTrusted())"]
@@ -77,27 +138,36 @@ func check(to path: String) {
 // The only thing this does not cover is capturing the real screen, which needs the Screen Recording permission.
 func ocrTest() {
     var failures: [String] = [], total = 0
-    for size in [13.0, 26.0] {
+    for size: CGFloat in [13.0, 26.0] {
+        let font = NSFont.systemFont(ofSize: size)
+        let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.white]
+        let lead = "now    "
+        let leadWidth = (lead as NSString).size(withAttributes: attrs).width
         for c in concepts {
-            let word = c.term
-            let first = String(word.split(separator: " ")[0])
-            let font = NSFont.systemFont(ofSize: size)
-            let img = NSImage(size: NSSize(width: 400, height: 80), flipped: false) { rect in
-                NSColor(white: 0.1, alpha: 1).setFill()
-                rect.fill()
-                let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.white]
-                let lead = "now    "
-                let x = 40.0
-                (lead + word + "     here" as NSString).draw(at: NSPoint(x: x, y: 28), withAttributes: attrs)
-                return true
-            }
-            guard let cg = img.cgImage(forProposedRect: nil, context: nil, hints: nil) else { continue }
-            let lead = ("now    " as NSString).size(withAttributes: [.font: font]).width
-            let w = (first as NSString).size(withAttributes: [.font: font]).width
-            let center = CGPoint(x: (40 + lead + w / 2) / 400, y: (28 + size * 0.6) / 80)
             total += 1
-            let got = pickWord(in: cg, near: center, concepts)
-            if got?.concept == nil || (got?.concept?.term != c.term && got?.concept?.term != findWord(first, concepts)?.term) { failures.append("\(Int(size))pt \(c.term) -> read \(got?.word ?? "nothing") / \(got?.concept?.term ?? "no entry")") }
+            autoreleasepool {
+                let word = c.term
+                let first = String(word.split(separator: " ")[0])
+                let line = lead + word + "     here"
+                // Fit the entire test phrase even at 26pt. The live capture region stays unchanged.
+                let width = max(400, ceil((line as NSString).size(withAttributes: attrs).width) + 80)
+                let img = NSImage(size: NSSize(width: width, height: 80), flipped: false) { rect in
+                    NSColor(white: 0.1, alpha: 1).setFill()
+                    rect.fill()
+                    (line as NSString).draw(at: NSPoint(x: 40, y: 28), withAttributes: attrs)
+                    return true
+                }
+                guard let cg = img.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
+                    failures.append("\(Int(size))pt \(word) -> could not render test image")
+                    return
+                }
+                let w = (first as NSString).size(withAttributes: attrs).width
+                let center = CGPoint(x: (40 + leadWidth + w / 2) / width, y: (28 + size * 0.6) / 80)
+                let got = pickWord(in: cg, near: center, conceptIndex)
+                if got?.concept == nil || (got?.concept?.term != word && got?.concept?.term != conceptIndex.findWord(first)?.term) {
+                    failures.append("\(Int(size))pt \(word) -> read \(got?.word ?? "nothing") / \(got?.concept?.term ?? "no entry")")
+                }
+            }
         }
     }
     print("ocr-test: \(total - failures.count)/\(total) found their concept")
@@ -273,7 +343,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
 
     func controlTextDidChange(_ n: Notification) {
         let q = lookupField.stringValue
-        let hits = Array(search(q, concepts).prefix(4))
+        let hits = Array(conceptIndex.search(q).prefix(4))
         let ui = glossary.filter { $0.value[0].lowercased().contains(q.lowercased()) && q.count > 1 }.prefix(2).map { $0.value }
         var out = hits.map { "\($0.term)  (\($0.area))\n\($0.what)\n“\($0.say)”" }
         out += ui.map { "\($0[0])  (ui)\n“\($0[1])”" }
@@ -308,7 +378,7 @@ final class App: NSObject, NSApplicationDelegate, NSSearchFieldDelegate {
             guard let image = try? await SCScreenshotManager.captureImage(contentFilter: filter, configuration: cfg) else { return }
             let center = CGPoint(x: (point.x - display.frame.minX - box.minX) / box.width,
                                  y: 1 - (point.y - display.frame.minY - box.minY) / box.height)
-            let found = pickWord(in: image, near: center, concepts)
+            let found = pickWord(in: image, near: center, conceptIndex)
             await MainActor.run {
                 guard let best = found else { return self.show("No text under the pointer", at: mouse) }
                 guard let c = best.concept else { return self.show("“\(best.word)”\nNo entry yet.  ⌃⌥L to search, or add it to glossary/concepts.json", at: mouse) }
@@ -499,3 +569,4 @@ for (title, items) in [("QuickVocab", [("Quit QuickVocab", #selector(App.quitApp
 }
 app.mainMenu = mainMenu
 app.run()
+#endif

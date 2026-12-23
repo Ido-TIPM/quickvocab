@@ -1,6 +1,6 @@
 # QuickVocab for Windows: hover to name UI elements. UI Automation only: no screenshots, no network.
 # Keep this file ASCII: Windows PowerShell 5.1 misreads UTF-8 without a BOM.
-param([switch]$SelfTest)
+param([switch]$SelfTest, [string]$Lookup)
 $ErrorActionPreference = 'Stop'
 $path = Join-Path $PSScriptRoot '..\glossary\terms.json'
 $glossary = Get-Content -Raw -Encoding UTF8 $path | ConvertFrom-Json
@@ -9,39 +9,23 @@ $glossary = Get-Content -Raw -Encoding UTF8 $path | ConvertFrom-Json
 $data = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '..\glossary\concepts.json')
 $raw = $data | ConvertFrom-Json
 $concepts = @(foreach ($c in $raw) { $c })
-$stop = 'what','that','this','with','when','word','term','called','does','have','from','thing','make','like','your','about','which','where','there','their'
-function Get-Norm($s) { -join ($s.ToLower().ToCharArray() | Where-Object { [char]::IsLetterOrDigit($_) -or $_ -eq '+' -or $_ -eq '*' }) }
-# Normalize the shared glossary once instead of once per character typed.
-$conceptIndex = foreach ($entry in $concepts) {
-  [pscustomobject]@{
-    Concept = $entry
-    Names = @(@($entry.term) + @($entry.aka) | ForEach-Object { Get-Norm $_ })
-    Summary = Get-Norm $entry.what
-    Hay = ($entry.what + ' ' + $entry.say + ' ' + ($entry.aka -join ' ')).ToLower()
-  }
+Add-Type -Path (Join-Path $PSScriptRoot 'ConceptSearch.cs')
+$conceptIndex = New-Object ConceptSearch
+foreach ($entry in $concepts) {
+  $conceptIndex.Add($entry.term, $entry.aka, $entry.area, $entry.what, $entry.say)
 }
-# Typed lookup: exact name beats prefix beats words inside the definition; a question in plain words scores by shared words.
+
 function Search-Concepts($q) {
-  $n = Get-Norm $q
-  if (-not $n) { return @() }
-  $ws = @($q.ToLower() -split '[^a-z]+' | Where-Object { $_.Length -gt 3 -and $stop -notcontains $_ })
-  $scored = foreach ($entry in $conceptIndex) {
-    $c = $entry.Concept
-    $names = $entry.Names
-    $s = 0
-    if ($names -contains $n) { $s = 4 }
-    else {
-      foreach ($name in $names) {
-        if ($name.StartsWith($n)) { $s = 3; break }
-        if ($name.Contains($n)) { $s = 2 }
-      }
-      if (!$s -and ($entry.Summary.Contains($n) -or $c.area.Contains($n))) { $s = 1 }
-    }
-    $o = 0
-    foreach ($word in $ws) { if ($entry.Hay.Contains($word.TrimEnd('s'))) { $o++ } }
-    if ($s * 10 + $o -gt 0) { [pscustomobject]@{ C = $c; Score = $s * 10 + $o } }
-  }
-  @($scored | Sort-Object Score -Descending | ForEach-Object { $_.C })
+  foreach ($id in $conceptIndex.Find($q)) { $concepts[$id] }
+}
+
+# For local agents. Return before loading any window, hooks or accessibility APIs.
+if ($PSBoundParameters.ContainsKey('Lookup')) {
+  if ($SelfTest) { throw 'Choose -Lookup or -SelfTest' }
+  [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+  $matchesForQuery = @(Search-Concepts $Lookup | Select-Object -First 3)
+  ConvertTo-Json -InputObject $matchesForQuery -Depth 3 -Compress
+  exit 0
 }
 
 # UI Automation control type -> glossary key (the glossary uses the macOS role names)
@@ -161,6 +145,21 @@ if ($SelfTest) {
              'when can I roll out of an attack' = 'Cancel window'; 'one organ each from a boss' = 'Loot draft' }
   foreach ($q in $asks.Keys) { Check (@(Search-Concepts $q | Select-Object -First 3 | ForEach-Object { $_.term }) -contains $asks[$q]) "ask: $q" }
   foreach ($k in $roles.Values) { Check ($glossary.PSObject.Properties[$k]) "glossary has $k" }
+  $fixtures = Join-Path $PSScriptRoot '..\tests'
+  if (Test-Path $fixtures) {
+    foreach ($file in Get-ChildItem -Path $fixtures -Filter '*-queries.json') {
+      $questions = Get-Content -Encoding UTF8 -Raw $file.FullName | ConvertFrom-Json
+      $first = 0
+      $fail = @()
+      foreach ($case in $questions) {
+        $best = @(Search-Concepts $case.query | Select-Object -First 3 | ForEach-Object { $_.term })
+        if ($best -notcontains $case.term) { $fail += "$($case.query) -> $($case.term) got $($best -join ', ')" }
+        if ($best[0] -eq $case.term) { $first++ }
+      }
+      "Tested $($questions.Count) $($file.Name) ($first first)"
+      Check ($fail.Count -eq 0) ($fail -join [Environment]::NewLine)
+    }
+  }
   'selftest ok'
   exit 0
 }

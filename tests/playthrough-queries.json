@@ -1,0 +1,98 @@
+[
+  {
+    "query": "send me a video of a new run with audio",
+    "term": "Gameplay capture"
+  },
+  {
+    "query": "show me a full run where you make the choices",
+    "term": "Playthrough"
+  },
+  {
+    "query": "start the next run with a new route",
+    "term": "Run"
+  },
+  {
+    "query": "walk me through how to equip the new weapon",
+    "term": "Gameplay walkthrough"
+  },
+  {
+    "query": "stop once you beat a boss",
+    "term": "Boss encounter"
+  },
+  {
+    "query": "a smaller boss halfway through the dungeon",
+    "term": "Miniboss"
+  },
+  {
+    "query": "let us fight just the bosses one after another",
+    "term": "Boss rush"
+  },
+  {
+    "query": "a break between waves to choose where to go",
+    "term": "Intermission"
+  },
+  {
+    "query": "the character who sells me weapons",
+    "term": "Vendor"
+  },
+  {
+    "query": "show me the shop in town and actually buy something",
+    "term": "In-game shop"
+  },
+  {
+    "query": "get back something i sold by mistake",
+    "term": "Buyback"
+  },
+  {
+    "query": "change which items the merchant has for sale each wave",
+    "term": "Vendor stock"
+  },
+  {
+    "query": "walk around grabbing the loot and show me what you pick up",
+    "term": "Item pickup"
+  },
+  {
+    "query": "i need to inspect gear and see its effects",
+    "term": "Item inspection"
+  },
+  {
+    "query": "bag is full give me one more space",
+    "term": "Inventory slot"
+  },
+  {
+    "query": "put on the armor I picked up",
+    "term": "Equip"
+  },
+  {
+    "query": "take this helmet off but keep it in my bag",
+    "term": "Unequip"
+  },
+  {
+    "query": "harvest an organ from a dead monster",
+    "term": "Harvesting"
+  },
+  {
+    "query": "only organs should drop from a boss",
+    "term": "Post-boss reward"
+  },
+  {
+    "query": "hold the button to keep attacking until i let go",
+    "term": "Hold to repeat"
+  },
+  {
+    "query": "quick strike while heavy is still cooling down",
+    "term": "Follow-up attack"
+  },
+  {
+    "query": "roll out of a knockdown as i get up",
+    "term": "Recovery roll"
+  },
+  {
+    "query": "a town where the party can visit several services",
+    "term": "Quest hub"
+  },
+  {
+    "query": "show me the last few hits that killed me",
+    "term": "Combat log"
+  }
+]
