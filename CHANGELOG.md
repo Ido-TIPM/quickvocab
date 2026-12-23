@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Expanded the offline glossary to 2,598 terms across 23 areas, with 8,616 aliases. Added guides for combat, audio, shop controls, design, frontend and backend development, AI and machine learning, and other everyday requests.
-- Improved exact-name, phrase and plain-language matching on Windows and macOS. Added 2,479 example questions with expected results.
+- Expanded the offline glossary to 2,602 terms across 23 areas, with 8,693 aliases. Added guides for combat, audio, shop controls, design, frontend and backend development, AI and machine learning, and other everyday requests.
+- Improved exact-name, phrase and plain-language matching on Windows and macOS. Added 2,524 example questions with expected results.
 - Added local JSON lookup for scripts and agents. The lookup command exits before launching the overlay.
 - Improved recognition of longer technical names under the pointer on Mac.
 

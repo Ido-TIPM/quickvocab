@@ -3831,7 +3831,11 @@
   "term": "Ability charge",
   "aka": [
    "stored uses",
-   "skill charges"
+   "skill charges",
+   "uses remaining",
+   "charges left",
+   "how many charges",
+   "uses before a recharge"
   ],
   "area": "gaming",
   "what": "One use of an ability that can hold several uses at once.",
@@ -7608,7 +7612,13 @@
    "polyphony limit",
    "simultaneous sound limit",
    "overlapping sound effects",
-   "copies of the same sound"
+   "copies of the same sound",
+   "overlapping metal clanks",
+   "sounds on top of each other",
+   "clashing sounds",
+   "playing on top of one another",
+   "simultaneous clangs",
+   "how many sounds at once"
   ],
   "area": "gaming",
   "what": "How many sound instances can play at the same time and which ones get priority.",
@@ -8245,7 +8255,12 @@
    "seconds until I can use",
    "skill recharges",
    "recharge ring",
-   "attacks are ready"
+   "attacks are ready",
+   "countdown on the ability",
+   "dash comes back",
+   "skill countdown",
+   "time left on my skill",
+   "when I can trigger it again"
   ],
   "area": "gaming",
   "what": "A visual cue showing when an ability will be available again.",
@@ -13441,7 +13456,10 @@
    "leading",
    "line spacing",
    "vertical text spacing",
-   "space between lines"
+   "space between lines",
+   "room between lines",
+   "paragraph line spacing",
+   "space between the lines"
   ],
   "area": "typography",
   "what": "The vertical distance between successive lines of text.",
@@ -13717,7 +13735,8 @@
   "aka": [
    "inner space",
    "inside spacing",
-   "space inside"
+   "space inside",
+   "room inside the button"
   ],
   "area": "css",
   "what": "The space between content and its own border.",
@@ -22140,7 +22159,11 @@
    "who dealt damage",
    "damage history",
    "list of hits",
-   "when damage happened"
+   "when damage happened",
+   "buff history",
+   "review combat events",
+   "look back at the fight",
+   "activation history"
   ],
   "area": "gaming",
   "what": "A record of combat events that can explain damage, healing and status changes.",
@@ -24312,7 +24335,13 @@
    "who gets the boost",
    "who gets the bonus",
    "who got my gift",
-   "who received the effect"
+   "who received the effect",
+   "effect recipient",
+   "gets the shield",
+   "received the shield",
+   "who did I just heal",
+   "who got the heal",
+   "who got the buff"
   ],
   "area": "gaming",
   "what": "The player or character who receives a gift, graft or effect.",
@@ -28577,7 +28606,9 @@
    "swords clang",
    "metal on metal",
    "weapon lands",
-   "metal clang"
+   "metal clang",
+   "metal clank",
+   "blades touch"
   ],
   "area": "gaming",
   "what": "The sound of contact between objects, such as a blade striking another blade or a hammer hitting a shield.",
@@ -28824,7 +28855,13 @@
    "sound cooldown",
    "prevent rapid retriggers",
    "time between sound triggers",
-   "sound firing several times"
+   "sound firing several times",
+   "minimum delay between sounds",
+   "sound repeat interval in milliseconds",
+   "duplicate impact sounds",
+   "second impact sound",
+   "duplicate hit sounds",
+   "sound triggers too quickly"
   ],
   "area": "gaming",
   "what": "The minimum delay before a repeated sound is allowed to start again under a playback rule.",
@@ -29262,7 +29299,12 @@
    "which piece of gear",
    "who's giving me",
    "where the boost came from",
-   "what gave me this buff"
+   "what gave me this buff",
+   "what caused this buff",
+   "where my extra speed came from",
+   "where did this speed boost come from",
+   "made me run faster",
+   "gave me the shield"
   ],
   "area": "gaming",
   "what": "The item, ability or character responsible for applying an effect. The source can differ from the character receiving it.",
@@ -29282,7 +29324,12 @@
    "skill has activated",
    "passive kicks in",
    "bonus goes off",
-   "just went off"
+   "just went off",
+   "equipment activated",
+   "items triggered",
+   "skills went off",
+   "went off together",
+   "multiple procs"
   ],
   "area": "gaming",
   "what": "A brief signal that identifies an ability or effect as it triggers.",
@@ -29303,7 +29350,9 @@
    "buffs are still active",
    "row of buff icons",
    "buffs I have",
-   "how long my buffs last"
+   "how long my buffs last",
+   "buffs are still on",
+   "effects still running"
   ],
   "area": "gaming",
   "what": "A HUD area showing the active effects on a character, often with icons, remaining time or stack counts.",
@@ -29320,7 +29369,12 @@
    "health bars over enemies",
    "name tags get in the way",
    "icons block the view",
-   "bar blocks my view"
+   "bar blocks my view",
+   "buffs are covering",
+   "buff icons block",
+   "icons cover the action",
+   "icons block the fight",
+   "status icons hide"
   ],
   "area": "gaming",
   "what": "An interface element covering part of the scene the player needs to see.",
@@ -29388,5 +29442,60 @@
   "area": "ux",
   "what": "Keeping the same item selected when a view reopens or a list changes.",
   "say": "Open the shop with my last item selected when I come back. If stock changes, use the item ID to find it and clear the selection if it is gone."
+ },
+ {
+  "term": "UI overlap",
+  "aka": [
+   "overlapping controls",
+   "overlapping UI elements",
+   "hidden by the cursor",
+   "highlight covers",
+   "on top of the words",
+   "cursor hides the text",
+   "selection arrow hides",
+   "pointer covers"
+  ],
+  "area": "ui",
+  "what": "Two interface elements occupy some of the same space. One can obscure part of a sentence or control.",
+  "say": "Leave room for the shop menu cursor so the dialogue stays readable as I move between choices."
+ },
+ {
+  "term": "Text clipping",
+  "aka": [
+   "clipped text",
+   "text gets cut off",
+   "bottoms of the letters",
+   "last line is cut off",
+   "half a line of text"
+  ],
+  "area": "ui",
+  "what": "A drawing boundary hides part of the text. It can cut through letters or hide a whole line.",
+  "say": "Let the dialogue box grow when the text wraps. Check that the bottom of the second line is visible at larger sizes."
+ },
+ {
+  "term": "Vertical spacing",
+  "aka": [
+   "vertical gap",
+   "space below the heading",
+   "gap below the title",
+   "distance below the header",
+   "room above the menu choices",
+   "space above the first button"
+  ],
+  "area": "design",
+  "what": "The gap between interface elements arranged one above another. A larger gap can separate a heading from a group of related controls.",
+  "say": "Leave more room between the title and the list of menu choices. Keep the choices closer together."
+ },
+ {
+  "term": "Per-player HUD",
+  "aka": [
+   "individual HUD",
+   "player-specific HUD",
+   "separate panel for each player",
+   "own health meter"
+  ],
+  "area": "gaming",
+  "what": "A display tied to one player's actions and resources, such as health, ammo and remaining ability uses.",
+  "say": "Give all four players separate labeled panels on the shared screen. Show each player's remaining item charges."
  }
 ]
