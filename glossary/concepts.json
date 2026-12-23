@@ -817,7 +817,12 @@
  },
  {
   "term": "Lobby",
-  "aka": [],
+  "aka": [
+   "room before the match",
+   "where friends join",
+   "choose before joining",
+   "invite screen before playing"
+  ],
   "area": "gaming",
   "what": "Waiting room before a match starts.",
   "say": "Show who is ready in the lobby."
@@ -1016,7 +1021,10 @@
  {
   "term": "Checkpoint",
   "aka": [
-   "save point"
+   "save point",
+   "last save point",
+   "restart from my last checkpoint",
+   "resume at the last checkpoint"
   ],
   "area": "gaming",
   "what": "A place that saves progress.",
@@ -5295,7 +5303,11 @@
    "fit everyone on screen",
    "both in the shot",
    "we all fit",
-   "players on one screen"
+   "players on one screen",
+   "four player view",
+   "shared screen camera",
+   "keep all four players in view",
+   "camera for all of us"
   ],
   "area": "gaming",
   "what": "Several players stay visible in one view during local play.",
@@ -5305,7 +5317,11 @@
   "term": "Character turnaround",
   "aka": [
    "model sheet",
-   "character reference sheet"
+   "character reference sheet",
+   "front side and back views",
+   "views from every angle",
+   "see the front and back of a character",
+   "character turn around"
   ],
   "area": "gaming",
   "what": "Matching views of a character from several angles for consistent modeling.",
@@ -8364,7 +8380,14 @@
    "player tag",
    "name tag",
    "names above",
-   "name over my head"
+   "name over my head",
+   "player labels",
+   "player number over my head",
+   "name above my character",
+   "label above each player",
+   "number above each player",
+   "names above our heads",
+   "floating player names"
   ],
   "area": "gaming",
   "what": "A label attached to a character that identifies them during play.",
@@ -21924,7 +21947,11 @@
    "film yourself playing",
    "video with sound",
    "record a run",
-   "screen recording of gameplay"
+   "screen recording of gameplay",
+   "show me a complete run",
+   "gameplay video",
+   "record the test run",
+   "record a playthrough"
   ],
   "area": "gaming",
   "what": "Recording the picture and audio produced while someone plays a game.",
@@ -22409,7 +22436,16 @@
    "capture a still",
    "still picture",
    "take a screenshot",
-   "save a still"
+   "save a still",
+   "gameplay screenshot",
+   "in-game screenshot",
+   "a still from the game",
+   "screenshot of the game",
+   "picture of gameplay",
+   "screen shot",
+   "stills from the game",
+   "stills from the actual gameplay",
+   "gameplay stills"
   ],
   "area": "media",
   "what": "A still image of the contents of a screen, window or selected region at one moment.",
@@ -24054,7 +24090,10 @@
    "buy price",
    "shop price",
    "how much it costs",
-   "cost to buy"
+   "cost to buy",
+   "own price",
+   "price I will pay",
+   "what it costs me"
   ],
   "area": "gaming",
   "what": "The amount a player pays a shop to acquire an item.",
@@ -24185,7 +24224,9 @@
    "which of these characters",
    "spot myself",
    "which one is my character",
-   "which player I am"
+   "which player I am",
+   "numbers over our heads",
+   "ring at my feet"
   ],
   "area": "gaming",
   "what": "A distinct symbol, number or shape that follows a player so their character is easy to identify beside others.",
@@ -29562,7 +29603,12 @@
    "labels on top of each other",
    "names on top of each other",
    "space out the labels",
-   "prices covering each other"
+   "prices covering each other",
+   "crowded player labels",
+   "labels cover each other",
+   "overlapping player names",
+   "numbers overlap",
+   "player tags overlap"
   ],
   "area": "gaming",
   "what": "Two labels or markers overlap on screen, making one or both hard to read.",
@@ -30089,5 +30135,256 @@
   "area": "gaming",
   "what": "An ordinary object or broken part used as a weapon. Its reach and durability can differ from purpose-built gear.",
   "say": "Let the player pick up a table leg in the pit. Use a short swing that breaks the wood on impact."
+ },
+ {
+  "term": "Character select screen",
+  "aka": [
+   "character select",
+   "character selection",
+   "choose my character",
+   "pick a fighter",
+   "choose who to play",
+   "pick who I play",
+   "roster screen",
+   "character selection gallery",
+   "which hero to play",
+   "choose a playable character",
+   "pick a starter",
+   "choose a different starter",
+   "pick who we start as",
+   "starting character selection"
+  ],
+  "area": "gaming",
+  "what": "The menu where a player chooses a character for a match or a run. It can show available choices, locked slots and a preview of each character’s abilities.",
+  "say": "Let me compare two characters on the character select screen before I commit to one."
+ },
+ {
+  "term": "Playable roster",
+  "aka": [
+   "playable characters",
+   "all the fighters",
+   "playable cast",
+   "which ones can I play",
+   "entire roster",
+   "all the characters I can unlock",
+   "selectable characters",
+   "whole roster",
+   "entire cast of playable characters",
+   "characters available",
+   "cast of characters",
+   "characters in a lineup",
+   "which characters are playable"
+  ],
+  "area": "gaming",
+  "what": "The set of characters a player can control. Some can be available immediately while others unlock through play.",
+  "say": "Show the whole playable roster with separate counts for discovered and unlocked characters."
+ },
+ {
+  "term": "Character creator",
+  "aka": [
+   "character creation",
+   "make my own character",
+   "build my own hero",
+   "customize my character",
+   "change my character's appearance",
+   "customise my character",
+   "pick my background",
+   "change my hair",
+   "choose a skin color",
+   "face and hair",
+   "choose my hairstyle",
+   "customize my face",
+   "edit my appearance"
+  ],
+  "area": "gaming",
+  "what": "A tool for choosing a character’s appearance, identity or starting traits. It can show which choices change gameplay.",
+  "say": "Show the benefit and cost of each background in the character creator, and let me undo a choice before play."
+ },
+ {
+  "term": "Model viewer",
+  "aka": [
+   "3D viewer",
+   "character gallery",
+   "model gallery",
+   "see the models up close",
+   "rotate the model",
+   "turn the character around",
+   "inspect the 3D model",
+   "model preview",
+   "creature gallery",
+   "companion gallery",
+   "rotate the preview",
+   "spin the model",
+   "spin them to see",
+   "look at the model from behind",
+   "zoom in on a model"
+  ],
+  "area": "gaming",
+  "what": "An interactive view of a 3D asset. A player or artist can rotate the camera, change poses or examine parts without affecting a match.",
+  "say": "Open a model viewer from each unlocked entry. Let me rotate the model with the right stick and reset the view."
+ },
+ {
+  "term": "Pose sheet",
+  "aka": [
+   "pose reference sheet",
+   "different poses",
+   "pose gallery",
+   "same character in different poses",
+   "walk and attack poses",
+   "sheet of poses",
+   "poses of my companion"
+  ],
+  "area": "gaming",
+  "what": "A set of views of one character in different poses. It helps an artist compare silhouette, weight and gesture from one action to the next.",
+  "say": "Make a six-view pose sheet showing how the shield bearer stands, runs and braces."
+ },
+ {
+  "term": "Contact sheet",
+  "aka": [
+   "thumbnail grid of frames",
+   "contact print",
+   "frame thumbnails",
+   "screenshots side by side",
+   "all the shots on one page",
+   "grid of screenshots"
+  ],
+  "area": "gaming",
+  "what": "A grid of smaller images that makes it easy to compare many shots or frames at once.",
+  "say": "Put the same moment from all four camera tests on a contact sheet and label the angles."
+ },
+ {
+  "term": "Hysteresis",
+  "aka": [
+   "different enter and exit thresholds",
+   "different on and off thresholds",
+   "flickers at the boundary",
+   "keeps switching sides",
+   "labels keep jumping back and forth",
+   "oscillates around a threshold",
+   "labels move back and forth",
+   "labels don't stay put",
+   "keeps flipping sides"
+  ],
+  "area": "gaming",
+  "what": "A rule that uses different thresholds to enter and leave a state. Small changes around one boundary then cause fewer rapid switches.",
+  "say": "Use hysteresis to keep a name tag on its current side until the other position has meaningfully more room."
+ },
+ {
+  "term": "Camera pitch",
+  "aka": [
+   "pitch angle",
+   "downward camera angle",
+   "steeper camera angle",
+   "camera angle from above",
+   "look down more",
+   "angle the camera down",
+   "how high the camera looks down"
+  ],
+  "area": "gaming",
+  "what": "The vertical angle of a camera relative to the horizon. A steeper downward view can separate rows of players while making faces harder to see.",
+  "say": "Compare two camera pitch angles at the same zoom. Check whether players can still read a fast jab in the back row."
+ },
+ {
+  "term": "Cosmetic item",
+  "aka": [
+   "cosmetic gear",
+   "cosmetic skins",
+   "appearance only",
+   "character skins",
+   "looks only",
+   "outfit without stats",
+   "clothing without stats",
+   "just for looks",
+   "weapon skins",
+   "armor skins",
+   "unlock a weapon appearance"
+  ],
+  "area": "gaming",
+  "what": "An item that changes appearance or presentation without a gameplay benefit. A costume that changes movement or defense also acts as equipment.",
+  "say": "Keep cosmetic items separate from armor so applying a new look leaves my movement and defense alone."
+ },
+ {
+  "term": "Wardrobe",
+  "aka": [
+   "outfit menu",
+   "different outfits",
+   "change my clothes",
+   "switch costumes",
+   "choose an outfit",
+   "change outfits",
+   "outfit collection",
+   "change how I'm dressed"
+  ],
+  "area": "gaming",
+  "what": "A screen or location for browsing, previewing and choosing a character’s clothing. It can distinguish permanent unlocks from outfits available for one run.",
+  "say": "In the wardrobe, tell me which coats I keep on death and what I have to do to unlock the next one."
+ },
+ {
+  "term": "Transmogrification",
+  "aka": [
+   "transmog",
+   "transfer an appearance",
+   "use the look of another item",
+   "keep my stats but change the look",
+   "armor skin swap",
+   "keep the stats of my armor",
+   "change appearance without changing stats",
+   "transmog weapon",
+   "armor transmog",
+   "transmog my gear",
+   "transmog a sword",
+   "weapon transmog"
+  ],
+  "area": "gaming",
+  "what": "Giving a weapon or piece of armor another item's appearance while retaining the original equipment’s gameplay properties.",
+  "say": "Let me use the bronze mask’s appearance on my helmet without giving up the helmet’s protection."
+ },
+ {
+  "term": "Dynamic pricing",
+  "aka": [
+   "prices change",
+   "variable shop prices",
+   "price changes with supply",
+   "scarcity pricing",
+   "prices fluctuate",
+   "cheaper if they like me",
+   "reputation discounts",
+   "prices depend on reputation",
+   "different prices for each player"
+  ],
+  "area": "gaming",
+  "what": "A rule that adjusts a price using conditions such as supply, time or the buyer’s standing. A shop can explain these adjustments before purchase.",
+  "say": "Show the base price, shortage surcharge and my reputation discount before I accept a trade."
+ },
+ {
+  "term": "Faction reputation",
+  "aka": [
+   "standing with a faction",
+   "reputation with the guards",
+   "my reputation",
+   "faction standing",
+   "how much a faction likes me",
+   "how much the shopkeepers trust me",
+   "personal reputation"
+  ],
+  "area": "gaming",
+  "what": "A measure of how a group regards a character. It can affect shop access, prices, quests or who comes to help in a fight.",
+  "say": "When I steal, lower my own reputation with the guards and leave my teammates’ standing unchanged."
+ },
+ {
+  "term": "Price breakdown",
+  "aka": [
+   "explain the price",
+   "price details",
+   "show the discount",
+   "price modifiers",
+   "why does it cost more",
+   "shop price calculation",
+   "base price and fees",
+   "how the price is calculated"
+  ],
+  "area": "gaming",
+  "what": "A display of the base amount, individual adjustments and final cost of a transaction.",
+  "say": "Explain why this merchant charges me more by listing the base price, town shortage and my personal discount side by side."
  }
 ]
