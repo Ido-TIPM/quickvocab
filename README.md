@@ -72,9 +72,31 @@ Try explaining what you saw and what you wanted.
 
 Browse the examples and sources for [games](docs/game-vocabulary.md), [playtests and recordings](docs/playtest-vocabulary.md), [interfaces and design](docs/interface-vocabulary.md), [software](docs/software-vocabulary.md) and [questions across all 23 areas](docs/breadth-vocabulary.md). If a result misses the point, add the phrasing to the matching concept and add a question under [tests](tests). See the [agent guide](skills/quickvocab/SKILL.md) for local text lookup.
 
+## 🪄 Better prompts in your AI tool (optional)
+
+Write the way you talk. The hook asks your agent to restate each prompt with a clear target, the right terms and a finish line, then get to work:
+
+> **You:** the page jumps around when it loads, fix it<br>
+> **Prompt:** Fix the layout shift (CLS) on the orders page, and confirm nothing moves during load.
+
+It also searches your agent's memory files, and any notes folders you add, and passes along the best matches. Needs Python 3.10+.
+
+| You want to | Run in the quickvocab folder (`py -3` on Windows, `python3` on Mac) |
+|---|---|
+| **Connect** Claude Code, Codex, Cursor and Antigravity, whichever are set up | `py -3 hooks/install.py` |
+| **Add a notes folder** of `.md` files | `py -3 hooks/install.py --notes "path/to/notes"` |
+| **Search** your notes | `py -3 hooks/recall.py search "words, names, numbers"` |
+| **See what each lookup found** | `py -3 hooks/recall.py trace` |
+| **Disconnect** | `py -3 hooks/install.py --remove` |
+
+Set up each computer the same way: clone the repo, then connect. `git pull` updates it.
+
+**Your own words:** put company or project terms in `~/.quickvocab/words.json`, in the same format as [the glossary](glossary/concepts.json). They stay on your computer; copy that file to your other devices yourself. A `~/.quickvocab/rules.md` replaces the [rewrite rules](hooks/prompt-upgrade.md).
+
 ## 🔒 Privacy
 
-- No network calls, and nothing is saved.
+- The app makes no network calls and saves nothing.
+- The optional prompt hook makes no network calls either. It keeps a search index of your notes and a log of the words in your prompts in `~/.quickvocab`. What it finds becomes part of your prompt, so your AI tool's provider sees it.
 - Interface parts are read from the operating system's accessibility tree, not from pictures of your screen.
 - **Optional, Mac only:** games, terminals and canvas drawings have no accessibility tree. If you choose **Read words in games and terminals** and allow Screen Recording, it captures a small area around your pointer, reads the words on your Mac with Apple's Vision, and discards it.
 
