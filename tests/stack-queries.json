@@ -1,0 +1,1038 @@
+[
+ {
+  "query": "What do you call the part of the website that people see and use?",
+  "term": "Frontend"
+ },
+ {
+  "query": "What if one developer builds both sides of a web app?",
+  "term": "Full stack"
+ },
+ {
+  "query": "What is the program I use to open websites?",
+  "term": "Web browser"
+ },
+ {
+  "query": "How can I catch type mistakes in my JavaScript before I run it?",
+  "term": "TypeScript"
+ },
+ {
+  "query": "Turn this repeated bit of the page into a reusable piece",
+  "term": "React component"
+ },
+ {
+  "query": "Why does my entire list draw again after a single checkbox changes?",
+  "term": "React re-render"
+ },
+ {
+  "query": "Start listening when the chart first appears on screen",
+  "term": "Component mount"
+ },
+ {
+  "query": "What happens to local state when the component is removed?",
+  "term": "Component unmount"
+ },
+ {
+  "query": "Where can I keep a timer handle without rendering again?",
+  "term": "React ref"
+ },
+ {
+  "query": "Reuse the same React logic in two components without sharing their state",
+  "term": "React hook"
+ },
+ {
+  "query": "Can I put all the cart state changes in one function?",
+  "term": "Reducer"
+ },
+ {
+  "query": "Where should I keep shared app state that several screens use?",
+  "term": "State store"
+ },
+ {
+  "query": "Can we compute the total from the items instead of saving it twice?",
+  "term": "Derived state"
+ },
+ {
+  "query": "Stop the timer as soon as I leave this screen",
+  "term": "React effect"
+ },
+ {
+  "query": "Can React skip rendering unchanged rows when their props are the same?",
+  "term": "React memo"
+ },
+ {
+  "query": "Can the popup render outside the parent that clips it?",
+  "term": "React portal"
+ },
+ {
+  "query": "How can React show a loading fallback until this section is ready?",
+  "term": "Suspense"
+ },
+ {
+  "query": "Let typing interrupt a slow React update",
+  "term": "React transition"
+ },
+ {
+  "query": "Let the slow list lag behind the input while I type",
+  "term": "Deferred value"
+ },
+ {
+  "query": "Can I run this React component on the server and leave its code out of the browser?",
+  "term": "Server component"
+ },
+ {
+  "query": "Which React component can use click handlers and local state in the browser?",
+  "term": "Client component"
+ },
+ {
+  "query": "Update one static page without rebuilding the whole website",
+  "term": "Incremental static regeneration"
+ },
+ {
+  "query": "How do I fetch data from an API in browser JavaScript?",
+  "term": "Fetch API"
+ },
+ {
+  "query": "Cancel the old search request while I'm still typing",
+  "term": "AbortController"
+ },
+ {
+  "query": "An earlier search overwrites the latest result if I type fast",
+  "term": "Stale response"
+ },
+ {
+  "query": "Undo the like if saving it fails",
+  "term": "Optimistic rollback"
+ },
+ {
+  "query": "After saving an edit how do I mark a query stale and fetch fresh data?",
+  "term": "Query invalidation"
+ },
+ {
+  "query": "Why do my network requests wait for one another?",
+  "term": "Request waterfall"
+ },
+ {
+  "query": "I want Back to restore the previous filters without reloading the page",
+  "term": "History API"
+ },
+ {
+  "query": "How do I read and change the filters in the URL using JavaScript?",
+  "term": "URLSearchParams"
+ },
+ {
+  "query": "How do I send form fields and a file together?",
+  "term": "FormData"
+ },
+ {
+  "query": "Show a preview before I upload the file",
+  "term": "Object URL"
+ },
+ {
+  "query": "Keep all the open tabs in sync when I sign out",
+  "term": "BroadcastChannel"
+ },
+ {
+  "query": "Pause the animation when I switch to another tab",
+  "term": "Page Visibility API"
+ },
+ {
+  "query": "Where can my service worker store responses to use offline?",
+  "term": "Cache API"
+ },
+ {
+  "query": "Why does Back instantly restore the entire page as I left it?",
+  "term": "Back-forward cache"
+ },
+ {
+  "query": "Can the browser check the form before sending it?",
+  "term": "Client-side validation"
+ },
+ {
+  "query": "Only send the editor code to people who open it",
+  "term": "Code splitting"
+ },
+ {
+  "query": "Load the chart module at runtime when I open the report",
+  "term": "Dynamic import"
+ },
+ {
+  "query": "Don't ship code our app never uses",
+  "term": "Tree shaking"
+ },
+ {
+  "query": "Make errors in the compressed website point to my original file",
+  "term": "Source map"
+ },
+ {
+  "query": "Show code changes without resetting the whole page",
+  "term": "Hot module replacement"
+ },
+ {
+  "query": "Which browser thread handles clicks and runs page scripts?",
+  "term": "Main thread"
+ },
+ {
+  "query": "The browser becomes unresponsive while this script runs",
+  "term": "Long task"
+ },
+ {
+  "query": "What must the browser load before it can show anything?",
+  "term": "Critical rendering path"
+ },
+ {
+  "query": "What is it called when the browser recalculates element sizes and positions?",
+  "term": "Browser layout"
+ },
+ {
+  "query": "Which part of my app runs on the server behind the scenes?",
+  "term": "Backend"
+ },
+ {
+  "query": "What is the setup where an app requests data from a server?",
+  "term": "Client-server model"
+ },
+ {
+  "query": "How does the server match a URL to the right code?",
+  "term": "Request routing"
+ },
+ {
+  "query": "What runs when a particular API call arrives?",
+  "term": "Request handler"
+ },
+ {
+  "query": "What is the pattern with separate models views and controllers?",
+  "term": "MVC"
+ },
+ {
+  "query": "Where should the same checkout rules for mobile and web live?",
+  "term": "Service layer"
+ },
+ {
+  "query": "How can I keep SQL out of my business rules?",
+  "term": "Repository pattern"
+ },
+ {
+  "query": "What do you call the object that carries fields between two services?",
+  "term": "Data transfer object"
+ },
+ {
+  "query": "Can we track edits to several objects and save them together at the end?",
+  "term": "Unit of work"
+ },
+ {
+  "query": "Can we send the receipt after the server has already replied?",
+  "term": "Background task"
+ },
+ {
+  "query": "Double check submitted values on the server even if the page already checked them",
+  "term": "Server-side validation"
+ },
+ {
+  "query": "Give the entire chain of service calls one shared time limit",
+  "term": "Request deadline"
+ },
+ {
+  "query": "Only allow five jobs to run at the same time",
+  "term": "Concurrency limit"
+ },
+ {
+  "query": "Allow a brief burst of requests before slowing clients down",
+  "term": "Token bucket"
+ },
+ {
+  "query": "What is a request limit that resets at the start of each minute?",
+  "term": "Fixed window rate limit"
+ },
+ {
+  "query": "Limit the number of calls over the last minute wherever that minute starts",
+  "term": "Sliding window rate limit"
+ },
+ {
+  "query": "Can all of our app servers share one cache?",
+  "term": "Distributed cache"
+ },
+ {
+  "query": "How can we update the cache whenever we write to the database?",
+  "term": "Write-through cache"
+ },
+ {
+  "query": "Don't process the same queue message twice",
+  "term": "Idempotent consumer"
+ },
+ {
+  "query": "Put failed messages back on the queue after fixing the worker",
+  "term": "Dead-letter redrive"
+ },
+ {
+  "query": "Keep one customer's events in order while serving other customers in parallel",
+  "term": "Message ordering"
+ },
+ {
+  "query": "How does a producer know the broker accepted its message?",
+  "term": "Publisher confirm"
+ },
+ {
+  "query": "Can several workers split the jobs from a single queue?",
+  "term": "Competing consumers"
+ },
+ {
+  "query": "Hide each new message for a minute before any worker can receive it",
+  "term": "Delay queue"
+ },
+ {
+  "query": "Run three jobs in order and pass each result to the next job",
+  "term": "Task chain"
+ },
+ {
+  "query": "Can the queue guarantee exactly one delivery of a message?",
+  "term": "Exactly-once delivery"
+ },
+ {
+  "query": "Why are so many tiny requests making one page slow?",
+  "term": "Chatty I/O"
+ },
+ {
+  "query": "How can the server tell the app how long to wait before trying again?",
+  "term": "Retry-After"
+ },
+ {
+  "query": "Show the last working copy when the server is unavailable",
+  "term": "Stale-if-error"
+ },
+ {
+  "query": "Why is my browser sending an OPTIONS request before the real one?",
+  "term": "CORS preflight"
+ },
+ {
+  "query": "What HTTP reply says we accepted the job but it is still running?",
+  "term": "HTTP 202"
+ },
+ {
+  "query": "Which status means success with no body to read?",
+  "term": "HTTP 204"
+ },
+ {
+  "query": "What status fits a malformed request that the server cannot read?",
+  "term": "HTTP 400"
+ },
+ {
+  "query": "Which error should appear when the requested page cannot be found?",
+  "term": "HTTP 404"
+ },
+ {
+  "query": "Which response tells the client that an update conflicts with the current record?",
+  "term": "HTTP 409"
+ },
+ {
+  "query": "Which response means I sent too many requests?",
+  "term": "HTTP 429"
+ },
+ {
+  "query": "What does internal server error mean on my API call?",
+  "term": "HTTP 500"
+ },
+ {
+  "query": "Which error means the proxy got a bad reply from the upstream server?",
+  "term": "HTTP 502"
+ },
+ {
+  "query": "What code should the site send when it is temporarily unavailable for maintenance?",
+  "term": "HTTP 503"
+ },
+ {
+  "query": "What error means the gateway waited too long for the next server to answer?",
+  "term": "HTTP 504"
+ },
+ {
+  "query": "Get the related rows up front instead of querying again for each one",
+  "term": "Eager loading"
+ },
+ {
+  "query": "Why does reading an object's related records trigger another database query?",
+  "term": "Lazy relationship loading"
+ },
+ {
+  "query": "Can the database reuse the space left behind by deleted rows?",
+  "term": "Database vacuum"
+ },
+ {
+  "query": "How do I rename a database column without breaking the running app?",
+  "term": "Expand and contract"
+ },
+ {
+  "query": "Can a second transaction see uncommitted data that might be rolled back?",
+  "term": "Dirty read"
+ },
+ {
+  "query": "Why do I get a different value when I read the same row twice inside one transaction?",
+  "term": "Nonrepeatable read"
+ },
+ {
+  "query": "Why do extra matching rows appear when I rerun a query inside the same transaction?",
+  "term": "Phantom read"
+ },
+ {
+  "query": "Can two database workers agree to lock by job ID so only one runs the job?",
+  "term": "Advisory lock"
+ },
+ {
+  "query": "How do I skip unrelated partitions when filtering the table by date?",
+  "term": "Partition pruning"
+ },
+ {
+  "query": "What kind of database index helps with date ranges?",
+  "term": "B-tree index"
+ },
+ {
+  "query": "Show how many rows the query really processed compared with the estimate",
+  "term": "EXPLAIN ANALYZE"
+ },
+ {
+  "query": "Can I import the whole CSV without inserting each row separately?",
+  "term": "Bulk load"
+ },
+ {
+  "query": "What do people mean when they say AI?",
+  "term": "Artificial intelligence"
+ },
+ {
+  "query": "What kind of AI creates new text or pictures?",
+  "term": "Generative AI"
+ },
+ {
+  "query": "What is machine learning with many layers of neurons called?",
+  "term": "Deep learning"
+ },
+ {
+  "query": "Can a model learn by getting rewards for its decisions?",
+  "term": "Reinforcement learning"
+ },
+ {
+  "query": "What do you call one row of data the model learns from?",
+  "term": "Training example"
+ },
+ {
+  "query": "What are the individual inputs the model uses to make predictions?",
+  "term": "Input feature"
+ },
+ {
+  "query": "How do I tell the model the right answer for each example?",
+  "term": "Training label"
+ },
+ {
+  "query": "Where do the verified answers we compare predictions against come from?",
+  "term": "Ground truth"
+ },
+ {
+  "query": "What do you call manually tagging examples for training?",
+  "term": "Data annotation"
+ },
+ {
+  "query": "How do I split my data so I can check the model on examples it never trained on?",
+  "term": "Train-test split"
+ },
+ {
+  "query": "Put all of those numeric inputs on a similar scale",
+  "term": "Feature scaling"
+ },
+ {
+  "query": "How can I give every numeric feature a mean of zero and standard deviation of one?",
+  "term": "Standardization"
+ },
+ {
+  "query": "Can I turn each category into a separate yes or no column?",
+  "term": "One-hot encoding"
+ },
+ {
+  "query": "How can I fill missing values instead of dropping incomplete rows?",
+  "term": "Imputation"
+ },
+ {
+  "query": "Can I make more training examples by flipping and cropping photos?",
+  "term": "Data augmentation"
+ },
+ {
+  "query": "Almost all my training examples are the same category",
+  "term": "Class imbalance"
+ },
+ {
+  "query": "Keep the same class proportions in each split of the dataset",
+  "term": "Stratified split"
+ },
+ {
+  "query": "Take turns using different pieces of my data to check the model",
+  "term": "Cross-validation"
+ },
+ {
+  "query": "Keep all records from one person in the same training or test group",
+  "term": "Grouped split"
+ },
+ {
+  "query": "Can we train on the past and evaluate on the following month?",
+  "term": "Time series split"
+ },
+ {
+  "query": "What is the simple prediction we should beat before using a more complicated model?",
+  "term": "Baseline model"
+ },
+ {
+  "query": "What fraction of predictions were correct?",
+  "term": "Accuracy"
+ },
+ {
+  "query": "How can I average recall across classes so rare ones count equally?",
+  "term": "Balanced accuracy"
+ },
+ {
+  "query": "If it says 80 percent confident is it right eight times in ten?",
+  "term": "Probability calibration"
+ },
+ {
+  "query": "Show how the true and false positive rates change as I move the threshold",
+  "term": "ROC curve"
+ },
+ {
+  "query": "How often does the classifier rank a positive example above a negative one?",
+  "term": "ROC AUC"
+ },
+ {
+  "query": "Plot how precision trades off against recall for rare detections",
+  "term": "Precision-recall curve"
+ },
+ {
+  "query": "How far off are my predictions on average if I ignore the sign?",
+  "term": "Mean absolute error"
+ },
+ {
+  "query": "What metric averages the squared errors of a prediction?",
+  "term": "Mean squared error"
+ },
+ {
+  "query": "Which inputs make the biggest difference to the model's predictions?",
+  "term": "Feature importance"
+ },
+ {
+  "query": "Can the model spot unusual readings that don't fit the normal pattern?",
+  "term": "Anomaly detection"
+ },
+ {
+  "query": "What are the numbers a neural network learns during training?",
+  "term": "Model weights"
+ },
+ {
+  "query": "What do you call the settings I choose before fitting a model?",
+  "term": "Hyperparameter"
+ },
+ {
+  "query": "How can I find better training settings without choosing them on the test data?",
+  "term": "Hyperparameter tuning"
+ },
+ {
+  "query": "Try every combination of the training settings I listed",
+  "term": "Grid search"
+ },
+ {
+  "query": "What is one trip through the entire training set called?",
+  "term": "Epoch"
+ },
+ {
+  "query": "How many training examples does the model process at once?",
+  "term": "Batch size"
+ },
+ {
+  "query": "What tells a model how costly its wrong predictions are while it trains?",
+  "term": "Loss function"
+ },
+ {
+  "query": "Which setting controls how big a step the optimizer takes?",
+  "term": "Learning rate"
+ },
+ {
+  "query": "How does training move the parameters downhill to reduce the loss?",
+  "term": "Gradient descent"
+ },
+ {
+  "query": "How does the network work backward from the loss to compute gradients?",
+  "term": "Backpropagation"
+ },
+ {
+  "query": "What actually updates the network weights after gradients are calculated?",
+  "term": "Optimizer"
+ },
+ {
+  "query": "How do I train with a bigger batch when it won't fit on my GPU?",
+  "term": "Gradient accumulation"
+ },
+ {
+  "query": "Can I penalize large weights to reduce overfitting?",
+  "term": "Regularization"
+ },
+ {
+  "query": "Why would training randomly turn off some neurons?",
+  "term": "Dropout"
+ },
+ {
+  "query": "Stop training once performance stops improving",
+  "term": "Early stopping"
+ },
+ {
+  "query": "I need to resume training after a crash",
+  "term": "Training checkpoint"
+ },
+ {
+  "query": "Can I reuse what another model learned?",
+  "term": "Transfer learning"
+ },
+ {
+  "query": "Can we teach a smaller model using answers from a larger one?",
+  "term": "Knowledge distillation"
+ },
+ {
+  "query": "How do I fit a line to predict a number from my input values?",
+  "term": "Linear regression"
+ },
+ {
+  "query": "Which regression model predicts the probability of a yes or no outcome?",
+  "term": "Logistic regression"
+ },
+ {
+  "query": "Can we make predictions by following a tree of yes or no questions?",
+  "term": "Decision tree"
+ },
+ {
+  "query": "What model combines predictions from many randomized decision trees?",
+  "term": "Random forest"
+ },
+ {
+  "query": "Can I reduce the number of dimensions while keeping most of the variation?",
+  "term": "Principal component analysis"
+ },
+ {
+  "query": "Keep track of the settings and results of every training run",
+  "term": "Experiment tracking"
+ },
+ {
+  "query": "Keep a named history of versions of each trained model",
+  "term": "Model registry"
+ },
+ {
+  "query": "How do we manage the whole process of training deploying and monitoring models?",
+  "term": "MLOps"
+ },
+ {
+  "query": "Our live app computes features differently from our training code",
+  "term": "Training-serving skew"
+ },
+ {
+  "query": "Our live input data has changed since last month even though the model is the same",
+  "term": "Data drift"
+ },
+ {
+  "query": "Can the inference server combine requests from different users into one batch?",
+  "term": "Dynamic batching"
+ },
+ {
+  "query": "How long until the chatbot starts answering?",
+  "term": "Time to first token"
+ },
+ {
+  "query": "What are the little pieces of words the language model counts?",
+  "term": "Model token"
+ },
+ {
+  "query": "How does the model build a reply by predicting the next word piece?",
+  "term": "Autoregressive generation"
+ },
+ {
+  "query": "Always pick the most likely next token instead of sampling",
+  "term": "Greedy decoding"
+ },
+ {
+  "query": "Pick randomly from only the five most likely next tokens",
+  "term": "Top-k sampling"
+ },
+ {
+  "query": "Can the decoder keep several possible sentences going before choosing one?",
+  "term": "Beam search"
+ },
+ {
+  "query": "Can the model reuse attention calculations for earlier tokens while it generates a reply?",
+  "term": "KV cache"
+ },
+ {
+  "query": "How do I decide which instructions and documents the assistant sees at each step?",
+  "term": "Context engineering"
+ },
+ {
+  "query": "Let me ask a follow-up without explaining everything again in the same chat",
+  "term": "Conversation state"
+ },
+ {
+  "query": "Remember my preferences between conversations",
+  "term": "Long-term memory"
+ },
+ {
+  "query": "Summarize earlier messages so this chat can keep going",
+  "term": "Context compaction"
+ },
+ {
+  "query": "Let a specialist agent take over the conversation",
+  "term": "Agent handoff"
+ },
+ {
+  "query": "Show me which tools the assistant called in order",
+  "term": "Agent trace"
+ },
+ {
+  "query": "Can I put checks around what an AI tool is allowed to do?",
+  "term": "AI guardrail"
+ },
+ {
+  "query": "Can another model grade the answers my chatbot produces?",
+  "term": "LLM as a judge"
+ },
+ {
+  "query": "Have reviewers choose the better of two responses to the same prompt",
+  "term": "Pairwise evaluation"
+ },
+ {
+  "query": "Repeat a few words from the end of one document chunk at the start of the next",
+  "term": "Chunk overlap"
+ },
+ {
+  "query": "Can I hide search results below a minimum relevance score?",
+  "term": "Retrieval threshold"
+ },
+ {
+  "query": "Find all the cars in this photo and draw boxes around them",
+  "term": "Object detection"
+ },
+ {
+  "query": "Tell me which pixels belong to each kind of object",
+  "term": "Image segmentation"
+ },
+ {
+  "query": "What kind of image model starts with noise and removes it step by step?",
+  "term": "Diffusion model"
+ },
+ {
+  "query": "Can I use my picture as a starting point for generated variations?",
+  "term": "Image-to-image generation"
+ },
+ {
+  "query": "Replace only the area I painted over in the image",
+  "term": "Inpainting"
+ },
+ {
+  "query": "Keep deleted records in the database so we can restore them",
+  "term": "Soft delete"
+ },
+ {
+  "query": "Can the other service call my URL when an order changes?",
+  "term": "Webhook"
+ },
+ {
+  "query": "Send one key for retries so creating an order twice cannot happen after a timeout",
+  "term": "Idempotency key"
+ },
+ {
+  "query": "Limit calls per user to a hundred requests per minute",
+  "term": "Rate limiting"
+ },
+ {
+  "query": "Which process should pick jobs off the queue and run them?",
+  "term": "Worker"
+ },
+ {
+  "query": "Can we reject invalid values before using them?",
+  "term": "Input validation"
+ },
+ {
+  "query": "Search only after I pause for a moment instead of on every keystroke",
+  "term": "Debouncing"
+ },
+ {
+  "query": "Show a fallback after a render error without losing the rest of the React page",
+  "term": "Error boundary"
+ },
+ {
+  "query": "How can we tell if test data affects training by mistake?",
+  "term": "Data leakage"
+ },
+ {
+  "query": "Can we learn from past examples instead of writing every rule by hand?",
+  "term": "Machine learning"
+ },
+ {
+  "query": "Run the model on new inputs without training it again",
+  "term": "Inference"
+ },
+ {
+  "query": "What is the large text model behind a chatbot called?",
+  "term": "LLM"
+ },
+ {
+  "query": "Put my request in technical terms without changing what I asked for",
+  "term": "Prompt rewriting"
+ },
+ {
+  "query": "How can we test the model's answers against a fixed set of examples?",
+  "term": "Model evaluation"
+ },
+ {
+  "query": "Limit search to the five top matching passages from the documents",
+  "term": "Top-k retrieval"
+ },
+ {
+  "query": "What is an app you can use from the browser instead of installing?",
+  "term": "Web application"
+ },
+ {
+  "query": "What groups the input fields and submit button on a web page?",
+  "term": "Web form"
+ },
+ {
+  "query": "Which program receives browser requests and sends pages back?",
+  "term": "Web server"
+ },
+ {
+  "query": "What is the program that sends HTTP requests to a server called?",
+  "term": "HTTP client"
+ },
+ {
+  "query": "What do you call a program that replies to users in a chat?",
+  "term": "Chatbot"
+ },
+ {
+  "query": "What field helps computers understand human language?",
+  "term": "Natural language processing"
+ },
+ {
+  "query": "Can the system tell what the user is trying to do from the way they ask?",
+  "term": "Intent classification"
+ },
+ {
+  "query": "How can AI shorten a document to its main points?",
+  "term": "Text summarization"
+ },
+ {
+  "query": "Can the model translate the text into another language?",
+  "term": "Machine translation"
+ },
+ {
+  "query": "Which field teaches computers to understand images and video?",
+  "term": "Computer vision"
+ },
+ {
+  "query": "Can the model give one label to the whole picture?",
+  "term": "Image classification"
+ },
+ {
+  "query": "the part users interact with in their browser",
+  "term": "Frontend"
+ },
+ {
+  "query": "the server part that saves my changes",
+  "term": "Backend"
+ },
+ {
+  "query": "someone who handles the website and the server together",
+  "term": "Full stack"
+ },
+ {
+  "query": "download the admin section only if I visit it",
+  "term": "Code splitting"
+ },
+ {
+  "query": "React keeps drawing every item again when I edit one",
+  "term": "React re-render"
+ },
+ {
+  "query": "disconnect the subscription when I close this panel",
+  "term": "React effect"
+ },
+ {
+  "query": "My old search results replace the new ones",
+  "term": "Stale response"
+ },
+ {
+  "query": "See the file I chose without uploading it yet",
+  "term": "Object URL"
+ },
+ {
+  "query": "Can the page tell when a tab becomes hidden?",
+  "term": "Page Visibility API"
+ },
+ {
+  "query": "tell my other tabs when I sign out",
+  "term": "BroadcastChannel"
+ },
+ {
+  "query": "move this calculation away from the UI thread",
+  "term": "Web worker"
+ },
+ {
+  "query": "stop the previous fetch when I start another search",
+  "term": "AbortController"
+ },
+ {
+  "query": "the back button should take me back to my old filters",
+  "term": "History API"
+ },
+ {
+  "query": "put the modal outside the clipped panel",
+  "term": "React portal"
+ },
+ {
+  "query": "regenerate just the pages we changed",
+  "term": "Incremental static regeneration"
+ },
+ {
+  "query": "check it again on the server after browser checks",
+  "term": "Server-side validation"
+ },
+ {
+  "query": "stop a client making too many requests per minute",
+  "term": "Rate limiting"
+ },
+ {
+  "query": "keep at most three operations in flight",
+  "term": "Concurrency limit"
+ },
+ {
+  "query": "a few quick calls should be fine if they slow down after",
+  "term": "Token bucket"
+ },
+ {
+  "query": "hide the deleted row but let me restore it",
+  "term": "Soft delete"
+ },
+ {
+  "query": "replay jobs that we parked in the dead letter queue",
+  "term": "Dead-letter redrive"
+ },
+ {
+  "query": "make sure events for an account arrive in sequence",
+  "term": "Message ordering"
+ },
+ {
+  "query": "did the queue accept what I just published",
+  "term": "Publisher confirm"
+ },
+ {
+  "query": "if a worker sees a duplicate event don't repeat the update",
+  "term": "Idempotent consumer"
+ },
+ {
+  "query": "bad gateway",
+  "term": "HTTP 502"
+ },
+ {
+  "query": "proxy timed out waiting for the upstream service",
+  "term": "HTTP 504"
+ },
+ {
+  "query": "the API is down for maintenance",
+  "term": "HTTP 503"
+ },
+ {
+  "query": "use old cached data when the backend goes down",
+  "term": "Stale-if-error"
+ },
+ {
+  "query": "load all the related rows together",
+  "term": "Eager loading"
+ },
+ {
+  "query": "the other session can read my change before I commit",
+  "term": "Dirty read"
+ },
+ {
+  "query": "settings we choose before training",
+  "term": "Hyperparameter"
+ },
+ {
+  "query": "how many times we went through all the training data",
+  "term": "Epoch"
+ },
+ {
+  "query": "quit training if the validation score isn't getting any better",
+  "term": "Early stopping"
+ },
+ {
+  "query": "how many samples go through the model together",
+  "term": "Batch size"
+ },
+ {
+  "query": "pick up training where it left off",
+  "term": "Training checkpoint"
+ },
+ {
+  "query": "make new examples by rotating pictures",
+  "term": "Data augmentation"
+ },
+ {
+  "query": "most of our labels are negative with only a few positives",
+  "term": "Class imbalance"
+ },
+ {
+  "query": "percentage of guesses we got right",
+  "term": "Accuracy"
+ },
+ {
+  "query": "the model missed an actual positive",
+  "term": "False negative"
+ },
+ {
+  "query": "does 90% confidence really mean right nine out of ten?",
+  "term": "Probability calibration"
+ },
+ {
+  "query": "copy what a big model knows to a smaller one",
+  "term": "Knowledge distillation"
+ },
+ {
+  "query": "shrink the chat history so we can keep working",
+  "term": "Context compaction"
+ },
+ {
+  "query": "remember my settings in the next chat",
+  "term": "Long-term memory"
+ },
+ {
+  "query": "transfer the conversation to a different specialist",
+  "term": "Agent handoff"
+ },
+ {
+  "query": "keep some of the same text in neighboring chunks",
+  "term": "Chunk overlap"
+ },
+ {
+  "query": "give every pixel a label",
+  "term": "Image segmentation"
+ },
+ {
+  "query": "where are the objects in this picture",
+  "term": "Object detection"
+ },
+ {
+  "query": "how long before the AI sends its first word",
+  "term": "Time to first token"
+ },
+ {
+  "query": "Could you work on the front end for the profile screen?",
+  "term": "Frontend"
+ },
+ {
+  "query": "We should move this into the back end",
+  "term": "Backend"
+ },
+ {
+  "query": "Pause all updates while this tab is hidden",
+  "term": "Page Visibility API"
+ },
+ {
+  "query": "Can the website and phone app share business logic?",
+  "term": "Service layer"
+ }
+]

@@ -1,0 +1,146 @@
+[
+ {
+  "query": "What latency separates the slowest 1 percent of requests?",
+  "term": "p99"
+ },
+ {
+  "query": "What response time covers 95 percent of requests?",
+  "term": "p95"
+ },
+ {
+  "query": "What's the middle response time with half the requests faster and half slower?",
+  "term": "Median"
+ },
+ {
+  "query": "What do we call the cutoff below which a chosen percentage of measurements falls?",
+  "term": "Percentile"
+ },
+ {
+  "query": "What is the compact format for sending JSON claims between services?",
+  "term": "JWT"
+ },
+ {
+  "query": "How can a calendar app get my approval for limited access?",
+  "term": "OAuth"
+ },
+ {
+  "query": "Which identity protocol adds user sign-in to OAuth?",
+  "term": "OpenID Connect"
+ },
+ {
+  "query": "How can a browser read responses from a different origin?",
+  "term": "CORS"
+ },
+ {
+  "query": "Which API address should receive a request for a specific order?",
+  "term": "API endpoint"
+ },
+ {
+  "query": "Which API style uses a uniform interface and stateless requests?",
+  "term": "REST"
+ },
+ {
+  "query": "Which API query language lets the client select fields from a schema?",
+  "term": "GraphQL"
+ },
+ {
+  "query": "How can I run a shared check only on matching routes before the handler?",
+  "term": "Middleware"
+ },
+ {
+  "query": "Can we make email lookup faster without scanning every row and measure the cost of writes?",
+  "term": "Database index"
+ },
+ {
+  "query": "How do I apply a versioned change to the database schema?",
+  "term": "Migration"
+ },
+ {
+  "query": "Why does one list query lead to another query for every item?",
+  "term": "N+1 query"
+ },
+ {
+  "query": "Which problem makes transactions wait on each other in a cycle?",
+  "term": "Deadlock"
+ },
+ {
+  "query": "Can repeating a request have the same effect even if the response changes?",
+  "term": "Idempotent"
+ },
+ {
+  "query": "What lets a process read a named deployment setting outside the code?",
+  "term": "Environment variable"
+ },
+ {
+  "query": "What tool can package the app and dependencies into a container image?",
+  "term": "Docker"
+ },
+ {
+  "query": "How do I automate builds and tests while controlling when releases go live?",
+  "term": "CI/CD"
+ },
+ {
+  "query": "Can tested changes stay ready to release until someone approves them?",
+  "term": "Continuous delivery"
+ },
+ {
+  "query": "Put every passing change into production automatically without manual approval",
+  "term": "Continuous deployment"
+ },
+ {
+  "query": "Can any server handle a request without remembering earlier calls from the client?",
+  "term": "Stateless"
+ },
+ {
+  "query": "How can we infer what a service did from the signals it emitted?",
+  "term": "Observability"
+ },
+ {
+  "query": "Can the monitor tell if a service is healthy?",
+  "term": "Health check"
+ },
+ {
+  "query": "Which container check can restart a stuck process?",
+  "term": "Liveness probe"
+ },
+ {
+  "query": "Can a read replica lag behind the main database?",
+  "term": "Replica"
+ },
+ {
+  "query": "Can a single deployable app still contain separate modules?",
+  "term": "Monolith"
+ },
+ {
+  "query": "What is p95 latency for the API?",
+  "term": "p95"
+ },
+ {
+  "query": "Can we graph p99 latency over the last hour?",
+  "term": "p99"
+ },
+ {
+  "query": "What does p50 latency tell me?",
+  "term": "Median"
+ },
+ {
+  "query": "percentile",
+  "term": "Percentile"
+ },
+ {
+  "query": "JSON web token",
+  "term": "JWT"
+ },
+ {
+  "query": "Which standard is used for delegated authorization?",
+  "term": "OAuth"
+ },
+ {
+  "query": "I want to sign in through an existing account",
+  "term": "OpenID Connect"
+ },
+ {
+  "query": "Deploy passing changes automatically to production",
+  "term": "Continuous deployment"
+ }
+]

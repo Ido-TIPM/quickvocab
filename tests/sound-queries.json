@@ -1,0 +1,946 @@
+[
+ {
+  "query": "the market should let me move around to different stores",
+  "term": "Quest hub"
+ },
+ {
+  "query": "show the surgeon operating",
+  "term": "Cutscene"
+ },
+ {
+  "query": "show all equipped organs",
+  "term": "Equipment screen"
+ },
+ {
+  "query": "different looking drops based on which creature they came from",
+  "term": "Item appearance"
+ },
+ {
+  "query": "some organs bigger than the player and change their size",
+  "term": "Character scaling"
+ },
+ {
+  "query": "make fighting sound like actual swords clashing",
+  "term": "Impact sound"
+ },
+ {
+  "query": "give me different sounds instead of hearing repeated effects",
+  "term": "Round robin"
+ },
+ {
+  "query": "attacks less clunky",
+  "term": "Combat responsiveness"
+ },
+ {
+  "query": "Give me a checklist showing what parts of the application are still unfinished",
+  "term": "Task list"
+ },
+ {
+  "query": "How many of the customers who started an order actually finished it?",
+  "term": "Completion rate"
+ },
+ {
+  "query": "Make the swords clang when their blades meet",
+  "term": "Impact sound"
+ },
+ {
+  "query": "I want a real metallic hit when the weapon connects",
+  "term": "Impact sound"
+ },
+ {
+  "query": "I should hear a whoosh when I swing and miss",
+  "term": "Swing sound"
+ },
+ {
+  "query": "Give the big sword a deeper swish as it cuts through the air",
+  "term": "Swing sound"
+ },
+ {
+  "query": "Mix a deep thump and a sharp clang into the same hit",
+  "term": "Sound layering"
+ },
+ {
+  "query": "Build one heavy impact from several sounds playing together",
+  "term": "Sound layering"
+ },
+ {
+  "query": "Make hitting steel sound different from hitting wood",
+  "term": "Surface-dependent sound"
+ },
+ {
+  "query": "Change the impact noise depending on what material I hit",
+  "term": "Surface-dependent sound"
+ },
+ {
+  "query": "How does the game know that I hit stone and should play a stone sound?",
+  "term": "Physical material"
+ },
+ {
+  "query": "My steps should sound different on grass and on tile",
+  "term": "Surface-dependent sound"
+ },
+ {
+  "query": "I keep hearing the same hit sound over and over",
+  "term": "Round robin"
+ },
+ {
+  "query": "Can every sword strike sound a bit different?",
+  "term": "Round robin"
+ },
+ {
+  "query": "Pick a different recording at random from a list of hit sounds",
+  "term": "Random playback"
+ },
+ {
+  "query": "Use all the recordings before any one of them can repeat",
+  "term": "Shuffle playback"
+ },
+ {
+  "query": "Never play the exact same sound twice in a row",
+  "term": "Repeat avoidance"
+ },
+ {
+  "query": "Avoid the last two clips when picking another effect",
+  "term": "Repeat avoidance"
+ },
+ {
+  "query": "Cycle through the swing recordings in order and start over",
+  "term": "Round robin"
+ },
+ {
+  "query": "Can each strike sound slightly higher or lower?",
+  "term": "Pitch variation"
+ },
+ {
+  "query": "Give each footstep a slightly different loudness",
+  "term": "Volume variation"
+ },
+ {
+  "query": "Which audio file contains the recording of the blade sliding out?",
+  "term": "Audio clip"
+ },
+ {
+  "query": "Play a short effect once each time I open the chest",
+  "term": "One-shot sound"
+ },
+ {
+  "query": "Make the first crack of the impact sharper",
+  "term": "Audio transient"
+ },
+ {
+  "query": "What is the short spike right at the start of a hit sound?",
+  "term": "Audio transient"
+ },
+ {
+  "query": "Give the hit more punch without turning up the whole sound",
+  "term": "Transient shaping"
+ },
+ {
+  "query": "Let the metallic ring fade away after the initial hit",
+  "term": "Sound tail"
+ },
+ {
+  "query": "The end of the effect gets cut off too early",
+  "term": "Sound tail"
+ },
+ {
+  "query": "Give the blade a metal ring at a few particular frequencies",
+  "term": "Resonance"
+ },
+ {
+  "query": "Control how quickly a sound swells and fades",
+  "term": "Amplitude envelope"
+ },
+ {
+  "query": "Generate the sound of the swing in real time from its speed",
+  "term": "Procedural audio"
+ },
+ {
+  "query": "Use the speed of the sword to drive how loud it sounds",
+  "term": "Audio parameter"
+ },
+ {
+  "query": "Trigger the right sound by name when the attack connects",
+  "term": "Audio event"
+ },
+ {
+  "query": "Play the step sound exactly when the foot touches the floor",
+  "term": "Animation event"
+ },
+ {
+  "query": "Use a distinct sound to tell me when I parry successfully",
+  "term": "Audio cue"
+ },
+ {
+  "query": "Let me hear a warning just before an enemy strikes",
+  "term": "Audio cue"
+ },
+ {
+  "query": "The fight needs more convincing sound effects",
+  "term": "Sound effects"
+ },
+ {
+  "query": "Add the rustle of clothing and the rattle of armor as I move",
+  "term": "Foley"
+ },
+ {
+  "query": "I want to hear the crowd in the background of the market",
+  "term": "Ambience"
+ },
+ {
+  "query": "Can the people in the scene hear this music too?",
+  "term": "Diegetic sound"
+ },
+ {
+  "query": "I should be able to tell which direction the footsteps are coming from",
+  "term": "Spatial audio"
+ },
+ {
+  "query": "Make far away enemies quieter than nearby ones",
+  "term": "Sound attenuation"
+ },
+ {
+  "query": "Muffle the footsteps when there's a wall between us",
+  "term": "Audio occlusion"
+ },
+ {
+  "query": "Make my footsteps echo in this big hall",
+  "term": "Reverb"
+ },
+ {
+  "query": "The music is too loud compared with the weapon hits",
+  "term": "Audio mix"
+ },
+ {
+  "query": "Turn down all the sword noises with one volume control",
+  "term": "Audio bus"
+ },
+ {
+  "query": "Lower the background music automatically when characters talk",
+  "term": "Ducking"
+ },
+ {
+  "query": "The effects are there but the music covers them up",
+  "term": "Audio masking"
+ },
+ {
+  "query": "Limit how many copies of that impact can play at once",
+  "term": "Sound concurrency"
+ },
+ {
+  "query": "Stop the same sound from firing several times in a split second",
+  "term": "Retrigger time"
+ },
+ {
+  "query": "Keep the parry cue audible when too many sounds compete",
+  "term": "Audio priority"
+ },
+ {
+  "query": "Drop the quietest sound to make room for the next one",
+  "term": "Voice stealing"
+ },
+ {
+  "query": "Can an inaudible looping sound keep its place without being mixed?",
+  "term": "Audio virtualization"
+ },
+ {
+  "query": "What do you call a sound that tells me something happened?",
+  "term": "Audio cue"
+ },
+ {
+  "query": "Give me a visible warning for an attack I can't hear",
+  "term": "Visual sound cues"
+ },
+ {
+  "query": "When several enemies hit together the loud peaks distort",
+  "term": "Audio clipping"
+ },
+ {
+  "query": "Stop all these impacts from going above the maximum volume",
+  "term": "Limiter"
+ },
+ {
+  "query": "Keep the background noise going without a gap at the join",
+  "term": "Seamless loop"
+ },
+ {
+  "query": "Have enemies shout a short warning before charging",
+  "term": "Bark"
+ },
+ {
+  "query": "Let me walk between the stalls in the market",
+  "term": "Quest hub"
+ },
+ {
+  "query": "I want to explore a little town with different merchants between fights",
+  "term": "Quest hub"
+ },
+ {
+  "query": "Keep a central place where we can choose which area to visit next",
+  "term": "Hub area"
+ },
+ {
+  "query": "Let me open a store and spend my coins there",
+  "term": "In-game shop"
+ },
+ {
+  "query": "I want to buy supplies at the market between waves",
+  "term": "In-game shop"
+ },
+ {
+  "query": "Put separate shopkeepers in town for armor and weapons",
+  "term": "Vendor"
+ },
+ {
+  "query": "Each merchant should have different things for sale",
+  "term": "Vendor stock"
+ },
+ {
+  "query": "What does this store have available today?",
+  "term": "Vendor stock"
+ },
+ {
+  "query": "Don't open the shop until I walk up to the counter and press a button",
+  "term": "Proximity interaction"
+ },
+ {
+  "query": "Let me talk to the merchant only when I'm close enough",
+  "term": "Proximity interaction"
+ },
+ {
+  "query": "Show which key lets me talk to a shopkeeper",
+  "term": "Contextual prompt"
+ },
+ {
+  "query": "Tell me how to use this thing when I stand next to it",
+  "term": "Contextual prompt"
+ },
+ {
+  "query": "Put the price sign above the stall in the game world",
+  "term": "World-space UI"
+ },
+ {
+  "query": "Give the shopkeeper a routine when nobody is buying anything",
+  "term": "NPC"
+ },
+ {
+  "query": "Let me watch the doctor perform the operation",
+  "term": "Cutscene"
+ },
+ {
+  "query": "Play a short scene of the surgeon fitting the new part",
+  "term": "Cutscene"
+ },
+ {
+  "query": "Let me install the organ I picked up in the last fight",
+  "term": "Graft"
+ },
+ {
+  "query": "Can I replace one of my character's arms with the creature's arm?",
+  "term": "Graft"
+ },
+ {
+  "query": "Let my hero mutate and grow claws after taking the upgrade",
+  "term": "Character mutation"
+ },
+ {
+  "query": "Picking up this trait should permanently change my character's body",
+  "term": "Character mutation"
+ },
+ {
+  "query": "Where can I see all the parts I have installed?",
+  "term": "Equipment screen"
+ },
+ {
+  "query": "Open a screen that shows everything I have equipped right now",
+  "term": "Equipment screen"
+ },
+ {
+  "query": "What gear and powers am I actually using?",
+  "term": "Loadout"
+ },
+ {
+  "query": "Which organs are currently equipped?",
+  "term": "Loadout"
+ },
+ {
+  "query": "Show an empty slot for each body part I haven't fitted yet",
+  "term": "Equipment slot"
+ },
+ {
+  "query": "What spare parts am I carrying in my bag?",
+  "term": "Inventory"
+ },
+ {
+  "query": "How many more items can I fit in my backpack?",
+  "term": "Inventory slot"
+ },
+ {
+  "query": "Can I examine this drop up close and read what it does?",
+  "term": "Item inspection"
+ },
+ {
+  "query": "Show me the details of the organ I selected",
+  "term": "Item inspection"
+ },
+ {
+  "query": "Compare this part to the one I'm wearing before I swap them",
+  "term": "Stat preview"
+ },
+ {
+  "query": "Would equipping this raise my damage or lower my health?",
+  "term": "Stat preview"
+ },
+ {
+  "query": "Show how this looks on my character before I buy it",
+  "term": "Equipment preview"
+ },
+ {
+  "query": "Put all my current character stats together on one page",
+  "term": "Character sheet"
+ },
+ {
+  "query": "Give each kind of loot its own small picture in my bag",
+  "term": "Item icon"
+ },
+ {
+  "query": "The things the enemies drop all look exactly the same",
+  "term": "Item appearance"
+ },
+ {
+  "query": "Make the dropped parts look like the monsters they came from",
+  "term": "Item appearance"
+ },
+ {
+  "query": "Show which creature dropped the organ I just picked up",
+  "term": "Loot source"
+ },
+ {
+  "query": "Tell me where this item came from after it's in my inventory",
+  "term": "Loot source"
+ },
+ {
+  "query": "Let each monster type have a different list of possible drops",
+  "term": "Loot table"
+ },
+ {
+  "query": "Keep the individual stats of two copies of the same organ separate",
+  "term": "Item instance"
+ },
+ {
+  "query": "Let me collect useful parts from defeated monsters",
+  "term": "Harvesting"
+ },
+ {
+  "query": "Wearing a giant organ should make the whole hero larger",
+  "term": "Character scaling"
+ },
+ {
+  "query": "Make the character shrink back to normal size when I take it off",
+  "term": "Character scaling"
+ },
+ {
+  "query": "Make the arms much bigger than the torso",
+  "term": "Body proportions"
+ },
+ {
+  "query": "Enlarge one forearm without resizing the entire character",
+  "term": "Bone scaling"
+ },
+ {
+  "query": "Let me see each replacement part on the character model",
+  "term": "Modular character"
+ },
+ {
+  "query": "Gradually change the shape of the face without replacing the mesh",
+  "term": "Blend shape"
+ },
+ {
+  "query": "Keep the equipment attached to the hand as the arm moves",
+  "term": "Bone socket"
+ },
+ {
+  "query": "The new arm passes straight through the armor",
+  "term": "Mesh clipping"
+ },
+ {
+  "query": "If my character gets bigger, should the collision shape grow too?",
+  "term": "Collider size"
+ },
+ {
+  "query": "Make the fighting less sluggish when I press attack",
+  "term": "Combat responsiveness"
+ },
+ {
+  "query": "The controls feel stiff and clunky in combat",
+  "term": "Combat responsiveness"
+ },
+ {
+  "query": "My character waits too long to move after I push the button",
+  "term": "Input latency"
+ },
+ {
+  "query": "The swing starts right away but it takes too long to connect",
+  "term": "Startup"
+ },
+ {
+  "query": "During which part of the swing can the sword actually hit?",
+  "term": "Active frames"
+ },
+ {
+  "query": "Why am I stuck standing still after I finish swinging?",
+  "term": "Recovery"
+ },
+ {
+  "query": "Reduce the time between consecutive strikes",
+  "term": "Attack speed"
+ },
+ {
+  "query": "Smooth the jump between the end of one swing and the next pose",
+  "term": "Animation blending"
+ },
+ {
+  "query": "Remember the button I pressed a little early and attack when I'm allowed",
+  "term": "Input buffer"
+ },
+ {
+  "query": "Sometimes my button press disappears completely",
+  "term": "Dropped input"
+ },
+ {
+  "query": "Let me string three sword strikes together",
+  "term": "Combo"
+ },
+ {
+  "query": "Let me interrupt my swing to dodge at the right time",
+  "term": "Cancel window"
+ },
+ {
+  "query": "How long before I can use the heavy swing again?",
+  "term": "Cooldown"
+ },
+ {
+  "query": "Give the game a tiny pause just as my weapon connects",
+  "term": "Hitstop"
+ },
+ {
+  "query": "I can't tell whether my sword actually hurt anything",
+  "term": "Damage feedback"
+ },
+ {
+  "query": "Make the enemy visibly recoil when the blade connects",
+  "term": "Hit reaction animation"
+ },
+ {
+  "query": "Show a different flinch depending on which side the hit comes from",
+  "term": "Hit reaction animation"
+ },
+ {
+  "query": "How long can the target not act after it gets hit?",
+  "term": "Hitstun"
+ },
+ {
+  "query": "Knock the monster off balance so it stops its attack",
+  "term": "Stagger"
+ },
+ {
+  "query": "Push the enemy away from me when the hit lands",
+  "term": "Knockback"
+ },
+ {
+  "query": "What do you call a swing that hits nothing?",
+  "term": "Whiff"
+ },
+ {
+  "query": "Give enemies a strike for when they are right next to me",
+  "term": "Melee attack"
+ },
+ {
+  "query": "Let the creature shoot at me from far away",
+  "term": "Ranged attack"
+ },
+ {
+  "query": "Give the archer an attack from a distance",
+  "term": "Ranged attack"
+ },
+ {
+  "query": "Give each kind of enemy a different role in a fight",
+  "term": "Enemy archetype"
+ },
+ {
+  "query": "I want some monsters to rush me and others to hang back and shoot",
+  "term": "Enemy archetype"
+ },
+ {
+  "query": "Let the boss repeat a sequence of attacks I can learn",
+  "term": "Attack pattern"
+ },
+ {
+  "query": "The enemy always swings twice and then jumps",
+  "term": "Attack pattern"
+ },
+ {
+  "query": "Give me a clear warning before the monster swings",
+  "term": "Attack telegraph"
+ },
+ {
+  "query": "Make the enemy pull its arm back before striking",
+  "term": "Anticipation"
+ },
+ {
+  "query": "I can't tell who's attacking or which way to dodge in a busy fight",
+  "term": "Combat readability"
+ },
+ {
+  "query": "Make it easier to read what's happening during a fight",
+  "term": "Combat readability"
+ },
+ {
+  "query": "Only let two monsters take a swing at me at once",
+  "term": "Attack slots"
+ },
+ {
+  "query": "Never allow more than ten enemies to be alive together",
+  "term": "Enemy cap"
+ },
+ {
+  "query": "Enemies should notice footsteps even if they can't see me",
+  "term": "AI perception"
+ },
+ {
+  "query": "How should an enemy decide between patrolling and chasing me?",
+  "term": "Behavior tree"
+ },
+ {
+  "query": "Give the sentry a path to follow when there is no threat",
+  "term": "Patrol route"
+ },
+ {
+  "query": "Make the monster stop chasing me and return home if I run far enough",
+  "term": "Leash range"
+ },
+ {
+  "query": "How do enemies decide which player to attack first?",
+  "term": "Target priority"
+ },
+ {
+  "query": "Choose which enemies fight together in each room",
+  "term": "Encounter design"
+ },
+ {
+  "query": "Try adjusting enemy health and weapon damage after watching people play",
+  "term": "Balance pass"
+ },
+ {
+  "query": "Give me a place to try moves without losing a run",
+  "term": "Practice mode"
+ },
+ {
+  "query": "Let me hit a stationary target to test how much damage I do",
+  "term": "Training dummy"
+ },
+ {
+  "query": "Watch people try the fight and collect feedback on what feels wrong",
+  "term": "Playtest"
+ },
+ {
+  "query": "See if new players can work it out without explaining anything",
+  "term": "Blind playtest"
+ },
+ {
+  "query": "Ask players questions while watching them play live",
+  "term": "Moderated playtest"
+ },
+ {
+  "query": "Can testers try the game on their own without a facilitator?",
+  "term": "Unmoderated playtest"
+ },
+ {
+  "query": "Invite just a few selected players to try the build",
+  "term": "Closed playtest"
+ },
+ {
+  "query": "Let anyone sign up to test the game",
+  "term": "Open playtest"
+ },
+ {
+  "query": "Try the level directly in the game editor",
+  "term": "Play In Editor"
+ },
+ {
+  "query": "Run two clients to check what both players see",
+  "term": "Multiplayer playtest"
+ },
+ {
+  "query": "Draw the actual area my attack hits while I'm testing",
+  "term": "Hitbox visualization"
+ },
+ {
+  "query": "Show what the enemy can see and why it chose that target",
+  "term": "AI debugging"
+ },
+ {
+  "query": "Step back through the recorded animation to see where the arm jumps",
+  "term": "Rewind debugging"
+ },
+ {
+  "query": "Watch the last fight back inside the game",
+  "term": "Replay"
+ },
+ {
+  "query": "Step through the attack one frame at a time",
+  "term": "Frame advance"
+ },
+ {
+  "query": "Show the buttons I pressed in order so I can check my combo",
+  "term": "Input history"
+ },
+ {
+  "query": "Put the live test values on top of the gameplay",
+  "term": "Debug overlay"
+ },
+ {
+  "query": "Show a list of who dealt damage to whom and when",
+  "term": "Combat log"
+ },
+ {
+  "query": "Where on the map do most players die?",
+  "term": "Playtest heatmap"
+ },
+ {
+  "query": "I want to walk from shop to shop instead of choosing a store from a menu",
+  "term": "Quest hub"
+ },
+ {
+  "query": "Let me roam around the town and visit a blacksmith or a healer",
+  "term": "Quest hub"
+ },
+ {
+  "query": "I should be able to spend gold on weapons while I'm in town",
+  "term": "In-game shop"
+ },
+ {
+  "query": "I want a merchant I can walk up to",
+  "term": "Vendor"
+ },
+ {
+  "query": "Let me press a key to talk when I'm near a trader",
+  "term": "Proximity interaction"
+ },
+ {
+  "query": "Show the right button above the person I can speak to",
+  "term": "Contextual prompt"
+ },
+ {
+  "query": "Actually show the surgeon doing the surgery",
+  "term": "Cutscene"
+ },
+ {
+  "query": "Can we see the operation taking place instead of skipping past it?",
+  "term": "Cutscene"
+ },
+ {
+  "query": "Where can I see every organ I've got equipped?",
+  "term": "Equipment screen"
+ },
+ {
+  "query": "Show me the parts attached to my body separately from my bag",
+  "term": "Equipment screen"
+ },
+ {
+  "query": "What did I put on my character?",
+  "term": "Loadout"
+ },
+ {
+  "query": "Show where each organ fits on the body",
+  "term": "Equipment slot"
+ },
+ {
+  "query": "When I highlight a part tell me what it does",
+  "term": "Item inspection"
+ },
+ {
+  "query": "Let me see what stats I'd gain and lose if I replaced this arm",
+  "term": "Stat preview"
+ },
+ {
+  "query": "Make a drop from a wolf look different from one dropped by a spider",
+  "term": "Item appearance"
+ },
+ {
+  "query": "The loot should resemble the creature it came from",
+  "term": "Item appearance"
+ },
+ {
+  "query": "After I pick a part up how can I tell which monster it belonged to?",
+  "term": "Loot source"
+ },
+ {
+  "query": "Make my character grow taller if I equip huge body parts",
+  "term": "Character scaling"
+ },
+ {
+  "query": "Give the character oversized hands and a smaller head",
+  "term": "Body proportions"
+ },
+ {
+  "query": "I want my left arm to grow twice as big but leave everything else alone",
+  "term": "Bone scaling"
+ },
+ {
+  "query": "Getting that upgrade should mutate the character so it grows a second pair of arms",
+  "term": "Character mutation"
+ },
+ {
+  "query": "When two swords hit each other I want to hear a metal clang",
+  "term": "Impact sound"
+ },
+ {
+  "query": "I need more convincing sounds when a weapon lands",
+  "term": "Impact sound"
+ },
+ {
+  "query": "Add a whooshing sound as I swing an axe through the air",
+  "term": "Swing sound"
+ },
+ {
+  "query": "Hitting a wooden shield and hitting plate armor should sound different",
+  "term": "Surface-dependent sound"
+ },
+ {
+  "query": "Don't keep using the same recording every time my sword hits",
+  "term": "Round robin"
+ },
+ {
+  "query": "No two consecutive footsteps should use the same recording",
+  "term": "Repeat avoidance"
+ },
+ {
+  "query": "Layer a solid thud underneath the high metallic sound",
+  "term": "Sound layering"
+ },
+ {
+  "query": "The very beginning of each strike needs a sharper snap",
+  "term": "Audio transient"
+ },
+ {
+  "query": "Let the blade ring a little longer after the hit",
+  "term": "Sound tail"
+ },
+ {
+  "query": "Give parrying a sound I can recognize without looking",
+  "term": "Audio cue"
+ },
+ {
+  "query": "Don't play twenty copies of the same effect at the same time",
+  "term": "Sound concurrency"
+ },
+ {
+  "query": "The attacks feel awkward and slow to respond",
+  "term": "Combat responsiveness"
+ },
+ {
+  "query": "It's hard to see what enemies are doing in a crowded fight",
+  "term": "Combat readability"
+ },
+ {
+  "query": "Give each monster a recognizable set of moves",
+  "term": "Attack pattern"
+ },
+ {
+  "query": "I want them to react visibly when I land a hit",
+  "term": "Hit reaction animation"
+ },
+ {
+  "query": "Have different types of enemies like tanks and archers",
+  "term": "Enemy archetype"
+ },
+ {
+  "query": "Try the fight with two players and compare their views",
+  "term": "Multiplayer playtest"
+ },
+ {
+  "query": "I need to see which sections of the application haven't been completed",
+  "term": "Task list"
+ },
+ {
+  "query": "What percentage of orders make it through checkout?",
+  "term": "Completion rate"
+ },
+ {
+  "query": "Can the enemies leave usable gear behind on the ground?",
+  "term": "Loot drop"
+ },
+ {
+  "query": "Can we shorten the windup before the first hit?",
+  "term": "Startup"
+ },
+ {
+  "query": "Keep both characters lined up while one hands an item to the other",
+  "term": "Contextual animation"
+ },
+ {
+  "query": "How do I synchronize the two characters in the operation?",
+  "term": "Contextual animation"
+ },
+ {
+  "query": "In Unreal where do I connect sound nodes to pick a clang and mix in a thud?",
+  "term": "Sound Cue graph"
+ },
+ {
+  "query": "Can I set up one graph to combine and randomize a few weapon sounds?",
+  "term": "Sound Cue graph"
+ },
+ {
+  "query": "Put the spark exactly where the sword touches the shield",
+  "term": "Impact point"
+ },
+ {
+  "query": "I need the precise spot on the surface where the collision happened",
+  "term": "Impact point"
+ },
+ {
+  "query": "Make the sound come from the moving sword",
+  "term": "Audio emitter"
+ },
+ {
+  "query": "Can I attach the noise to the object that's making it?",
+  "term": "Audio emitter"
+ },
+ {
+  "query": "Should we hear things from the character or from the camera?",
+  "term": "Audio listener"
+ },
+ {
+  "query": "Where is the virtual microphone in the game world?",
+  "term": "Audio listener"
+ },
+ {
+  "query": "Can the two characters move in sync while the item changes hands?",
+  "term": "Contextual animation"
+ },
+ {
+  "query": "Let me inspect this item to find out what the bonuses do",
+  "term": "Item inspection"
+ },
+ {
+  "query": "Turn the upgrade into a mutation that gives the player claws",
+  "term": "Character mutation"
+ },
+ {
+  "query": "Randomize the order but use every sample before repeating any",
+  "term": "Shuffle playback"
+ },
+ {
+  "query": "Combine multiple noises to give the sword hit some weight",
+  "term": "Sound layering"
+ },
+ {
+  "query": "Play the clang where the sword meets the shield",
+  "term": "Impact point"
+ },
+ {
+  "query": "Can I see the hitboxes on screen when I test the fight?",
+  "term": "Hitbox visualization"
+ }
+]
