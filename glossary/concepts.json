@@ -1950,7 +1950,10 @@
   "term": "Focus indicator",
   "aka": [
    "selection outline",
-   "controller focus"
+   "controller focus",
+   "selection border",
+   "highlight the item",
+   "border around the item"
   ],
   "area": "gaming",
   "what": "A visible mark on the control or item currently selected.",
@@ -2662,7 +2665,14 @@
   "aka": [
    "button icon",
    "controller prompt",
-   "button glyph"
+   "button glyph",
+   "button symbol",
+   "gamepad button icon",
+   "keyboard key icon",
+   "right gamepad button",
+   "controller symbols",
+   "icon for the assigned key",
+   "remapped button icon"
   ],
   "area": "gaming",
   "what": "A picture of the button or key assigned to an action.",
@@ -3028,7 +3038,12 @@
    "consume input",
    "handled input",
    "input bleed",
-   "trigger the next menu"
+   "trigger the next menu",
+   "same press that opened the menu",
+   "also buys",
+   "opening the shop buys something",
+   "accidental purchase on opening",
+   "one press does two things"
   ],
   "area": "gaming",
   "what": "A control event is marked handled so another system cannot act on the same press.",
@@ -8162,7 +8177,13 @@
    "price above the stall",
    "floating shop sign",
    "label above an object",
-   "menus in the game world"
+   "menus in the game world",
+   "over each stall",
+   "above a vendor",
+   "floating price tags",
+   "prompt over the merchant",
+   "anchor the price",
+   "3D shop signs"
   ],
   "area": "gaming",
   "what": "An interface element positioned in the 3D scene, such as a label over a character.",
@@ -8213,7 +8234,18 @@
   "term": "Cooldown indicator",
   "aka": [
    "cooldown overlay",
-   "recharge display"
+   "recharge display",
+   "cooldown timer",
+   "ability ready indicator",
+   "ready again",
+   "comes off cooldown",
+   "light up when ready",
+   "when I can use it again",
+   "when I can use my graft again",
+   "seconds until I can use",
+   "skill recharges",
+   "recharge ring",
+   "attacks are ready"
   ],
   "area": "gaming",
   "what": "A visual cue showing when an ability will be available again.",
@@ -8333,7 +8365,12 @@
    "button above the person",
    "speak to a character",
    "how to use this thing",
-   "stand next to it"
+   "stand next to it",
+   "what to press",
+   "which button opens the shop",
+   "which button to press",
+   "talk button for the vendor",
+   "shop prompt"
   ],
   "area": "gaming",
   "what": "A hint that changes to show which action is available in the current situation.",
@@ -11035,7 +11072,17 @@
   "aka": [
    "confirm prompt",
    "are you sure",
-   "delete confirmation"
+   "delete confirmation",
+   "purchase confirmation",
+   "confirm the purchase",
+   "confirm a purchase",
+   "ask me before I buy",
+   "ask me if I'm sure",
+   "prompt before buying",
+   "double check with me",
+   "get my confirmation",
+   "before spending my coins",
+   "irreversible purchase"
   ],
   "area": "ui",
   "what": "A dialog asking you to approve an action before it happens.",
@@ -11602,7 +11649,11 @@
   "aka": [
    "return button",
    "go back",
-   "back arrow"
+   "back arrow",
+   "back one screen",
+   "up one menu",
+   "return me to the list",
+   "return to the previous menu"
   ],
   "area": "ui",
   "what": "A control for returning to the previous view.",
@@ -12282,7 +12333,10 @@
   "term": "Default choice",
   "aka": [
    "preselected option",
-   "default selection"
+   "default selection",
+   "cancel selected",
+   "highlighted by default",
+   "default to cancel"
   ],
   "area": "ux",
   "what": "The choice already selected before someone takes action.",
@@ -12293,7 +12347,10 @@
   "aka": [
    "check answers",
    "review page",
-   "order summary"
+   "order summary",
+   "check the total",
+   "review the order",
+   "review my purchase"
   ],
   "area": "ux",
   "what": "A point to check and correct details before a final submission.",
@@ -12460,7 +12517,11 @@
   "aka": [
    "restore focus",
    "return focus",
-   "refocus trigger"
+   "refocus trigger",
+   "focus restoration",
+   "put the cursor back",
+   "put focus back",
+   "back to the button that opened it"
   ],
   "area": "accessibility",
   "what": "Moving focus back to an appropriate control after a task closes.",
@@ -28800,7 +28861,10 @@
    "close enough to talk",
    "nearby interaction",
    "walk up to the counter",
-   "approach a merchant"
+   "approach a merchant",
+   "walk up to a stall",
+   "browse a stall",
+   "near a trader"
   ],
   "area": "gaming",
   "what": "An action available when a character is near a target. Approaching can enable a choice while a separate input confirms it.",
@@ -29181,5 +29245,148 @@
   "area": "ai",
   "what": "A model retaining details of specific training examples. A language model may reproduce a passage word for word.",
   "say": "Check how often the model repeats training text verbatim on our evaluation set."
+ },
+ {
+  "term": "Effect source",
+  "aka": [
+   "effect attribution",
+   "buff source",
+   "source of the buff",
+   "source of the bonus",
+   "source of each effect",
+   "applied this effect",
+   "gave me the buff",
+   "who buffed me",
+   "who put this shield on me",
+   "which equipped item",
+   "which piece of gear",
+   "who's giving me",
+   "where the boost came from",
+   "what gave me this buff"
+  ],
+  "area": "gaming",
+  "what": "The item, ability or character responsible for applying an effect. The source can differ from the character receiving it.",
+  "say": "Show which equipped organ granted my armor buff and who gave me a shield. Name the item or teammate responsible for each strength boost."
+ },
+ {
+  "term": "Activation alert",
+  "aka": [
+   "activation notification",
+   "trigger notification",
+   "ability alert",
+   "proc alert",
+   "which ability triggered",
+   "what just triggered",
+   "skill procs",
+   "ability procs",
+   "skill has activated",
+   "passive kicks in",
+   "bonus goes off",
+   "just went off"
+  ],
+  "area": "gaming",
+  "what": "A brief signal that identifies an ability or effect as it triggers.",
+  "say": "Alert me when a hit triggers my passive ability. Flash its icon with the skill name. Let me turn off the accompanying sound."
+ },
+ {
+  "term": "Status effect display",
+  "aka": [
+   "buff tracker",
+   "buff bar",
+   "active buffs",
+   "status icons",
+   "buff duration display",
+   "show the active effects",
+   "effects are running",
+   "organ effects",
+   "active organ bonuses",
+   "buffs are still active",
+   "row of buff icons",
+   "buffs I have",
+   "how long my buffs last"
+  ],
+  "area": "gaming",
+  "what": "A HUD area showing the active effects on a character, often with icons, remaining time or stack counts.",
+  "say": "Show the bonuses from my equipped organs during combat. Keep each icon visible until the effect wears off."
+ },
+ {
+  "term": "HUD occlusion",
+  "aka": [
+   "UI occlusion",
+   "HUD obstruction",
+   "label occlusion",
+   "icons hide enemies",
+   "labels cover",
+   "health bars over enemies",
+   "name tags get in the way",
+   "icons block the view",
+   "bar blocks my view"
+  ],
+  "area": "gaming",
+  "what": "An interface element covering part of the scene the player needs to see.",
+  "say": "Shift an overhead icon if it hides an enemy above my head. Fade a nameplate or health bar when it covers an incoming boss attack."
+ },
+ {
+  "term": "Label collision",
+  "aka": [
+   "label overlap",
+   "overlapping labels",
+   "labels on top of each other",
+   "names on top of each other",
+   "space out the labels",
+   "prices covering each other"
+  ],
+  "area": "gaming",
+  "what": "Two labels or markers overlap on screen, making one or both hard to read.",
+  "say": "As the camera turns, keep shop names from overlapping. Move floating price tags apart if one is drawn over another."
+ },
+ {
+  "term": "Button legend",
+  "aka": [
+   "controller legend",
+   "button hints",
+   "button guide",
+   "row of button prompts",
+   "what each button does",
+   "menu controls",
+   "show the controls for"
+  ],
+  "area": "gaming",
+  "what": "A group of button symbols and action names showing the controls available on the current screen.",
+  "say": "Show a row of controller buttons along the bottom of the market screen for Browse, Buy, Sell and Back. Update the hints when the menu changes."
+ },
+ {
+  "term": "Cancel action",
+  "aka": [
+   "cancel button",
+   "cancel the purchase",
+   "cancel before paying",
+   "back out of the shop",
+   "without buying",
+   "just browsing",
+   "leave without spending",
+   "abandon changes",
+   "leave everything as it was"
+  ],
+  "area": "ui",
+  "what": "A way to abandon a pending choice without applying it.",
+  "say": "Let me back out of a purchase and keep my coins. Let me exit the market after browsing without changing my inventory."
+ },
+ {
+  "term": "Selection retention",
+  "aka": [
+   "preserve selection",
+   "selection persistence",
+   "keep my selection",
+   "same item selected",
+   "remember what I picked",
+   "remember the item",
+   "resetting the list",
+   "keep my place",
+   "start at the top of the list"
+  ],
+  "area": "ux",
+  "what": "Keeping the same item selected when a view reopens or a list changes.",
+  "say": "Open the shop with my last item selected when I come back. If stock changes, use the item ID to find it and clear the selection if it is gone."
  }
 ]

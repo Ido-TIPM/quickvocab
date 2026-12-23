@@ -1,0 +1,258 @@
+[
+ {
+  "query": "show me which organ just gave me the buff",
+  "term": "Effect source"
+ },
+ {
+  "query": "how do I know which ability triggered on a hit",
+  "term": "Activation alert"
+ },
+ {
+  "query": "make it obvious when a graft is ready again",
+  "term": "Cooldown indicator"
+ },
+ {
+  "query": "show effects from the organs during combat",
+  "term": "Status effect display"
+ },
+ {
+  "query": "don't let icons hide enemies above my head",
+  "term": "HUD occlusion"
+ },
+ {
+  "query": "Which piece of gear is giving me that extra armor?",
+  "term": "Effect source"
+ },
+ {
+  "query": "Who put this shield on me?",
+  "term": "Effect source"
+ },
+ {
+  "query": "Flash the skill that just went off",
+  "term": "Activation alert"
+ },
+ {
+  "query": "Show a little message when my passive kicks in",
+  "term": "Activation alert"
+ },
+ {
+  "query": "What buffs are still active in the fight?",
+  "term": "Status effect display"
+ },
+ {
+  "query": "Keep the organ bonus visible until it wears off",
+  "term": "Status effect display"
+ },
+ {
+  "query": "Make the skill light up when I can use it again",
+  "term": "Cooldown indicator"
+ },
+ {
+  "query": "How many seconds until I can use my special move again?",
+  "term": "Cooldown indicator"
+ },
+ {
+  "query": "The player labels cover the monsters I need to see",
+  "term": "HUD occlusion"
+ },
+ {
+  "query": "Don't put health bars over the boss's attack",
+  "term": "HUD occlusion"
+ },
+ {
+  "query": "Stop the shop names from overlapping each other",
+  "term": "Label collision"
+ },
+ {
+  "query": "Put the button over each stall while I walk around in the market",
+  "term": "World-space UI"
+ },
+ {
+  "query": "Show the right gamepad button after I change the binding",
+  "term": "Input glyph"
+ },
+ {
+  "query": "Show a picture of the key or button on my actual controller",
+  "term": "Input glyph"
+ },
+ {
+  "query": "Show which button opens the shop when I'm standing by a trader",
+  "term": "Contextual prompt"
+ },
+ {
+  "query": "Tell me what to press near the merchant",
+  "term": "Contextual prompt"
+ },
+ {
+  "query": "Let me walk around town and press a button to browse a stall",
+  "term": "Proximity interaction"
+ },
+ {
+  "query": "Let me back out of the shop without buying anything",
+  "term": "Cancel action"
+ },
+ {
+  "query": "I was just browsing, let me leave without spending coins",
+  "term": "Cancel action"
+ },
+ {
+  "query": "Cancel the purchase and keep my money",
+  "term": "Cancel action"
+ },
+ {
+  "query": "Back should return me to the list of items",
+  "term": "Back button"
+ },
+ {
+  "query": "Keep the same item selected when I reopen the shop",
+  "term": "Selection retention"
+ },
+ {
+  "query": "Stop resetting the list to the first item",
+  "term": "Selection retention"
+ },
+ {
+  "query": "When I close the details put the cursor back on the item I opened",
+  "term": "Focus return"
+ },
+ {
+  "query": "Highlight the item my gamepad is pointing to",
+  "term": "Focus indicator"
+ },
+ {
+  "query": "Ask me before I buy something I can't return",
+  "term": "Confirmation dialog"
+ },
+ {
+  "query": "Make me confirm the purchase before you take my coins",
+  "term": "Confirmation dialog"
+ },
+ {
+  "query": "Let me check the total before paying",
+  "term": "Review step"
+ },
+ {
+  "query": "Start with Cancel selected so I don't buy it by mistake",
+  "term": "Default choice"
+ },
+ {
+  "query": "Pressing the button to open the shop also buys the first thing",
+  "term": "Input consumption"
+ },
+ {
+  "query": "Tell me which teammate gave me the shield",
+  "term": "Effect source"
+ },
+ {
+  "query": "Show the item responsible for this bonus next to the buff",
+  "term": "Effect source"
+ },
+ {
+  "query": "Let me know as soon as a skill procs",
+  "term": "Activation alert"
+ },
+ {
+  "query": "Tell me what just triggered when I blocked",
+  "term": "Activation alert"
+ },
+ {
+  "query": "Show the active effects and how long each one has left",
+  "term": "Status effect display"
+ },
+ {
+  "query": "Keep a row of buff icons near my health",
+  "term": "Status effect display"
+ },
+ {
+  "query": "Show a circle filling up while the skill recharges",
+  "term": "Cooldown indicator"
+ },
+ {
+  "query": "The name tags get in the way of seeing enemies",
+  "term": "HUD occlusion"
+ },
+ {
+  "query": "Keep the floating prices from covering one another",
+  "term": "Label collision"
+ },
+ {
+  "query": "Space out the labels so I can read them all",
+  "term": "Label collision"
+ },
+ {
+  "query": "Anchor the price to the stall in the 3D market",
+  "term": "World-space UI"
+ },
+ {
+  "query": "Put a row of controller buttons and their actions along the bottom of the shop",
+  "term": "Button legend"
+ },
+ {
+  "query": "Show the controls for browsing, buying and leaving together",
+  "term": "Button legend"
+ },
+ {
+  "query": "List what each button does in this menu",
+  "term": "Button legend"
+ },
+ {
+  "query": "Update the button symbol when I remap the interact key",
+  "term": "Input glyph"
+ },
+ {
+  "query": "Only show the talk button for the vendor I am facing",
+  "term": "Contextual prompt"
+ },
+ {
+  "query": "Walk up to a stall to browse and step away to stop",
+  "term": "Proximity interaction"
+ },
+ {
+  "query": "I changed my mind so let me leave the shop with my coins",
+  "term": "Cancel action"
+ },
+ {
+  "query": "Let me cancel and leave everything as it was",
+  "term": "Cancel action"
+ },
+ {
+  "query": "Remember what I picked last time I visited the market",
+  "term": "Selection retention"
+ },
+ {
+  "query": "If the vendor restocks, keep my selection on the same sword",
+  "term": "Selection retention"
+ },
+ {
+  "query": "After I dismiss the popup return focus to the button that opened it",
+  "term": "Focus return"
+ },
+ {
+  "query": "Show a border around the item I can choose with the controller",
+  "term": "Focus indicator"
+ },
+ {
+  "query": "Back should take me up one menu without leaving the market",
+  "term": "Back button"
+ },
+ {
+  "query": "Check with me before spending my coins on something permanent",
+  "term": "Confirmation dialog"
+ },
+ {
+  "query": "Ask for confirmation before an irreversible purchase",
+  "term": "Confirmation dialog"
+ },
+ {
+  "query": "Have Cancel highlighted by default instead of Buy",
+  "term": "Default choice"
+ },
+ {
+  "query": "Let me review the order and change the quantity before I buy",
+  "term": "Review step"
+ },
+ {
+  "query": "Don't let me buy the item with the same press that opened the store",
+  "term": "Input consumption"
+ }
+]
