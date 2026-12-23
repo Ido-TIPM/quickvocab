@@ -1,0 +1,298 @@
+[
+  {
+    "query": "try out companions",
+    "term": "Practice mode"
+  },
+  {
+    "query": "give me a training room where I can test a pet before committing",
+    "term": "Practice mode"
+  },
+  {
+    "query": "which computer controlled ally travels with me when I play alone",
+    "term": "AI companion"
+  },
+  {
+    "query": "let me see my sidekick helping in a fight",
+    "term": "AI companion"
+  },
+  {
+    "query": "my animal should bite the same enemy I'm fighting",
+    "term": "Combat pet"
+  },
+  {
+    "query": "I want a pet that follows me but stays out of combat",
+    "term": "Cosmetic pet"
+  },
+  {
+    "query": "can I make a wild creature friendly by feeding it",
+    "term": "Taming"
+  },
+  {
+    "query": "let me hire an ally to join my party",
+    "term": "Companion recruitment"
+  },
+  {
+    "query": "how much does it cost to recruit a helper",
+    "term": "Companion recruitment"
+  },
+  {
+    "query": "bring my pet back into the fight",
+    "term": "Summon companion"
+  },
+  {
+    "query": "send my follower back to camp",
+    "term": "Dismiss companion"
+  },
+  {
+    "query": "tell my companion to wait here",
+    "term": "Companion commands"
+  },
+  {
+    "query": "switch my helper from attacking to healing",
+    "term": "Companion stance"
+  },
+  {
+    "query": "how do I teach my pet a new move",
+    "term": "Pet training"
+  },
+  {
+    "query": "my follower keeps falling behind when I run",
+    "term": "Follow behavior"
+  },
+  {
+    "query": "give me a dummy to hit so I can measure my damage",
+    "term": "Training dummy"
+  },
+  {
+    "query": "let me practice shooting at moving targets",
+    "term": "Firing range"
+  },
+  {
+    "query": "show me what this armor looks like before I buy it",
+    "term": "Equipment preview"
+  },
+  {
+    "query": "switch from my sword to my bow without opening the bag",
+    "term": "Weapon swap"
+  },
+  {
+    "query": "which slot holds my primary weapon",
+    "term": "Main hand"
+  },
+  {
+    "query": "let me carry a shield in the other hand",
+    "term": "Off hand"
+  },
+  {
+    "query": "can I fight with a sword in each hand",
+    "term": "Dual wielding"
+  },
+  {
+    "query": "this heavy sword needs both hands so the shield has to go",
+    "term": "Two-handed weapon"
+  },
+  {
+    "query": "let me pull out my sword before the fight starts",
+    "term": "Draw weapon"
+  },
+  {
+    "query": "put the blade back in its sheath without removing it from my equipment",
+    "term": "Sheathe weapon"
+  },
+  {
+    "query": "let me hit enemies up close with a sword",
+    "term": "Melee attack"
+  },
+  {
+    "query": "can I still use my regular attack when my special move is recharging",
+    "term": "Basic attack"
+  },
+  {
+    "query": "once I select an enemy keep attacking automatically even if I let go",
+    "term": "Auto-attack"
+  },
+  {
+    "query": "hold the button to build power and release for one big hit",
+    "term": "Charged attack"
+  },
+  {
+    "query": "let me strike while I'm in the air",
+    "term": "Jump attack"
+  },
+  {
+    "query": "hold a weapon",
+    "term": "Equip"
+  },
+  {
+    "query": "put the sword I picked up in my hand",
+    "term": "Equip"
+  },
+  {
+    "query": "move the armor I'm wearing back to my bag",
+    "term": "Unequip"
+  },
+  {
+    "query": "show which weapon slot is empty",
+    "term": "Equipment slot"
+  },
+  {
+    "query": "show me the organs in my bag",
+    "term": "Inventory"
+  },
+  {
+    "query": "don't let me open my inventory until the wave is done",
+    "term": "Inventory lock"
+  },
+  {
+    "query": "open the surgery screen so I can replace an organ",
+    "term": "Graft"
+  },
+  {
+    "query": "let me spam quick attacks until my stronger attacks reset",
+    "term": "Quick attack"
+  },
+  {
+    "query": "when can I use that stronger attack again",
+    "term": "Cooldown"
+  },
+  {
+    "query": "how many quick attacks can I do per second",
+    "term": "Attack speed"
+  },
+  {
+    "query": "do I have to keep tapping the same button as fast as I can",
+    "term": "Button mashing"
+  },
+  {
+    "query": "if I hold down attack keep swinging until I release the button",
+    "term": "Hold to repeat"
+  },
+  {
+    "query": "let me jump and roll around to avoid getting hit",
+    "term": "Dodge roll"
+  },
+  {
+    "query": "hit the boss until it dies",
+    "term": "Boss encounter"
+  },
+  {
+    "query": "keep fighting until you defeat the first boss",
+    "term": "Boss encounter"
+  },
+  {
+    "query": "change the boss's attacks at half health",
+    "term": "Boss phase"
+  },
+  {
+    "query": "how long does it take to kill the same enemy with different weapons",
+    "term": "Time to kill"
+  },
+  {
+    "query": "show me how to pick up drops from enemies",
+    "term": "Item pickup"
+  },
+  {
+    "query": "let me buy gear from the market in town",
+    "term": "In-game shop"
+  },
+  {
+    "query": "the reward I choose is the one other players can't choose",
+    "term": "Loot draft"
+  },
+  {
+    "query": "give me a minute and a half to grab drops before the timer stops me",
+    "term": "Loot window"
+  },
+  {
+    "query": "can I try out a pet without paying",
+    "term": "Practice mode"
+  },
+  {
+    "query": "can I test each companion before recruiting one",
+    "term": "Practice mode"
+  },
+  {
+    "query": "tell the pet to hit my target",
+    "term": "Companion commands"
+  },
+  {
+    "query": "the sword floats beside my character's fingers",
+    "term": "Bone socket"
+  },
+  {
+    "query": "one attack per tap",
+    "term": "Quick attack"
+  },
+  {
+    "query": "tap for a light attack and hold for a heavy one",
+    "term": "Tap versus hold"
+  },
+  {
+    "query": "holding fire should keep shooting until I release the trigger",
+    "term": "Hold to repeat"
+  },
+  {
+    "query": "keep hitting the boss until it's dead",
+    "term": "Boss encounter"
+  },
+  {
+    "query": "give everyone 1.5 minutes before movement is stopped",
+    "term": "Loot window"
+  },
+  {
+    "query": "grainy movement",
+    "term": "Film grain"
+  },
+  {
+    "query": "even when I stand still the picture has noise like old film",
+    "term": "Film grain"
+  },
+  {
+    "query": "blur when characters move",
+    "term": "Motion blur"
+  },
+  {
+    "query": "the whole screen smears whenever I turn",
+    "term": "Motion blur"
+  },
+  {
+    "query": "image shimmers",
+    "term": "Shimmering"
+  },
+  {
+    "query": "grass sparkles when I move the camera",
+    "term": "Shimmering"
+  },
+  {
+    "query": "I see jaggies on slanted lines",
+    "term": "Aliasing"
+  },
+  {
+    "query": "can you smooth out the jagged edges",
+    "term": "Anti-aliasing"
+  },
+  {
+    "query": "moving characters leave a faint copy behind",
+    "term": "Ghosting"
+  },
+  {
+    "query": "make the image sharper without white outlines",
+    "term": "Image sharpening"
+  },
+  {
+    "query": "stabbing with a spear",
+    "term": "Thrust"
+  },
+  {
+    "query": "poke straight ahead with the spear tip",
+    "term": "Thrust"
+  },
+  {
+    "query": "swing the spear sideways in a wide arc",
+    "term": "Sweeping attack"
+  },
+  {
+    "query": "let me hit several enemies in one swing",
+    "term": "Cleave"
+  }
+]

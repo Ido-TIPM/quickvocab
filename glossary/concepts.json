@@ -480,11 +480,15 @@
  {
   "term": "Cooldown",
   "aka": [
-   "cd"
+   "cd",
+   "ability recharge",
+   "attack reset",
+   "attacks reset",
+   "ready to use again"
   ],
   "area": "gaming",
   "what": "The wait before an ability can be used again.",
-  "say": "Add a 5 second cooldown to dash."
+  "say": "Show when I can use my stronger attack again after the cooldown ends."
  },
  {
   "term": "Buff",
@@ -1119,21 +1123,32 @@
    "light attack",
    "fast attack",
    "jab",
-   "weak attack"
+   "weak attack",
+   "tap attack",
+   "spam light attacks",
+   "light attacks",
+   "light hit",
+   "quick attacks",
+   "quick taps",
+   "fast swings",
+   "tap to attack"
   ],
   "area": "gaming",
   "what": "A fast strike you can repeat between stronger moves.",
-  "say": "Let me chain quick attacks during heavy cooldown."
+  "say": "Let me tap for quick hits while I wait for the stronger attack to reset."
  },
  {
   "term": "Heavy attack",
   "aka": [
    "strong attack",
    "power attack",
-   "charged strike"
+   "charged strike",
+   "stronger attack",
+   "heavy hit",
+   "hard swing"
   ],
   "area": "gaming",
-  "what": "A more committed strike that hits hard or breaks guard.",
+  "what": "A slower, more committed strike that deals high damage or breaks a guard.",
   "say": "Make the heavy stab spend more stamina."
  },
  {
@@ -1142,7 +1157,9 @@
    "attack rate",
    "attack cadence",
    "faster attacks",
-   "spam quick attacks"
+   "spam quick attacks",
+   "attacks per second",
+   "time between swings"
   ],
   "area": "gaming",
   "what": "How many strikes a character can start per second.",
@@ -1167,7 +1184,11 @@
    "autofire",
    "keep attack held down",
    "swing repeatedly",
-   "hold instead of tapping"
+   "hold instead of tapping",
+   "hold to fire",
+   "keep firing",
+   "hold down attack",
+   "hold the trigger"
   ],
   "area": "gaming",
   "what": "Holding a button repeats an action as it becomes available.",
@@ -1422,11 +1443,14 @@
    "looting phase",
    "after the last kill",
    "time to collect loot",
-   "post fight looting"
+   "post fight looting",
+   "time to grab drops",
+   "time to loot",
+   "before looting ends"
   ],
   "area": "gaming",
   "what": "Time after a fight when players can move and gather drops.",
-  "say": "Give us 90 seconds and let us leave early."
+  "say": "Give us 90 seconds to collect drops and a warning before movement is stopped."
  },
  {
   "term": "Countdown timer",
@@ -1448,7 +1472,10 @@
    "choose one reward",
    "one reward per player",
    "take turns picking",
-   "one prize each"
+   "one prize each",
+   "players can't choose",
+   "one choice each",
+   "taken rewards"
   ],
   "area": "gaming",
   "what": "Players take turns or choose from one shared reward pool.",
@@ -1459,11 +1486,15 @@
   "aka": [
    "inventory locked",
    "combat lock",
-   "can't open inventory"
+   "can't open inventory",
+   "lock my bag",
+   "no inventory during combat",
+   "until the wave is over",
+   "bag locked"
   ],
   "area": "gaming",
   "what": "A rule that prevents opening the item menu during combat.",
-  "say": "Allow pickups during a wave but lock inventory until it ends."
+  "say": "Lock inventory in the middle of a fight but let me pick up items until the wave ends."
  },
  {
   "term": "Inventory",
@@ -1473,7 +1504,10 @@
    "organ case",
    "inventory screen",
    "organ screen",
-   "inventory menu"
+   "inventory menu",
+   "what I am carrying",
+   "open my bag",
+   "organ list"
   ],
   "area": "gaming",
   "what": "The items a player currently carries.",
@@ -1493,7 +1527,9 @@
   "term": "Equipment slot",
   "aka": [
    "gear slot",
-   "armor slot"
+   "armor slot",
+   "weapon slot",
+   "where gear goes"
   ],
   "area": "gaming",
   "what": "A position for one worn item or attached part.",
@@ -1504,7 +1540,12 @@
   "aka": [
    "organ implant",
    "organ surgery",
-   "transplant"
+   "transplant",
+   "surgery screen",
+   "transplant menu",
+   "install an organ",
+   "replace a body part",
+   "swap organs"
   ],
   "area": "gaming",
   "what": "A body part installed into a character or living item.",
@@ -2438,11 +2479,14 @@
   "aka": [
    "short press",
    "long button press",
-   "tap and hold"
+   "tap and hold",
+   "tap or hold",
+   "tap for a light attack",
+   "hold for a heavy attack"
   ],
   "area": "gaming",
   "what": "One button performs different actions depending on how long you press it.",
-  "say": "Tap to interact and hold to carry, with a ring showing the hold time."
+  "say": "Tap to swing quickly and hold for a heavy strike. Show when the hold registers."
  },
  {
   "term": "Hold versus toggle",
@@ -2925,7 +2969,12 @@
   "term": "Dodge roll",
   "aka": [
    "evasive roll",
-   "roll dodge"
+   "roll dodge",
+   "roll out of the way",
+   "jump and roll",
+   "roll around",
+   "roll away",
+   "roll to avoid a hit"
   ],
   "area": "gaming",
   "what": "A rolling move used to evade danger or change position.",
@@ -3274,7 +3323,9 @@
   "term": "Attack arc",
   "aka": [
    "swing arc",
-   "cleave angle"
+   "cleave angle",
+   "swing angle",
+   "width of the swing"
   ],
   "area": "gaming",
   "what": "The region a swinging weapon sweeps through as it turns.",
@@ -3364,11 +3415,12 @@
   "term": "Time to kill",
   "aka": [
    "TTK",
-   "how long enemies take to die"
+   "how long enemies take to die",
+   "time to defeat an enemy"
   ],
   "area": "gaming",
   "what": "The time needed to defeat a target under stated combat conditions.",
-  "say": "Compare time to kill for both bows against the same armored target."
+  "say": "Measure how many seconds it takes to bring down the same enemy with each weapon."
  },
  {
   "term": "Damage sponge",
@@ -5229,11 +5281,14 @@
   "term": "Bone socket",
   "aka": [
    "attachment point",
-   "weapon socket"
+   "weapon socket",
+   "hand socket",
+   "weapon attachment",
+   "floating weapon"
   ],
   "area": "gaming",
   "what": "A named location attached to a bone where another object can be placed.",
-  "say": "Align the hand socket so the sword handle stays inside the grip."
+  "say": "Line up the sword grip with the fingers so the handle never floats next to the hand."
  },
  {
   "term": "Blend shape",
@@ -6395,11 +6450,15 @@
   "term": "Motion blur",
   "aka": [
    "movement blur",
-   "camera blur"
+   "camera blur",
+   "blur when moving",
+   "blurry movement",
+   "blur during camera pans",
+   "smearing in motion"
   ],
   "area": "gaming",
   "what": "Smearing fast motion across an image to suggest movement during exposure.",
-  "say": "Let me turn off motion blur so turning the camera stays clear."
+  "say": "Turn off motion blur and compare the screen when characters move and when I turn the camera."
  },
  {
   "term": "Vignette",
@@ -6425,11 +6484,15 @@
   "term": "Film grain",
   "aka": [
    "grainy image",
-   "camera grain"
+   "camera grain",
+   "grainy movement",
+   "grainy picture",
+   "fine speckles",
+   "film noise"
   ],
   "area": "gaming",
-  "what": "A fine noise pattern that gives an image a film-like texture.",
-  "say": "Disable film grain in dark rooms so small objects stay clear."
+  "what": "A fine noise pattern added to imitate the texture of photographic film.",
+  "say": "Toggle film grain in a still view and during a pan. Check whether the speckles disappear."
  },
  {
   "term": "Lens flare",
@@ -6484,11 +6547,15 @@
   "term": "Ghosting",
   "aka": [
    "temporal ghosting",
-   "trailing image"
+   "trailing image",
+   "motion ghosting",
+   "ghost trails",
+   "double image",
+   "unwanted afterimage"
   ],
   "area": "gaming",
   "what": "A faint copy of an earlier image lingers behind moving objects.",
-  "say": "Remove the blurry trail behind the character when the camera pans."
+  "say": "Remove the faint traces of previous poses trailing a moving character as the camera pans."
  },
  {
   "term": "Z-fighting",
@@ -7796,7 +7863,12 @@
    "rapid tapping",
    "mash the button",
    "hammering the same button",
-   "tap as fast as possible"
+   "tap as fast as possible",
+   "mash attack",
+   "keep tapping",
+   "rapid button taps",
+   "spam the button",
+   "spam the attack button"
   ],
   "area": "gaming",
   "what": "Pressing a button rapidly and repeatedly to complete an action.",
@@ -7917,11 +7989,22 @@
   "term": "Practice mode",
   "aka": [
    "training room",
-   "training mode"
+   "training mode",
+   "practice arena",
+   "training yard",
+   "try mode",
+   "try out companions",
+   "test a pet",
+   "try a pet",
+   "try out a pet",
+   "try out pets",
+   "try out gear",
+   "test my weapons",
+   "character trial"
   ],
   "area": "gaming",
   "what": "A repeatable space to try mechanics without losing normal progress.",
-  "say": "Let me reset a practice fight instantly and adjust the dummy's behavior."
+  "say": "Let me test companions before recruiting them and reset the practice fight after each try."
  },
  {
   "term": "Photo mode",
@@ -20657,7 +20740,13 @@
    "boss fight",
    "boss battle",
    "boss",
-   "first boss"
+   "first boss",
+   "fight the boss",
+   "hit the boss",
+   "defeat the boss",
+   "kill the boss",
+   "boss runs out of health",
+   "until the boss is dead"
   ],
   "area": "gaming",
   "what": "A fight built around a major enemy with its own mechanics or victory conditions.",
@@ -20721,7 +20810,9 @@
    "town market",
    "visit the market",
    "shop between fights",
-   "buy and sell items"
+   "buy and sell items",
+   "market in town",
+   "buy things in town"
   ],
   "area": "gaming",
   "what": "A place where the player inspects stock and spends resources on items.",
@@ -20796,7 +20887,13 @@
   "term": "Equip",
   "aka": [
    "equip item",
-   "put on gear"
+   "put on gear",
+   "hold a weapon",
+   "hold the sword",
+   "wield a weapon",
+   "put a weapon in my hand",
+   "equip a sword",
+   "put on armor"
   ],
   "area": "gaming",
   "what": "Moving an owned item into active use so its behavior or bonuses apply.",
@@ -20806,7 +20903,11 @@
   "term": "Unequip",
   "aka": [
    "take off gear",
-   "stow weapon"
+   "stow weapon",
+   "remove equipped gear",
+   "stop wearing armor",
+   "take off my armor",
+   "send it back to my bag"
   ],
   "area": "gaming",
   "what": "Removing gear from use while retaining it in the inventory.",
@@ -22079,5 +22180,393 @@
   "area": "gaming",
   "what": "The mapping between each local player and the input devices that control that player.",
   "say": "After player two reconnects, verify that moving either gamepad controls the correct character."
+ },
+ {
+  "term": "AI companion",
+  "aka": [
+   "companion",
+   "companions",
+   "computer controlled ally",
+   "AI teammate",
+   "NPC follower",
+   "sidekick",
+   "try out companions in combat"
+  ],
+  "area": "gaming",
+  "what": "A computer-controlled ally that travels with the player and can help with tasks or fights.",
+  "say": "When I play solo, let a helper follow me around and support me in fights."
+ },
+ {
+  "term": "Combat pet",
+  "aka": [
+   "battle pet",
+   "fighting pet",
+   "animal companion",
+   "pet that fights"
+  ],
+  "area": "gaming",
+  "what": "A creature that helps its owner in combat by attacking enemies or supporting allies.",
+  "say": "Have my pet attack the same enemy I hit and stop when the fight ends."
+ },
+ {
+  "term": "Cosmetic pet",
+  "aka": [
+   "non-combat pet",
+   "vanity pet",
+   "pet that follows me",
+   "pet that stays out of combat"
+  ],
+  "area": "gaming",
+  "what": "A creature that accompanies the player for appearance or personality without affecting combat.",
+  "say": "Keep the little pet visible but let attacks pass through it."
+ },
+ {
+  "term": "Taming",
+  "aka": [
+   "tame a pet",
+   "tame an animal",
+   "befriend a creature",
+   "make a wild animal friendly"
+  ],
+  "area": "gaming",
+  "what": "Turning a wild creature into a friendly animal the player can keep or direct.",
+  "say": "Let me offer food to a wild animal and show when it starts following me."
+ },
+ {
+  "term": "Companion recruitment",
+  "aka": [
+   "hire a companion",
+   "recruit an ally",
+   "hire a follower",
+   "add a helper to my party"
+  ],
+  "area": "gaming",
+  "what": "Adding an NPC to the player's available allies, sometimes for a fee or after a quest.",
+  "say": "Show the cost before I hire a helper and add them to the roster only after I confirm."
+ },
+ {
+  "term": "Summon companion",
+  "aka": [
+   "call my pet",
+   "bring out my companion",
+   "bring my pet back",
+   "summon a pet",
+   "call a follower"
+  ],
+  "area": "gaming",
+  "what": "Bringing an available ally into the current scene to join the player.",
+  "say": "Let me call my pet back into battle and show which companion is active."
+ },
+ {
+  "term": "Dismiss companion",
+  "aka": [
+   "send my pet away",
+   "dismiss a follower",
+   "send a companion home",
+   "put my pet away"
+  ],
+  "area": "gaming",
+  "what": "Releasing an active companion from its current assignment.",
+  "say": "Let me send a helper back to camp and explain whether I can call them again."
+ },
+ {
+  "term": "Companion commands",
+  "aka": [
+   "pet commands",
+   "follower orders",
+   "order my companion",
+   "tell my pet what to do",
+   "hit my target"
+  ],
+  "area": "gaming",
+  "what": "Instructions the player gives an ally, such as following, waiting or attacking a target.",
+  "say": "Let me tell my pet to wait over there or attack a marked enemy."
+ },
+ {
+  "term": "Companion stance",
+  "aka": [
+   "pet stance",
+   "companion role",
+   "ally behavior",
+   "defensive stance"
+  ],
+  "area": "gaming",
+  "what": "A setting that changes how a companion acts on its own in combat.",
+  "say": "Switch my companion between dealing damage and healing the team. Show the active role."
+ },
+ {
+  "term": "Pet training",
+  "aka": [
+   "train a pet",
+   "companion training",
+   "teach my pet a skill",
+   "train my companion"
+  ],
+  "area": "gaming",
+  "what": "Developing an animal or companion by teaching it abilities or improving existing ones.",
+  "say": "Spend a skill point to teach my pet a new move and show how to use it."
+ },
+ {
+  "term": "Follow behavior",
+  "aka": [
+   "follow owner",
+   "follow distance",
+   "pet following me",
+   "keep up with me"
+  ],
+  "area": "gaming",
+  "what": "Movement that keeps an AI character near a leader while leaving room to move.",
+  "say": "When I sprint, help my follower catch up if it gets left behind. Keep it clear of doorways."
+ },
+ {
+  "term": "Training dummy",
+  "aka": [
+   "target dummy",
+   "practice dummy",
+   "striking dummy",
+   "dummy to hit"
+  ],
+  "area": "gaming",
+  "what": "A practice target for testing attacks or measuring damage under controlled conditions.",
+  "say": "Show the damage from each swing and reset the dummy between tests."
+ },
+ {
+  "term": "Firing range",
+  "aka": [
+   "shooting range",
+   "practice range",
+   "target practice",
+   "test my aim",
+   "gun range"
+  ],
+  "area": "gaming",
+  "what": "A space with targets where players can test weapons and practice aiming.",
+  "say": "Let me try different weapons against moving targets at the range."
+ },
+ {
+  "term": "Equipment preview",
+  "aka": [
+   "gear preview",
+   "fitting room",
+   "try on armor",
+   "try on gear",
+   "preview outfit"
+  ],
+  "area": "gaming",
+  "what": "A view of how gear looks on a character before buying or equipping it.",
+  "say": "Let me try on a coat before paying and keep my current armor if I decide not to buy it."
+ },
+ {
+  "term": "Weapon swap",
+  "aka": [
+   "weapon switching",
+   "switch weapons",
+   "change weapons",
+   "swap weapons",
+   "switch to another weapon",
+   "swap the weapon"
+  ],
+  "area": "gaming",
+  "what": "Changing the active weapon or weapon set during play.",
+  "say": "Switch from my sword to my bow without opening the inventory."
+ },
+ {
+  "term": "Main hand",
+  "aka": [
+   "primary hand",
+   "main weapon slot",
+   "main-hand weapon"
+  ],
+  "area": "gaming",
+  "what": "The equipment slot for the primary weapon or tool.",
+  "say": "Put the sword in my main hand and leave the shield in the other one."
+ },
+ {
+  "term": "Off hand",
+  "aka": [
+   "secondary hand",
+   "offhand slot",
+   "shield slot",
+   "other hand",
+   "free hand"
+  ],
+  "area": "gaming",
+  "what": "The secondary hand slot for a shield, another weapon or a compatible item.",
+  "say": "Let me carry a shield in my free hand while using a one-handed sword."
+ },
+ {
+  "term": "Dual wielding",
+  "aka": [
+   "dual wield",
+   "two weapons at once",
+   "one weapon in each hand",
+   "two swords",
+   "two blades"
+  ],
+  "area": "gaming",
+  "what": "Fighting with a separate weapon in each hand.",
+  "say": "Let me attack with both daggers and show the damage of each blade."
+ },
+ {
+  "term": "Two-handed weapon",
+  "aka": [
+   "two handed grip",
+   "both hands on one weapon",
+   "requires both hands",
+   "two handed sword"
+  ],
+  "area": "gaming",
+  "what": "A weapon that occupies both hands when used.",
+  "say": "Show why I have to put away my shield to wield the big sword with both hands."
+ },
+ {
+  "term": "Draw weapon",
+  "aka": [
+   "draw a sword",
+   "unsheathe",
+   "ready my weapon",
+   "pull out my sword",
+   "out of its sheath"
+  ],
+  "area": "gaming",
+  "what": "Bringing an equipped weapon into a ready position.",
+  "say": "Draw my sword before the first swing and keep it ready while enemies are nearby."
+ },
+ {
+  "term": "Sheathe weapon",
+  "aka": [
+   "sheathe my sword",
+   "holster weapon",
+   "put my weapon away",
+   "put my sword away",
+   "back in its sheath"
+  ],
+  "area": "gaming",
+  "what": "Returning a weapon to its resting position while keeping it equipped.",
+  "say": "Put the sword back in its sheath when I enter town and keep it in the same slot."
+ },
+ {
+  "term": "Melee attack",
+  "aka": [
+   "close combat",
+   "close range strike",
+   "hand to hand attack",
+   "melee hit"
+  ],
+  "area": "gaming",
+  "what": "A close-range attack made with the body or a held weapon.",
+  "say": "Check that a sword swing can hit a nearby enemy but misses one beyond its reach."
+ },
+ {
+  "term": "Basic attack",
+  "aka": [
+   "normal attack",
+   "regular attack",
+   "standard attack",
+   "default attack"
+  ],
+  "area": "gaming",
+  "what": "The ordinary attack available with the current character or weapon.",
+  "say": "Keep my normal swing available while a special move is recharging."
+ },
+ {
+  "term": "Auto-attack",
+  "aka": [
+   "automatic attack",
+   "attack automatically",
+   "attack on its own",
+   "keep attacking without pressing"
+  ],
+  "area": "gaming",
+  "what": "An attack the character repeats on a valid target after engagement without a new input for each strike.",
+  "say": "Start attacking when I select an enemy and stop when the target leaves range."
+ },
+ {
+  "term": "Charged attack",
+  "aka": [
+   "charge attack",
+   "hold and release",
+   "charge up an attack",
+   "wind up a strike"
+  ],
+  "area": "gaming",
+  "what": "An attack that builds strength or changes effect while the control is held before release.",
+  "say": "Let me hold the button to build power and release it for one stronger hit."
+ },
+ {
+  "term": "Jump attack",
+  "aka": [
+   "jumping attack",
+   "air attack",
+   "midair strike",
+   "attack while jumping",
+   "strike while I'm in the air"
+  ],
+  "area": "gaming",
+  "what": "A strike made while the attacker is in the air during a jump.",
+  "say": "Let me strike on the way down and check that one landing deals damage only once."
+ },
+ {
+  "term": "Thrust",
+  "aka": [
+   "stab attack",
+   "spear stab",
+   "spear thrust",
+   "stabbing with a spear",
+   "forward poke"
+  ],
+  "area": "gaming",
+  "what": "A point-first attack that extends a weapon toward a target along a narrow path.",
+  "say": "Let me poke straight ahead with the spear tip and miss an enemy standing beside me."
+ },
+ {
+  "term": "Sweeping attack",
+  "aka": [
+   "wide swing",
+   "sideways strike",
+   "spear sweep",
+   "swing across",
+   "side to side swing"
+  ],
+  "area": "gaming",
+  "what": "An attack that swings a weapon through a broad arc. The damage rules determine how many targets it hits.",
+  "say": "Swing the spear sideways across the path and check the reach on both sides."
+ },
+ {
+  "term": "Aliasing",
+  "aka": [
+   "jaggies",
+   "staircase edges",
+   "pixelated edges",
+   "edge aliasing"
+  ],
+  "area": "gaming",
+  "what": "A sampling artifact that makes fine details appear as false patterns or jagged steps.",
+  "say": "Check slanted lines and thin railings for visible steps at the normal render resolution."
+ },
+ {
+  "term": "Shimmering",
+  "aka": [
+   "image shimmers",
+   "shimmering edges",
+   "temporal aliasing",
+   "pixel crawl",
+   "flickering edges"
+  ],
+  "area": "gaming",
+  "what": "Fine details appear to sparkle or crawl from frame to frame, often because their samples change as the camera moves.",
+  "say": "If movement looks grainy, check whether grass sparkles during a slow pan and settles when I stop."
+ },
+ {
+  "term": "Image sharpening",
+  "aka": [
+   "sharpening filter",
+   "sharper image",
+   "oversharpening",
+   "edge enhancement"
+  ],
+  "area": "gaming",
+  "what": "Increasing local contrast around edges to make detail look clearer. Excessive sharpening can produce halos or emphasize noise.",
+  "say": "Make the picture look sharper without bright outlines around characters or amplified grain."
  }
 ]

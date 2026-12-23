@@ -14,6 +14,38 @@ Start with what happened, when it happened and what you wanted instead. QuickVoc
 
 When the description is ambiguous, keep the original symptom in the request. For example, “the camera moves on its own” could mean stick drift, automatic recentering or a scripted camera move. The useful detail is what the player was doing when it started.
 
+## Companions, gear and attacks
+
+Start with the action the player wants to test. “Hold a weapon” usually means **Equip**. If a sword is already equipped but floats beside the hand, check its **Bone socket**. If the player is holding the attack button, check what happens on the first press, during the hold and on release.
+
+| Player request | Terms to look up | What to check |
+| --- | --- | --- |
+| Let me try a companion before I hire one. | Practice mode, AI companion, Companion recruitment | Compare the roster and balance before the trial, after leaving and after confirming a hire. |
+| Teach my pet a new move. | Pet training, Companion commands | Learn the ability, issue an order and verify which target the pet chooses. |
+| Show me how the armor looks first. | Equipment preview, Equip | Close the preview and verify the original outfit remains. Confirm a change and check the equipped slot. |
+| Put the sword away but keep it equipped. | Sheathe weapon, Draw weapon | Check that drawing the weapon again uses the same item and keeps its upgrades. |
+| Let me tap for quick swings while the big hit recharges. | Quick attack, Cooldown, Attack speed | Count swings for separate taps and check when the stronger attack becomes available again. |
+| I want one big hit when I release the button. | Charged attack, Tap versus hold | Try a short tap and a longer hold. Check when each strike lands and how many occur. |
+| Keep swinging while I press the button. | Hold to repeat, Auto-attack | Compare holding and releasing the button with selecting a target and releasing all controls. |
+| Keep going until the boss dies. | Boss encounter, Boss phase, Time to kill | Distinguish a phase change from victory. Measure fight duration only if the player asks for it. |
+
+The [companion and combat checks](../tests/companion-queries.json) include short commands and longer descriptions. For a request that mentions both a time limit and movement, check the **Loot window** separately from what happens when it ends.
+
+## Spear attacks and image quality
+
+For “stabbing with a spear,” check **Thrust**. Test an enemy straight ahead and one beside the player at the same distance. For a sideways **Sweeping attack**, check the **Attack arc**. Use **Cleave** to specify whether one swing can damage several targets.
+
+“Grainy movement” describes a symptom. Compare the same scene with a fixed camera, a slow pan and a moving character. Change one setting at a time.
+
+| What you see | Term to check | How to tell |
+| --- | --- | --- |
+| Fine speckles across the picture | Film grain | Toggle grain on the same view. If the noise remains, look for another source. |
+| Fine edges sparkle as the camera moves | Shimmering | Follow a thin fence or grass blades during a slow pan, then stop. |
+| Diagonal edges look like stairs | Aliasing | Inspect a still frame, then compare anti-aliasing settings. |
+| A moving object smears in the direction of travel | Motion blur | Compare the same motion with blur disabled. |
+| Previous poses linger behind a character | Ghosting | Step through consecutive frames and look for fading copies. |
+| Bright or dark outlines surround crisp edges | Image sharpening | Lower sharpening and compare edge contrast and visible noise. |
+
 ## Coverage and sources
 
 These references cover the disciplines behind the entries. The definitions and example requests are original. Terms can vary by game and engine. The links are for further reading and lookup works offline.
@@ -24,6 +56,14 @@ These references cover the disciplines behind the entries. The definitions and e
 | Rewards and items | Resource sinks, item stacks, consumables | [Machinations on economies](https://machinations.io/articles/what-is-game-economy-design) · [PlayFab inventory](https://learn.microsoft.com/en-us/gaming/playfab/economy-monetization/economy-v2/inventory/items-and-inventory-overview) |
 | Controls | Bindings, stick deadzone, rumble, remapping | [Epic input](https://dev.epicgames.com/documentation/en-us/unreal-engine/input-overview-in-unreal-engine) · [Microsoft XInput](https://learn.microsoft.com/en-us/windows/win32/xinput/getting-started-with-xinput) · [Gamepad controls](https://learn.microsoft.com/en-us/windows/win32/api/xinput/ns-xinput-xinput_gamepad) · [Godot events](https://docs.godotengine.org/en/stable/tutorials/inputs/inputevent.html) · [Xbox input guidance](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/107) |
 | Platforming | Acceleration, jump height, corner correction | [Maddy Makes Games on forgiveness](https://www.maddymakesgames.com/articles/celeste_and_forgiveness/) · [Platformer Toolkit](https://gmtk.itch.io/platformer-toolkit/devlog/395523/behind-the-code) |
+| Companion behavior | Taming, recruitment, follow behavior and orders | [Epic on NPC types](https://dev.epicgames.com/documentation/en-us/fortnite/npc-types-in-unreal-editor-for-fortnite) · [Hiring and commands](https://dev.epicgames.com/documentation/fortnite/using-guard-spawner-devices-in-fortnite-creative) · [Microsoft on following an owner](https://learn.microsoft.com/en-us/minecraft/creator/documents/entitybehaviorcomponents) |
+| Companion progression | Battle stances, cosmetic followers, summoning and training | [Square Enix on companions](https://na.finalfantasyxiv.com/a_realm_reborn/system/companions/) · [Learning skills](https://na.finalfantasyxiv.com/uiguide/faq/faq-chocobo/chocobo_skill.html) · [BioWare on summoning and roles](https://www.swtor.com/patchnotes/game-update-4-0-knights-of-the-fallen-empire-early-access/) |
+| Practice | Ally trials, target dummies and firing ranges | [Blizzard on selecting an ally](https://news.blizzard.com/en-us/article/20481262/heroes-of-the-storm-patch-notes-january-24-2017) · [Testing damage on a dummy](https://news.blizzard.com/en-us/article/19893628/heroes-of-the-storm-patch-notes-october-6-2015) · [EA on range controls](https://forums.ea.com/blog/apex-legends-game-info-hub-en/revelry-patch-notes/9466007) |
+| Gear | Previewing, equipping and attaching weapons | [Trying on equipment](https://na.finalfantasyxiv.com/uiguide/fashion/equipment-try/equipment_dreamfitting.html) · [Epic on inventory and equipment](https://dev.epicgames.com/documentation/en-us/unreal-engine/lyra-inventory-and-equipment-in-unreal-engine) · [Skeletal mesh sockets](https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletal-mesh-sockets-in-unreal-engine) |
+| Weapon handling | Hand slots, two-handed weapons, dual wielding and swapping sets | [Microsoft on equipment slots](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/equipmentslot?view=minecraft-bedrock-stable) · [Two-handed weapons](https://help.elderscrollsonline.com/app/answers/detail/a_id/2603/~/can-i-equip-a-sword-at-the-same-time-as-my-bow%3F) · [Xbox on dual wielding](https://news.xbox.com/en-us/2018/07/13/10-tips-earthfall-available-now-xbox-one/?ver=3.7.1) · [Switching weapons](https://help.elderscrollsonline.com/app/answers/detail/a_id/2567/~/how-do-i-switch-weapons) |
+| Attack controls | Drawing, sheathing, auto-attacks, melee attacks, taps and holds | [Square Enix controls](https://na.finalfantasyxiv.com/game_manual/operation/) · [Epic on melee attacks](https://dev.epicgames.com/documentation/fortnite/using-melee-designer-devices-in-fortnite-creative) · [Unity input interactions](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.14/manual/Interactions.html) · [Epic on repeated input](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UInputTriggerPulse) · [Xbox accessibility guidance](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/107) |
+| Attack direction | Spear thrusts, sweeping strikes | [Amazon Games on thrusts](https://www.newworld.com/en-us/game/releases/december-update-winter-convergence) · [Sweep adjustments](https://www.newworld.com/en-gb/game/releases/into-the-void) · [Torn Banner on attack types](https://chivalry2.com/2022/10/04/reinforced-update-patch-notes/) |
+| Image quality | Grain, motion blur, shimmering, aliasing, ghosting and sharpening | [Unity film grain](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@14.0/manual/Post-Processing-Film-Grain.html) · [Unity motion blur](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@14.0/manual/Post-Processing-Motion-Blur.html) · [Godot antialiasing](https://docs.godotengine.org/en/4.5/tutorials/3d/3d_antialiasing.html) · [Epic temporal reconstruction](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine) · [AMD sharpening](https://gpuopen.com/fidelityfx-cas/) |
 | Combat timing | Frame advantage, anti-air, hit confirms, pressure | [Infil on attacking](https://ki.infil.net/basics2.html) · [Riot on move timing](https://2xko.riotgames.com/en-us/news/game-updates/2xko-patch-notes-1-1-5/) |
 | Abilities and shooting | Status effects, hitscan, projectiles, spread | [Epic gameplay effects](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine) · [Epic shooter sample](https://dev.epicgames.com/documentation/en-us/unreal-engine/shooter-game?application_version=4.27) · [Riot on spread](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-6-11/) |
 | Movement and physics | Walkable slopes, impulses, joints, tunneling | [Unity character controller](https://docs.unity3d.com/6000.0/Documentation/Manual/class-CharacterController.html) · [Unity bounding boxes](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Bounds.html) · [Box2D simulation](https://box2d.org/documentation/md_simulation.html) |
