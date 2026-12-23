@@ -1093,7 +1093,8 @@
   "aka": [
    "timed block",
    "perfect guard",
-   "deflect"
+   "deflect",
+   "when I parry"
   ],
   "area": "gaming",
   "what": "A timed defense that turns aside an incoming strike.",
@@ -1268,11 +1269,21 @@
   "term": "Occlusion",
   "aka": [
    "blocked view",
-   "hidden behind scenery"
+   "hidden behind scenery",
+   "drops under players",
+   "behind my character",
+   "hiding the drops",
+   "under my feet",
+   "standing on it",
+   "hidden by a player",
+   "body covers",
+   "standing right on",
+   "hide the loot",
+   "underneath my character"
   ],
   "area": "gaming",
   "what": "Something nearer the camera hides an important object.",
-  "say": "Fade roofs that hide the player."
+  "say": "Keep loot on the ground visible even when players stand over it. Fade a pillar if my character disappears behind it."
  },
  {
   "term": "Reinforcements",
@@ -1338,7 +1349,9 @@
    "dropped item",
    "loot on the ground",
    "gear on the floor",
-   "what the enemy left behind"
+   "what the enemy left behind",
+   "dropped gear",
+   "dropped weapon"
   ],
   "area": "gaming",
   "what": "An item left in the world when an enemy dies.",
@@ -1443,11 +1456,14 @@
   "term": "Pickup prompt",
   "aka": [
    "interact prompt",
-   "pick up key"
+   "pick up key",
+   "button to grab",
+   "button to pick up",
+   "pickup button"
   ],
   "area": "gaming",
   "what": "A button label that tells the player how to take a nearby item.",
-  "say": "Show X or E beside the closest drop."
+  "say": "Show which button to press to pick up the nearest drop. Clear the prompt after I grab it."
  },
  {
   "term": "Loot window",
@@ -1573,11 +1589,13 @@
    "transplant menu",
    "install an organ",
    "replace a body part",
-   "swap organs"
+   "swap organs",
+   "body parts",
+   "donor organ"
   ],
   "area": "gaming",
   "what": "A body part installed into a character or living item.",
-  "say": "Preview the donor effect before grafting a second heart."
+  "say": "Preview how a second heart would affect both allies before and after surgery."
  },
  {
   "term": "Stat preview",
@@ -1603,7 +1621,9 @@
   "term": "Hidden cost",
   "aka": [
    "unrevealed penalty",
-   "sealed drawback"
+   "sealed drawback",
+   "hidden downside",
+   "hidden penalty"
   ],
   "area": "gaming",
   "what": "A price or penalty the player cannot fully see before choosing.",
@@ -1693,7 +1713,9 @@
    "effects hide",
    "sparks cover",
    "too many explosions",
-   "too much stuff on screen"
+   "too much stuff on screen",
+   "too many labels",
+   "labels covering"
   ],
   "area": "gaming",
   "what": "Too many competing details make important information hard to see.",
@@ -3485,11 +3507,14 @@
   "term": "Passive ability",
   "aka": [
    "passive skill",
-   "passive perk"
+   "passive perk",
+   "linked passive",
+   "automatic bonus",
+   "while linked"
   ],
   "area": "gaming",
   "what": "A benefit that works automatically while its conditions are met.",
-  "say": "Make this passive ability restore health whenever I leave combat."
+  "say": "Activate the bonus automatically while the players are connected. Stop the effect as soon as they disconnect."
  },
  {
   "term": "Ultimate ability",
@@ -4556,11 +4581,13 @@
   "term": "Local avoidance",
   "aka": [
    "obstacle avoidance",
-   "crowd avoidance"
+   "crowd avoidance",
+   "bunching up",
+   "avoid crowding"
   ],
   "area": "gaming",
   "what": "Small course corrections that keep moving characters from bumping into one another.",
-  "say": "Stop followers bunching up as they pass through a narrow doorway."
+  "say": "Stop enemies and followers bunching up as they pass through a narrow door."
  },
  {
   "term": "Steering behavior",
@@ -4915,11 +4942,16 @@
   "term": "Shared camera",
   "aka": [
    "same screen co-op",
-   "shared screen"
+   "shared screen",
+   "same screen",
+   "fit everyone on screen",
+   "both in the shot",
+   "we all fit",
+   "players on one screen"
   ],
   "area": "gaming",
   "what": "Several players stay visible in one view during local play.",
-  "say": "Keep both players visible in the shared camera as they move apart."
+  "say": "Pull the camera back to keep both players in view as they move apart."
  },
  {
   "term": "Character turnaround",
@@ -6089,11 +6121,14 @@
   "term": "Outline shader",
   "aka": [
    "edge detection outline",
-   "toon outline"
+   "toon outline",
+   "highlight outline",
+   "bright line around",
+   "glowing outline"
   ],
   "area": "gaming",
   "what": "A rendering effect that draws a visible border around selected shapes.",
-  "say": "Draw a thin outline around the interactable object closest to me."
+  "say": "Draw a thin, bright line around a nearby item I can pick up."
  },
  {
   "term": "Dissolve effect",
@@ -7338,11 +7373,16 @@
   "term": "Set dressing",
   "aka": [
    "environment props",
-   "decorative props"
+   "decorative props",
+   "just scenery",
+   "just decoration",
+   "noninteractive props",
+   "just there to look nice",
+   "there for decoration"
   ],
   "area": "gaming",
   "what": "Placing details and props that give a space character and context.",
-  "say": "Add tools and sawdust to make the workshop look used."
+  "say": "Use barrels and tools to dress the workshop. Keep a decorative chest visually distinct from one the player can open."
  },
  {
   "term": "Biome",
@@ -7782,21 +7822,30 @@
   "term": "Offscreen indicator",
   "aka": [
    "edge marker",
-   "offscreen arrow"
+   "offscreen arrow",
+   "off screen",
+   "screen edge arrow",
+   "outside the camera",
+   "out of view",
+   "arrow at the edge",
+   "which way did the other player go"
   ],
   "area": "gaming",
   "what": "A marker pointing toward something outside the current view.",
-  "say": "Show where my teammate is when they walk off screen."
+  "say": "Show an arrow pointing to an offscreen teammate or item. Hide it once I can see my friend or the drop again."
  },
  {
   "term": "Nameplate",
   "aka": [
    "overhead label",
-   "player tag"
+   "player tag",
+   "name tag",
+   "names above",
+   "name over my head"
   ],
   "area": "gaming",
   "what": "A label attached to a character that identifies them during play.",
-  "say": "Hide friendly nameplates at a distance and keep enemies distinct."
+  "say": "Display names above friendly characters’ heads and hide distant labels when they get in the way."
  },
  {
   "term": "Kill feed",
@@ -20916,7 +20965,8 @@
    "pick up drops",
    "grabbing loot",
    "grab the loot",
-   "pick it up"
+   "pick it up",
+   "picking up a weapon"
   ],
   "area": "gaming",
   "what": "Acquiring an object in the world by touching it or pressing an interaction button.",
@@ -21693,7 +21743,8 @@
    "pick it up for another player",
    "someone else's loot",
    "leave it for the owner",
-   "who can pick it up"
+   "who can pick it up",
+   "which drops can I pick up"
   ],
   "area": "gaming",
   "what": "Which player or group has the right to claim a dropped item.",
@@ -21795,7 +21846,8 @@
   "aka": [
    "item filter",
    "hide junk drops",
-   "highlight rare loot"
+   "highlight rare loot",
+   "only the rare drops"
   ],
   "area": "gaming",
   "what": "Rules that show, hide or highlight dropped items according to traits such as rarity.",
@@ -21993,11 +22045,15 @@
    "unready",
    "player readiness",
    "who is ready",
-   "who pressed ready"
+   "who pressed ready",
+   "who has confirmed",
+   "who still needs to press ready",
+   "which players are ready",
+   "which player has confirmed"
   ],
   "area": "gaming",
   "what": "Whether an individual player has signaled that they are prepared to begin.",
-  "say": "Clear my ready status if I change characters and show it to the rest of the group."
+  "say": "Show which player has confirmed and who is still waiting. Clear my ready flag when I change characters."
  },
  {
   "term": "Late join synchronization",
@@ -22768,11 +22824,13 @@
    "top center",
    "top centre",
    "middle at the top",
-   "centered along the top"
+   "centered along the top",
+   "timer position",
+   "anchor to the edge"
   ],
   "area": "gaming",
   "what": "A reference point or region in a parent container that positions an interface element as the layout changes size.",
-  "say": "Keep the timer centered at the top of the screen when the aspect ratio changes. Check that it stays inside the safe area."
+  "say": "The timer should stay centered at the top of the screen when the aspect ratio changes. Keep it inside the safe area."
  },
  {
   "term": "Movement lock",
@@ -22787,5 +22845,242 @@
   "area": "gaming",
   "what": "A rule that temporarily blocks player movement, such as during a round transition.",
   "say": "When time runs out, stop anyone already moving. Ignore new movement input until the next round."
+ },
+ {
+  "term": "Loot marker",
+  "aka": [
+   "item marker",
+   "pickup marker",
+   "drop icon",
+   "where the loot is",
+   "where the drops are",
+   "spot the loot",
+   "highlight drops",
+   "items glow",
+   "loot location",
+   "symbol over things",
+   "missing the loot",
+   "find the loot",
+   "mark each drop",
+   "locating the gear",
+   "fallen gear",
+   "mark the stuff"
+  ],
+  "area": "gaming",
+  "what": "A visual cue that shows where a dropped item can be found.",
+  "say": "Mark each item enemies drop with an icon. Help me find gear that blends in with the floor, then remove the marker when I collect it."
+ },
+ {
+  "term": "Loot beam",
+  "aka": [
+   "drop beam",
+   "loot pillar",
+   "column of light",
+   "light shooting up",
+   "pillar of light"
+  ],
+  "area": "gaming",
+  "what": "A vertical shaft of light above a dropped item that helps players locate it from a distance.",
+  "say": "Put a thin beam over rare drops so I can see where the sword fell behind tall grass."
+ },
+ {
+  "term": "Item label",
+  "aka": [
+   "loot label",
+   "ground label",
+   "item names",
+   "names over drops",
+   "names of dropped items",
+   "show names"
+  ],
+  "area": "gaming",
+  "what": "Text beside a dropped item identifying it before pickup.",
+  "say": "Show names above items on the ground. Space the labels apart when several drops land together."
+ },
+ {
+  "term": "Character separation",
+  "aka": [
+   "separation",
+   "player separation",
+   "separation steering",
+   "overlapping characters",
+   "characters overlap",
+   "pile on each other",
+   "stacking up",
+   "standing inside one another",
+   "on top of each other",
+   "spread us out",
+   "walk into each other",
+   "players merge"
+  ],
+  "area": "gaming",
+  "what": "Keeping nearby characters a short distance apart so they do not occupy the same space.",
+  "say": "Give each player a little room. If two characters occupy the same spot, spread them apart without pushing either through a wall."
+ },
+ {
+  "term": "Player marker",
+  "aka": [
+   "player indicator",
+   "player icon",
+   "which one is me",
+   "which player is mine",
+   "who I'm controlling",
+   "ring under each player",
+   "player number",
+   "tell each other apart",
+   "lose track of my character",
+   "who am I on this screen",
+   "find myself in a crowd",
+   "which fighter is mine"
+  ],
+  "area": "gaming",
+  "what": "A distinct symbol, number or shape that follows a player so their character is easy to identify beside others.",
+  "say": "Put a number over each player’s head and a matching ring at their feet so I can tell my character apart from my friend in a crowd."
+ },
+ {
+  "term": "Party list",
+  "aka": [
+   "party frames",
+   "group frames",
+   "party HUD",
+   "team status",
+   "party status",
+   "status panel",
+   "team health bars"
+  ],
+  "area": "gaming",
+  "what": "A panel that shows who is in the group and the current state of each member.",
+  "say": "Show everyone's health and who is down. Keep my friends' health bars in the same order as their player numbers."
+ },
+ {
+  "term": "Interactable",
+  "aka": [
+   "interactive object",
+   "usable object",
+   "things I can interact with",
+   "things I can use",
+   "chests I can open",
+   "which doors open",
+   "what items can I use"
+  ],
+  "area": "gaming",
+  "what": "An object that supports a player action, such as opening a chest or pulling a lever.",
+  "say": "Highlight which doors open and what I can actually use in this room. Show the appropriate action on approach."
+ },
+ {
+  "term": "False affordance",
+  "aka": [
+   "misleading cue",
+   "looks like loot",
+   "looks collectible",
+   "looks like a pickup",
+   "looks like it opens",
+   "fake pickup",
+   "looks like I can grab",
+   "looked like a drop"
+  ],
+  "area": "gaming",
+  "what": "An object appears to offer an action the player cannot perform.",
+  "say": "If a decorative chest looks usable but nothing happens when I try to open it, reserve its glow for real loot."
+ },
+ {
+  "term": "Resource transfer",
+  "aka": [
+   "resource sharing",
+   "share energy",
+   "share stamina",
+   "give stamina",
+   "pass energy",
+   "send mana",
+   "some of my stamina",
+   "move stamina"
+  ],
+  "area": "gaming",
+  "what": "Moving part of a resource, such as mana or stamina, from one player to another.",
+  "say": "When I parry, let me give a friend some of my own stamina. Show the amount leaving my bar and reaching my teammate."
+ },
+ {
+  "term": "Shared resource pool",
+  "aka": [
+   "shared energy",
+   "team meter",
+   "shared stamina",
+   "shared mana",
+   "same energy bar",
+   "shared pool"
+  ],
+  "area": "gaming",
+  "what": "A single reserve that multiple players can contribute to or spend from.",
+  "say": "Let the whole squad build up the same meter. When one teammate spends energy, update the remaining balance for everyone."
+ },
+ {
+  "term": "Ability sharing",
+  "aka": [
+   "share powers",
+   "share my skills",
+   "lend abilities",
+   "borrow powers",
+   "use each other's abilities",
+   "share abilities",
+   "use my abilities"
+  ],
+  "area": "gaming",
+  "what": "Letting one player use an ability that belongs to a teammate.",
+  "say": "Let me borrow my partner’s moves while we are linked. Show which powers I can use and when access ends."
+ },
+ {
+  "term": "Tether",
+  "aka": [
+   "ally link",
+   "link two players",
+   "connect allies",
+   "link teammates",
+   "player link",
+   "break the link"
+  ],
+  "area": "gaming",
+  "what": "A gameplay link between characters that can carry effects or impose restrictions while it lasts.",
+  "say": "After surgery, show a line linking the two players. If they get too far apart, end the link and stop sharing healing."
+ },
+ {
+  "term": "Bond level",
+  "aka": [
+   "bond rank",
+   "relationship level",
+   "friendship level",
+   "bond strength",
+   "stronger connection",
+   "closer friends"
+  ],
+  "area": "gaming",
+  "what": "A measure of how close characters are that can unlock or strengthen benefits.",
+  "say": "Give us a bigger boost in combat as our connection grows stronger. Show the next bonus and how to earn it."
+ },
+ {
+  "term": "True sight",
+  "aka": [
+   "detect invisibility",
+   "see invisible enemies",
+   "special vision",
+   "special eyes",
+   "reveal hidden traps",
+   "see hidden effects"
+  ],
+  "area": "gaming",
+  "what": "An ability that reveals otherwise invisible creatures, objects or effects within its scope.",
+  "say": "Let these eyes reveal hidden traps and invisible enemies in range. Hide them again when the effect expires."
+ },
+ {
+  "term": "Item identification",
+  "aka": [
+   "identify gear",
+   "identify an item",
+   "unknown stats",
+   "hidden item effects",
+   "reveal item properties"
+  ],
+  "area": "gaming",
+  "what": "Revealing previously unknown properties of an item.",
+  "say": "Use a special lens to uncover hidden effects and stats on my sword before I equip it."
  }
 ]

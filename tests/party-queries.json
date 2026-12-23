@@ -1,0 +1,322 @@
+[
+  {
+    "query": "I can't tell where the loot is",
+    "term": "Loot marker"
+  },
+  {
+    "query": "show where the drops are",
+    "term": "Loot marker"
+  },
+  {
+    "query": "I keep missing the loot on the floor",
+    "term": "Loot marker"
+  },
+  {
+    "query": "make the items glow when they drop",
+    "term": "Loot marker"
+  },
+  {
+    "query": "show the location of dropped items",
+    "term": "Loot marker"
+  },
+  {
+    "query": "the stuff they drop blends in with the floor",
+    "term": "Loot marker"
+  },
+  {
+    "query": "a thin column of light where the sword fell",
+    "term": "Loot beam"
+  },
+  {
+    "query": "light shooting up from the rare drops",
+    "term": "Loot beam"
+  },
+  {
+    "query": "put item names over the drops",
+    "term": "Item label"
+  },
+  {
+    "query": "just show names for things on the ground",
+    "term": "Item label"
+  },
+  {
+    "query": "make dropped gear stand out",
+    "term": "Loot drop"
+  },
+  {
+    "query": "show only the rare drops",
+    "term": "Loot filter"
+  },
+  {
+    "query": "which drops can I pick up",
+    "term": "Loot ownership"
+  },
+  {
+    "query": "show the button to grab the sword",
+    "term": "Pickup prompt"
+  },
+  {
+    "query": "how close do I have to get before I can grab it",
+    "term": "Pickup radius"
+  },
+  {
+    "query": "show drops under players",
+    "term": "Occlusion"
+  },
+  {
+    "query": "players are hiding the drops",
+    "term": "Occlusion"
+  },
+  {
+    "query": "show loot even when I'm standing on it",
+    "term": "Occlusion"
+  },
+  {
+    "query": "see the items behind my character",
+    "term": "Occlusion"
+  },
+  {
+    "query": "let me see the drop under my feet",
+    "term": "Occlusion"
+  },
+  {
+    "query": "my character disappears behind a pillar",
+    "term": "Occlusion"
+  },
+  {
+    "query": "draw a bright line around an item I can pick up",
+    "term": "Outline shader"
+  },
+  {
+    "query": "show me if an item is off screen",
+    "term": "Offscreen indicator"
+  },
+  {
+    "query": "an arrow at the edge of the screen for nearby loot",
+    "term": "Offscreen indicator"
+  },
+  {
+    "query": "point to the loot outside the camera",
+    "term": "Offscreen indicator"
+  },
+  {
+    "query": "show an arrow if I can't see a teammate",
+    "term": "Offscreen indicator"
+  },
+  {
+    "query": "overlapping characters on the same screen",
+    "term": "Character separation"
+  },
+  {
+    "query": "the characters pile on each other",
+    "term": "Character separation"
+  },
+  {
+    "query": "the players keep piling on top of each other",
+    "term": "Character separation"
+  },
+  {
+    "query": "stop players standing inside one another",
+    "term": "Character separation"
+  },
+  {
+    "query": "players end up in the exact same spot",
+    "term": "Character separation"
+  },
+  {
+    "query": "the enemies are bunching up at the door",
+    "term": "Local avoidance"
+  },
+  {
+    "query": "keep us both in the shot",
+    "term": "Shared camera"
+  },
+  {
+    "query": "pull the camera back so we all fit",
+    "term": "Shared camera"
+  },
+  {
+    "query": "which one is me",
+    "term": "Player marker"
+  },
+  {
+    "query": "I can't tell my player apart from my friend",
+    "term": "Player marker"
+  },
+  {
+    "query": "put a ring under each player",
+    "term": "Player marker"
+  },
+  {
+    "query": "I lose track of my character in a crowd",
+    "term": "Player marker"
+  },
+  {
+    "query": "give us different symbols so we can tell each other apart",
+    "term": "Player marker"
+  },
+  {
+    "query": "show their names above their heads",
+    "term": "Nameplate"
+  },
+  {
+    "query": "show everyone's health and who is down",
+    "term": "Party list"
+  },
+  {
+    "query": "each player needs a little status panel",
+    "term": "Party list"
+  },
+  {
+    "query": "how do I know which player has confirmed",
+    "term": "Ready state"
+  },
+  {
+    "query": "how do I tell which chests I can open",
+    "term": "Interactable"
+  },
+  {
+    "query": "highlight things I can interact with",
+    "term": "Interactable"
+  },
+  {
+    "query": "the barrels are just scenery",
+    "term": "Set dressing"
+  },
+  {
+    "query": "make the chest look like decoration",
+    "term": "Set dressing"
+  },
+  {
+    "query": "the chest looks like loot but I can't pick it up",
+    "term": "False affordance"
+  },
+  {
+    "query": "the door looks like it opens but it doesn't",
+    "term": "False affordance"
+  },
+  {
+    "query": "it looks like a pickup but I can't collect it",
+    "term": "False affordance"
+  },
+  {
+    "query": "too many labels covering the fight",
+    "term": "Visual clutter"
+  },
+  {
+    "query": "share energy with teammates",
+    "term": "Resource transfer"
+  },
+  {
+    "query": "give some of my stamina to a friend when I parry",
+    "term": "Resource transfer"
+  },
+  {
+    "query": "send some of my energy to another player",
+    "term": "Resource transfer"
+  },
+  {
+    "query": "move stamina from my bar into theirs",
+    "term": "Resource transfer"
+  },
+  {
+    "query": "when I block give my teammate a bit of my own energy",
+    "term": "Resource transfer"
+  },
+  {
+    "query": "we should all use the same energy bar",
+    "term": "Shared resource pool"
+  },
+  {
+    "query": "give the whole squad one shared pool of mana",
+    "term": "Shared resource pool"
+  },
+  {
+    "query": "all teammates build up the same meter",
+    "term": "Shared resource pool"
+  },
+  {
+    "query": "let me borrow my teammate's powers",
+    "term": "Ability sharing"
+  },
+  {
+    "query": "share my skills with my friend",
+    "term": "Ability sharing"
+  },
+  {
+    "query": "let both players use each other's abilities",
+    "term": "Ability sharing"
+  },
+  {
+    "query": "connect allies after a surgery",
+    "term": "Tether"
+  },
+  {
+    "query": "show a line linking the two players",
+    "term": "Tether"
+  },
+  {
+    "query": "break the link when the players get too far apart",
+    "term": "Tether"
+  },
+  {
+    "query": "link two teammates and share their healing",
+    "term": "Tether"
+  },
+  {
+    "query": "the stronger our connection the bigger the boost",
+    "term": "Bond level"
+  },
+  {
+    "query": "give bigger bonuses to closer friends",
+    "term": "Bond level"
+  },
+  {
+    "query": "make our friendship matter more in combat",
+    "term": "Bond level"
+  },
+  {
+    "query": "give us an automatic bonus while linked",
+    "term": "Passive ability"
+  },
+  {
+    "query": "the linked passive should only work while we're connected",
+    "term": "Passive ability"
+  },
+  {
+    "query": "use special eyes to see hidden effects",
+    "term": "True sight"
+  },
+  {
+    "query": "let me see invisible enemies",
+    "term": "True sight"
+  },
+  {
+    "query": "special vision reveals hidden traps",
+    "term": "True sight"
+  },
+  {
+    "query": "let me uncover the hidden properties on this item",
+    "term": "Item identification"
+  },
+  {
+    "query": "reveal hidden effects on the sword before I equip it",
+    "term": "Item identification"
+  },
+  {
+    "query": "which stats on my gear are still unknown",
+    "term": "Item identification"
+  },
+  {
+    "query": "my new eyes should reveal the hidden downside",
+    "term": "Hidden cost"
+  },
+  {
+    "query": "use my friend's body parts",
+    "term": "Graft"
+  },
+  {
+    "query": "time my block to turn aside the blow",
+    "term": "Parry"
+  }
+]

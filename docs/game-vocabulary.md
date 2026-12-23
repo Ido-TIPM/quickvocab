@@ -77,6 +77,34 @@ Test the end of the **Loot window** while a player is already walking and holdin
 
 The [player feedback checks](../tests/player-queries.json) cover these distinctions with short commands and longer questions.
 
+## Finding items and players
+
+For “I can’t tell where the loot is,” start with a single drop, then move a player over it and finally move the camera until the drop leaves the screen. The point where the item becomes hard to find helps identify the change.
+
+| What happened | Terms to check | What to verify |
+| --- | --- | --- |
+| A drop blends into the floor. | Loot marker, Loot beam, Item label | A symbol, vertical light or name identifies the item. The cue disappears after collection. |
+| A player stands on the drop. | Occlusion, Outline shader | Check visibility with another character between the item and camera. |
+| A drop moves outside the view. | Offscreen indicator | An edge arrow tracks its direction and clears when the item returns or is collected. |
+| A chest looks collectible but does nothing. | False affordance, Set dressing, Interactable | Check whether it is scenery, a container to open or an item to take. Compare its cues with a working example. |
+| The item is real but I cannot take it. | Pickup prompt, Pickup radius, Loot ownership | Check the active button, distance and who is allowed to collect it. |
+
+If characters pile up, compare their positions in the world and on screen. **Character separation** concerns physical spacing. When characters stand apart but one hides another, look at **Occlusion** and **Shared camera**. Use a **Player marker** to tell which character is yours. Match its number or shape to the **Party list** so players can check health and **Ready state** from the couch without relying on color alone.
+
+## Sharing resources and powers
+
+| Player request | Terms to try | What to verify |
+| --- | --- | --- |
+| Give my friend some stamina when I parry. | Resource transfer, Parry | Compare a successful parry with an ordinary block. Check the amount leaving one bar and reaching the other. |
+| Let us spend from one meter. | Shared resource pool | Have one teammate spend energy and check the balance everyone sees. |
+| Let me use a teammate’s move while connected. | Ability sharing, Tether | Check whose move is available while linked and what happens when the link ends. |
+| Give us a bigger boost as our connection grows. | Bond level, Passive ability | Compare two bond levels with the same gear. Check when the automatic bonus starts and stops. |
+| Give me special eyes that reveal hidden effects. | True sight, Item identification, Hidden cost | Determine whether the player means an invisible object, an unknown item property or a concealed drawback. |
+
+For several actions in one request, look up each action with its subject and conditions. Keep “when I parry” with the transfer, and keep “can’t pick it up” with the misleading chest. Compare one result per action before considering alternatives. For “let everyone loot, stop movement at zero and wait for everyone to confirm,” check **Loot window**, **Movement lock** and **Ready check** in that order.
+
+The [party and visibility checks](../tests/party-queries.json) include the short commands and longer descriptions.
+
 ## Coverage and sources
 
 These references cover the disciplines behind the entries. The definitions and example requests are original. Terms can vary by game and engine. The links are for further reading and lookup works offline.
@@ -98,6 +126,12 @@ These references cover the disciplines behind the entries. The definitions and e
 | Combat feedback | Hit sparks, hit confirms, stylized frames and effect visibility | [Infil on hit sparks](https://ki.infil.net/basics4.html) · [Hit confirms in play](https://ki.infil.net/jago.html) · [80 Level on Pierrick Picaut’s impact frames](https://80.lv/articles/learn-how-to-add-accents-to-your-animations-with-impact-frames) · [Riot on visual clarity](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/) · [Adobe on pixelation](https://www.adobe.com/products/photoshop/fix-pixelated-image.html) |
 | Gear changes and sales | Automatic equipping, buying and selling prices, protecting an item | [Epic on granting and equipping items](https://dev.epicgames.com/documentation/en-us/fortnite/using-item-granter-devices-in-fortnite-creative) · [RPG Maker equipment prices](https://rpgmakerofficial.com/product/MZ_help-en/01_08_05.html) · [Item locking in the official patch notes](https://forums.elderscrollsonline.com/en/discussion/272087/playstation-4-patch-notes-v1-14) |
 | Timed group play | Readability, positioning, stopping movement and confirming readiness | [Xbox on viewing distance](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101) · [Epic on UI anchors](https://dev.epicgames.com/documentation/unreal-engine/umg-anchors-in-unreal-engine-ui?lang=en-US) · [Stopping current movement](https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Components/Movement/StopMovementImmediately) · [Ignoring movement input](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/Input/SetIgnoreMoveInput) · [Square Enix on ready checks](https://na.finalfantasyxiv.com/game_manual/pp/) |
+| Ground items | Pickup cues, light beams, edge arrows and item names | [Epic on item spawners](https://dev.epicgames.com/documentation/en-us/fortnite/using-item-spawner-devices-in-fortnite-creative) · [Epic on beacons and arrows](https://dev.epicgames.com/documentation/fortnite/using-beacon-devices-in-fortnite-creative?lang=en-US) · [Item labels in patch notes](https://forum.lastepoch.com/t/beta-0-8-2-patch-notes/37724) |
+| Object use | Working interactions and misleading visual cues | [Epic on interactable components](https://dev.epicgames.com/documentation/en-us/fortnite/interactable-components) · [Game Developer on false affordances](https://www.gamedeveloper.com/design/affordance-design-in-half-life-2) |
+| Player visibility | Separation, identity and party status | [Craig Reynolds on separation](https://www.red3d.com/cwr/steer/gdc99/) · [Epic on player markers](https://dev.epicgames.com/documentation/en-us/fortnite/using-player-marker-devices-in-fortnite-creative) · [Square Enix on the party list](https://na.finalfantasyxiv.com/game_manual/view/) · [Xbox on multiple cues](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103) |
+| Team resources | Transfers between players and shared meters | [Blizzard on sharing resources](https://news.blizzard.com/en-us/article/4552959/game-guide-team-strategies) · [Xbox Wire on spending from a shared pool](https://news.xbox.com/en-us/2026/06/09/star-wars-zero-company-tactics-interview/) |
+| Ally links | Tethers, borrowing abilities and bond progression | [Valve on tethering](https://www.dota2.com/hero/io?l=english) · [Xbox Wire on borrowing abilities](https://news.xbox.com/en-us/2021/06/17/the-design-behind-scarlet-nexus/) · [Bond levels and bonuses](https://news.xbox.com/en-us/2021/06/25/8-tips-scarlet-nexus/) |
+| Revealing hidden information | Invisible targets and unknown item properties | [Valve on true sight](https://www.dota2.com/700/gameplay/) · [Stealth and detection](https://wiki.leagueoflegends.com/en-us/Stealth) · [Identifying an item](https://wiki.guildwars.com/wiki/Identification) |
 | Combat timing | Frame advantage, anti-air, hit confirms, pressure | [Infil on attacking](https://ki.infil.net/basics2.html) · [Riot on move timing](https://2xko.riotgames.com/en-us/news/game-updates/2xko-patch-notes-1-1-5/) |
 | Abilities and shooting | Status effects, hitscan, projectiles, spread | [Epic gameplay effects](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine) · [Epic shooter sample](https://dev.epicgames.com/documentation/en-us/unreal-engine/shooter-game?application_version=4.27) · [Riot on spread](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-6-11/) |
 | Movement and physics | Walkable slopes, impulses, joints, tunneling | [Unity character controller](https://docs.unity3d.com/6000.0/Documentation/Manual/class-CharacterController.html) · [Unity bounding boxes](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Bounds.html) · [Box2D simulation](https://box2d.org/documentation/md_simulation.html) |
