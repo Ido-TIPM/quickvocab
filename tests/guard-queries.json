@@ -1,0 +1,214 @@
+[
+  {
+    "query": "blocking a hit from a much larger enemy",
+    "term": "Blocking"
+  },
+  {
+    "query": "50 percent chance to stun when blocking",
+    "term": "Proc chance"
+  },
+  {
+    "query": "only physically larger enemies",
+    "term": "Collider size"
+  },
+  {
+    "query": "1.4 second heavy cooldown",
+    "term": "Cooldown"
+  },
+  {
+    "query": "use quick attacks while the heavy is on cooldown",
+    "term": "Quick attack"
+  },
+  {
+    "query": "queue heavy attack just before cooldown ends",
+    "term": "Input buffer"
+  },
+  {
+    "query": "button feels unresponsive",
+    "term": "Input latency"
+  },
+  {
+    "query": "smooth out consecutive quick attacks",
+    "term": "Animation blending"
+  },
+  {
+    "query": "press attack before the last attack is done",
+    "term": "Input buffer"
+  },
+  {
+    "query": "hits should feel immediate",
+    "term": "Startup"
+  },
+  {
+    "query": "let me hold my shield up to block a hit",
+    "term": "Blocking"
+  },
+  {
+    "query": "can I guard against the blow without parrying",
+    "term": "Blocking"
+  },
+  {
+    "query": "stun the attacker when I block their hit",
+    "term": "On-block effect"
+  },
+  {
+    "query": "give me stamina every time I block a swing",
+    "term": "On-block effect"
+  },
+  {
+    "query": "why can't I move for a moment after I block",
+    "term": "Blockstun"
+  },
+  {
+    "query": "let the big swing break through my guard",
+    "term": "Guard break"
+  },
+  {
+    "query": "on each block there's a one in two chance of a stun",
+    "term": "Proc chance"
+  },
+  {
+    "query": "make the stun work half the time",
+    "term": "Proc chance"
+  },
+  {
+    "query": "compare the size of their body to mine",
+    "term": "Collider size"
+  },
+  {
+    "query": "only enemies bigger than the player should count",
+    "term": "Collider size"
+  },
+  {
+    "query": "show me the height and radius of my character's capsule",
+    "term": "Capsule collider"
+  },
+  {
+    "query": "make me wait two seconds before I can use the heavy attack again",
+    "term": "Cooldown"
+  },
+  {
+    "query": "put the heavy hit on its own cooldown",
+    "term": "Cooldown"
+  },
+  {
+    "query": "using one skill makes all the others recharge too",
+    "term": "Global cooldown"
+  },
+  {
+    "query": "let me throw a quick follow-up while the heavy recharges",
+    "term": "Follow-up attack"
+  },
+  {
+    "query": "let me press the next attack a bit early",
+    "term": "Input buffer"
+  },
+  {
+    "query": "save my tap until the swing finishes",
+    "term": "Input buffer"
+  },
+  {
+    "query": "forget the queued attack if I wait too long",
+    "term": "Input buffer"
+  },
+  {
+    "query": "let a dodge interrupt my attack before the animation ends",
+    "term": "Cancel window"
+  },
+  {
+    "query": "let me chain one quick attack into the next",
+    "term": "Combo"
+  },
+  {
+    "query": "can I string together a couple of light hits",
+    "term": "Combo"
+  },
+  {
+    "query": "smooth the transition between two swings",
+    "term": "Animation blending"
+  },
+  {
+    "query": "I pressed attack and nothing happened",
+    "term": "Dropped input"
+  },
+  {
+    "query": "the game sometimes eats my button presses",
+    "term": "Dropped input"
+  },
+  {
+    "query": "my character reacts late when I tap",
+    "term": "Input latency"
+  },
+  {
+    "query": "one press should never swing twice",
+    "term": "Press trigger"
+  },
+  {
+    "query": "holding attack should only swing once",
+    "term": "Press trigger"
+  },
+  {
+    "query": "keep attacking while I hold down the button",
+    "term": "Hold to repeat"
+  },
+  {
+    "query": "pull the arm back before the big swing",
+    "term": "Anticipation"
+  },
+  {
+    "query": "my attack takes too long to connect after it starts",
+    "term": "Startup"
+  },
+  {
+    "query": "show the impact as soon as the hit lands",
+    "term": "Damage feedback"
+  },
+  {
+    "query": "holding block can stun me when a bigger enemy hits my shield",
+    "term": "Self-stun"
+  },
+  {
+    "query": "there's a risk I stun myself on a paid block",
+    "term": "Self-stun"
+  },
+  {
+    "query": "blocking a much larger enemy can leave me stunned",
+    "term": "Self-stun"
+  },
+  {
+    "query": "blocking a hit should cost me some stamina",
+    "term": "Guard meter"
+  },
+  {
+    "query": "keep my guard up while holding the button",
+    "term": "Blocking"
+  },
+  {
+    "query": "time my block to deflect the attack",
+    "term": "Parry"
+  },
+  {
+    "query": "how close to impact do I need to press block to parry",
+    "term": "Parry window"
+  },
+  {
+    "query": "compare the physical size of the attacker with the defender",
+    "term": "Collider size"
+  },
+  {
+    "query": "half the time I should get stunned for holding block",
+    "term": "Proc chance"
+  },
+  {
+    "query": "only if their body is bigger than mine",
+    "term": "Collider size"
+  },
+  {
+    "query": "don't fire another attack on release",
+    "term": "Release trigger"
+  },
+  {
+    "query": "shoot the arrow only when I let go of the button",
+    "term": "Release trigger"
+  }
+]

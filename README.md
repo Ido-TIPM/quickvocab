@@ -56,7 +56,7 @@ Closing the window keeps QuickVocab running. Open it again from the Dock or **Aa
 ## 📚 What it knows
 
 - **Interface parts:** buttons, toggles, sheets, breadcrumbs, toasts and more, in [`glossary/terms.json`](glossary/terms.json)
-- **2,250 technical terms** across 23 areas in [the glossary](glossary/concepts.json), including 1,060 game terms. These counts refer to this source tree. Check the changelog for the contents of a downloaded release.
+- **2,257 technical terms** across 23 areas in [the glossary](glossary/concepts.json), including 1,067 game terms. These counts refer to this source tree. Check the changelog for the contents of a downloaded release.
 
 Try explaining what you saw and what you wanted.
 

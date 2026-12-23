@@ -31,6 +31,31 @@ Start with the action the player wants to test. “Hold a weapon” usually mean
 
 The [companion and combat checks](../tests/companion-queries.json) include short commands and longer descriptions. For a request that mentions both a time limit and movement, check the **Loot window** separately from what happens when it ends.
 
+## Blocking, attack timing and extra swings
+
+“Blocking a larger enemy can stun me” involves several checks. Keep the person who gets stunned explicit. **Blocking** stops or reduces a hit. **Blockstun** is the defender’s brief loss of control after a block. An **On-block effect** can target either fighter. **Self-stun** is a consequence of the acting character’s own move.
+
+To test “give me a 50% risk of stunning myself on a held block against a larger attacker,” keep the eligibility check separate from the roll.
+
+1. Check whether the defender actually blocked the hit and spent stamina. Treat a timed **Parry** as a separate outcome.
+2. Compare both characters’ **Collider size** in world units. Decide which measurement defines “larger.” For a height rule, try shorter, equal-height and taller attackers. Changing the hat alone should leave the result unchanged.
+3. If the hit qualifies, roll the **Proc chance** once for the defender. A 50% chance allows consecutive successes or failures. Check the number of rolls separately from the number of stuns.
+
+| Player report | What to measure |
+| --- | --- |
+| The heavy has a 1.4-second cooldown. Let me jab meanwhile. | Time the **Cooldown** from the agreed start event. Try the heavy just before and just after it expires. Check that a **Quick attack** can still start during that wait. |
+| I pressed attack just before my last swing ended. | An **Input buffer** stores a recent press until the move is legal. Test one early press, an expired press and a held button. A **Cancel window** lets a new move interrupt the current one. |
+| Make consecutive swings smoother. | Check **Combo** order, **Attack speed** and **Recovery**. For a visible snap between poses, adjust **Animation blending** while checking that hit timing stays the same. |
+| The button feels unresponsive. | A valid press that never reaches the action is a **Dropped input**. For a late response, measure **Input latency** from the press to the first visible change. Check first that the move is available. |
+| The hit should feel instant. | Measure **Startup** from the move starting to its first possible hit. Keep enough **Anticipation** to read the action. If contact is on time but sound or sparks lag, check **Damage feedback**. |
+| I tapped once and got a second swing. | Trace the **Press trigger**, any queued action and the **Release trigger**. Check that each queued press runs at most once. Test **Hold to repeat** separately. |
+
+Use the [guard and timing questions](../tests/guard-queries.json) to try each symptom separately.
+
+The [stamina guide](https://en.bandainamcoent.eu/code-vein/news/join-the-revenants-code-vein-available-now-on-ps4-x1-and-pc-digital) covers guard costs. Compare [an effect on the attacker after a block](https://us.diablo3.blizzard.com/en-us/item/shield/) with [a self-stun on the acting character](https://www.leagueoflegends.com/en-gb/news/game-updates/patch-11-22-notes/). Epic documents [scaled capsule measurements](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UCapsuleComponent/GetScaledCapsuleSize) and [effect probability](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine). The size threshold and percentages in these examples are design choices.
+
+For timing, see [ability cooldowns](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/UGameplayAbility), [input buffering and attack chains](https://www.ubisoft.com/en-us/game/for-honor/news-updates/3Dg7fbwHqvHF7oXpKLhBD8), [anticipation](https://www.animationmentor.com/blog/anticipation-the-12-basic-principles-of-animation/) and [animation transitions](https://dev.epicgames.com/documentation/en-us/unreal-engine/transition-rules-in-unreal-engine). Trace [input events and missed keys](https://docs.godotengine.org/en/stable/tutorials/inputs/input_examples.html), [presses](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UInputTriggerPressed) and [releases](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UInputTriggerReleased) before checking [display latency](https://dev.epicgames.com/documentation/unreal-engine/lowlatency-frame-syncing-in-unreal-engine?lang=en-US).
+
 ## Spear attacks and image quality
 
 For “stabbing with a spear,” check **Thrust**. Test an enemy straight ahead and one beside the player at the same distance. For a sideways **Sweeping attack**, check the **Attack arc**. Use **Cleave** to specify whether one swing can damage several targets.

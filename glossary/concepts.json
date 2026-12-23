@@ -505,11 +505,17 @@
    "ability recharge",
    "attack reset",
    "attacks reset",
-   "ready to use again"
+   "ready to use again",
+   "attack cooldown",
+   "heavy cooldown",
+   "heavy attack cooldown",
+   "on cooldown",
+   "own cooldown",
+   "time between uses"
   ],
   "area": "gaming",
   "what": "The wait before an ability can be used again.",
-  "say": "Show when I can use my stronger attack again after the cooldown ends."
+  "say": "Show how many seconds I have to wait before I can use my stronger attack again. Allow other moves while the heavy is unavailable."
  },
  {
   "term": "Buff",
@@ -941,11 +947,14 @@
    "wind up",
    "attack startup",
    "attack delay",
-   "attack buildup"
+   "attack buildup",
+   "instant hits",
+   "immediate hits",
+   "time to connect"
   ],
   "area": "gaming",
   "what": "Time from starting an attack until its first possible hit.",
-  "say": "Give the first quick spear stab zero startup."
+  "say": "Make quick hits feel immediate by shortening the windup. Measure how long the first jab takes to connect after it starts."
  },
  {
   "term": "Active frames",
@@ -976,11 +985,19 @@
   "aka": [
    "input buffering",
    "queued input",
-   "early press"
+   "early press",
+   "attack buffer",
+   "buffered attack",
+   "queue the next attack",
+   "queued attack",
+   "queued hit",
+   "press attack early",
+   "before cooldown ends",
+   "save my tap"
   ],
   "area": "gaming",
   "what": "A short period when an early button press waits until the action becomes legal.",
-  "say": "Buffer the next tap for four ticks and clear it on pause."
+  "say": "Store an early press until the last attack is done. Queue a heavy just before the cooldown ends and fire once on the first legal frame. Drop expired inputs."
  },
  {
   "term": "Cancel window",
@@ -990,11 +1007,13 @@
    "roll cancel",
    "roll out of an attack",
    "animation cancel",
-   "interrupt an animation"
+   "interrupt an animation",
+   "interrupt my attack",
+   "cut an attack short"
   ],
   "area": "gaming",
   "what": "When a move can interrupt the current action.",
-  "say": "Let me roll out of a successful hit sooner than a miss."
+  "say": "Let me dodge before the current attack animation ends. Show exactly when a roll can interrupt it."
  },
  {
   "term": "Hitstop",
@@ -1124,7 +1143,10 @@
    "deflect",
    "when I parry",
    "deflect an attack",
-   "perfect block"
+   "perfect block",
+   "time my block",
+   "block at the right moment",
+   "timed parry"
   ],
   "area": "gaming",
   "what": "A timed defense that turns aside an incoming strike.",
@@ -1168,11 +1190,13 @@
    "quick attacks",
    "quick taps",
    "fast swings",
-   "tap to attack"
+   "tap to attack",
+   "attack per tap",
+   "quick strikes"
   ],
   "area": "gaming",
   "what": "A fast strike you can repeat between stronger moves.",
-  "say": "Let me tap for quick hits while I wait for the stronger attack to reset."
+  "say": "Let me use quick attacks while the heavy is unavailable. Allow one jab per tap throughout the heavy’s cooldown."
  },
  {
   "term": "Heavy attack",
@@ -1196,22 +1220,28 @@
    "faster attacks",
    "spam quick attacks",
    "attacks per second",
-   "time between swings"
+   "time between swings",
+   "how fast can I attack"
   ],
   "area": "gaming",
   "what": "How many strikes a character can start per second.",
-  "say": "Measure the time between two quick hits."
+  "say": "Measure the time between two quick hits. How fast can I throw a second punch?"
  },
  {
   "term": "Combo",
   "aka": [
    "attack chain",
    "chain attacks",
-   "combo string"
+   "combo string",
+   "chain quick attacks",
+   "chain one quick attack",
+   "consecutive quick attacks",
+   "string together",
+   "chain light attacks"
   ],
   "area": "gaming",
   "what": "A sequence of moves linked together.",
-  "say": "Keep my light combo fast all the way through."
+  "say": "Let me chain one quick attack into the next. Link three light strikes into a finisher."
  },
  {
   "term": "Hold to repeat",
@@ -1236,11 +1266,16 @@
   "aka": [
    "input lag",
    "delayed controls",
-   "button delay"
+   "button delay",
+   "slow controls",
+   "unresponsive controls",
+   "unresponsive button",
+   "reacts late",
+   "button lag"
   ],
   "area": "gaming",
   "what": "Time from pressing a control to seeing its response.",
-  "say": "Measure input latency at 60 frames per second."
+  "say": "If a button feels unresponsive, measure the lag between a press and seeing my character react. Compare the delay at two frame rates."
  },
  {
   "term": "Animation blending",
@@ -1249,11 +1284,13 @@
    "stiff movement",
    "clunky animation",
    "stiff attacks",
-   "stiff animation"
+   "stiff animation",
+   "smooth the transition",
+   "smooth attacks"
   ],
   "area": "gaming",
   "what": "How the pose changes from one animation to the next.",
-  "say": "If the spear stab looks stiff, blend the last thrust into the return to idle or a running step."
+  "say": "If the stab looks stiff, blend the spear thrust into the return to idle. Smooth out pose changes between consecutive quick swings."
  },
  {
   "term": "Root motion",
@@ -1719,7 +1756,8 @@
    "feel the hit",
    "feel my attacks",
    "hit landed",
-   "hits lack weight"
+   "hits lack weight",
+   "show the impact"
   ],
   "area": "gaming",
   "what": "Visual, sound or controller cues that tell the player a hit landed and help give it weight.",
@@ -3174,11 +3212,13 @@
   "term": "Blockstun",
   "aka": [
    "guard stun",
-   "block freeze"
+   "block freeze",
+   "after blocking",
+   "can't move after blocking"
   ],
   "area": "gaming",
   "what": "The short period after blocking a blow when the defender cannot act freely.",
-  "say": "Shorten blockstun so defenders can answer a slow follow-up."
+  "say": "Let the defender move sooner after blocking. Show how long I have to wait before I can act after I block."
  },
  {
   "term": "Chip damage",
@@ -3194,7 +3234,10 @@
   "term": "Guard break",
   "aka": [
    "shield break",
-   "break block"
+   "break block",
+   "break through my guard",
+   "shatters my guard",
+   "break my block"
   ],
   "area": "gaming",
   "what": "A defense fails and leaves the blocking character open to attack.",
@@ -3204,11 +3247,14 @@
   "term": "Guard meter",
   "aka": [
    "block gauge",
-   "guard stamina"
+   "guard stamina",
+   "guard cost",
+   "stamina cost to block",
+   "stamina to block"
   ],
   "area": "gaming",
   "what": "A resource spent or depleted by blocking incoming attacks.",
-  "say": "Show the guard meter while blocking and as it refills."
+  "say": "Show the stamina cost only when my guard stops a hit. Refill the guard meter after I lower my shield."
  },
  {
   "term": "Poise",
@@ -3634,11 +3680,13 @@
   "term": "Global cooldown",
   "aka": [
    "GCD",
-   "shared cooldown"
+   "shared cooldown",
+   "shared recharge",
+   "same cooldown"
   ],
   "area": "gaming",
   "what": "A short wait shared by a group of abilities after using any one of them.",
-  "say": "Keep emergency healing outside the global cooldown."
+  "say": "Using one skill makes all the others recharge too. Keep emergency healing outside this shared cooldown."
  },
  {
   "term": "Mana",
@@ -3746,11 +3794,16 @@
   "term": "Proc chance",
   "aka": [
    "trigger chance",
-   "activation chance"
+   "activation chance",
+   "chance to stun",
+   "chance of a stun",
+   "roll for a stun",
+   "half the time",
+   "fifty fifty shot"
   ],
   "area": "gaming",
   "what": "The probability of a special effect triggering when its conditions are met.",
-  "say": "List the chance to trigger lightning on each hit."
+  "say": "Roll once per eligible hit. Check the listed percent chance to stun over many successful blocks."
  },
  {
   "term": "Damage type",
@@ -4239,11 +4292,13 @@
   "term": "Capsule collider",
   "aka": [
    "player capsule",
-   "collision capsule"
+   "collision capsule",
+   "capsule height",
+   "capsule radius"
   ],
   "area": "gaming",
   "what": "A rounded collision shape often used for upright characters.",
-  "say": "Shorten the capsule while crouching and check clearance before standing."
+  "say": "Draw the character's capsule and show its height and radius. Check the clearance before standing up."
  },
  {
   "term": "Bounding box",
@@ -5657,11 +5712,14 @@
   "term": "Anticipation",
   "aka": [
    "preparatory motion",
-   "pre-motion"
+   "pre-motion",
+   "pull back before a swing",
+   "draw back before striking",
+   "arm back"
   ],
   "area": "gaming",
   "what": "A preparatory movement that helps the viewer read what comes next.",
-  "say": "Have the character crouch before jumping to give the takeoff more weight."
+  "say": "Pull the arm back before a big swing so I can read it. Use a smaller motion before a quick punch."
  },
  {
   "term": "Squash and stretch",
@@ -24255,5 +24313,111 @@
   "area": "gaming",
   "what": "A visual signal, sound or vibration that tells a player an action happened or an effect is active.",
   "say": "Flash my character’s shield when a parry is possible. Stop flashing for a normal block. On reconnect, restore the glow on whoever has the buff without playing the sound again."
+ },
+ {
+  "term": "Blocking",
+  "aka": [
+   "block",
+   "guard",
+   "hold block",
+   "holding block",
+   "held block",
+   "shield raised",
+   "guard up",
+   "block a hit",
+   "blocking a hit",
+   "block the swing",
+   "guard against"
+  ],
+  "area": "gaming",
+  "what": "A defensive action that stops or reduces an incoming hit while the character is guarding.",
+  "say": "Let me raise my shield against a larger enemy. Check whether blocking a heavy blow costs more stamina than usual."
+ },
+ {
+  "term": "On-block effect",
+  "aka": [
+   "block trigger",
+   "block proc",
+   "when blocking",
+   "stun on block",
+   "stun the attacker"
+  ],
+  "area": "gaming",
+  "what": "An extra effect triggered by a successful block. It can affect the defender or the attacker.",
+  "say": "Give me stamina each time I guard a swing. Let the shield freeze the attacker only if I block their strike."
+ },
+ {
+  "term": "Self-stun",
+  "aka": [
+   "stun myself",
+   "stun me",
+   "stuns me",
+   "stun when blocking",
+   "leave me stunned"
+  ],
+  "area": "gaming",
+  "what": "A temporary loss of control that a character's own move can inflict on them.",
+  "say": "A held block that costs stamina can stun me against a larger enemy. Roll for that chance once per blocked hit. Exempt timed parries."
+ },
+ {
+  "term": "Collider size",
+  "aka": [
+   "collision size",
+   "collision dimensions",
+   "physical size",
+   "body size",
+   "collision footprint",
+   "size on the ground",
+   "larger enemy",
+   "physically larger",
+   "physically bigger",
+   "bigger than the player"
+  ],
+  "area": "gaming",
+  "what": "The dimensions of a collision shape at its current scale. For an upright capsule these include its height and radius.",
+  "say": "Compare the attacker’s body to the defender’s in world units. Count only enemies with larger bodies. Ignore tall hats."
+ },
+ {
+  "term": "Dropped input",
+  "aka": [
+   "missed input",
+   "lost input",
+   "ignored input",
+   "unresponsive button press",
+   "eats my button presses",
+   "didn't register",
+   "won't register",
+   "button does nothing"
+  ],
+  "area": "gaming",
+  "what": "A valid press or release that never reaches the intended action.",
+  "say": "I pressed attack and nothing happened. Check whether the game misses quick taps on the controller while the move is available."
+ },
+ {
+  "term": "Press trigger",
+  "aka": [
+   "pressed trigger",
+   "once per press",
+   "per button press",
+   "one shot input",
+   "without repeating",
+   "extra swing",
+   "swings twice"
+  ],
+  "area": "gaming",
+  "what": "An input trigger that fires once when a button becomes pressed. Holding the button does not fire it again.",
+  "say": "Swing once if I keep holding attack. Require a second press to strike twice. The move must never repeat while the key is held."
+ },
+ {
+  "term": "Release trigger",
+  "aka": [
+   "released trigger",
+   "button up event",
+   "attack on release",
+   "on button release"
+  ],
+  "area": "gaming",
+  "what": "An input trigger that fires when a player releases a button or an analog control falls below its activation threshold.",
+  "say": "Shoot an arrow only when I let go of the trigger. Check that a normal tap never launches an extra attack on release."
  }
 ]
