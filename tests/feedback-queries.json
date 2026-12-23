@@ -54,5 +54,141 @@
   {
     "query": "how long does the server take to respond",
     "term": "Latency"
+  },
+  {
+    "query": "rarer organs worth more when sold",
+    "term": "Item rarity"
+  },
+  {
+    "query": "rare gear should be worth more at the market",
+    "term": "Resale value"
+  },
+  {
+    "query": "armorer should buy spare equipment",
+    "term": "Vendor"
+  },
+  {
+    "query": "I missed the sword on the floor but I should still be able to buy it",
+    "term": "Vendor stock"
+  },
+  {
+    "query": "I shouldn't be able to sell it twice",
+    "term": "Idempotent"
+  },
+  {
+    "query": "the armorer should pay more when I sell rarer organs",
+    "term": "Resale value"
+  },
+  {
+    "query": "what does the armorer pay for spare equipment",
+    "term": "Resale value"
+  },
+  {
+    "query": "let me buy gear I left on the floor when I reach the next shop",
+    "term": "Vendor stock"
+  },
+  {
+    "query": "I sold the wrong sword and want to buy it back",
+    "term": "Buyback"
+  },
+  {
+    "query": "the enemy died and left gear on the floor",
+    "term": "Loot drop"
+  },
+  {
+    "query": "how often should an enemy leave a weapon",
+    "term": "Drop rate"
+  },
+  {
+    "query": "whose sword is that on the floor",
+    "term": "Loot ownership"
+  },
+  {
+    "query": "walk over to the gear on the ground and pick it up",
+    "term": "Item pickup"
+  },
+  {
+    "query": "Let me visit the market between fights.",
+    "term": "In-game shop"
+  },
+  {
+    "query": "Avoid a duplicate charge if the client retries the same payment.",
+    "term": "Idempotency key"
+  },
+  {
+    "query": "Give everyone their own copy of the drop.",
+    "term": "Personal loot"
+  },
+  {
+    "query": "Two identical shields need separate IDs so I can sell just one.",
+    "term": "Item instance"
+  },
+  {
+    "query": "What happens if I transplant a second heart?",
+    "term": "Graft"
+  },
+  {
+    "query": "share loot with friends",
+    "term": "Shared loot"
+  },
+  {
+    "query": "don't pick it up for another player",
+    "term": "Loot ownership"
+  },
+  {
+    "query": "heal after a wave",
+    "term": "Intermission"
+  },
+  {
+    "query": "save and come back later",
+    "term": "Manual save"
+  },
+  {
+    "query": "can the whole team see the same loot on the ground",
+    "term": "Shared loot"
+  },
+  {
+    "query": "I want to give some gear to a friend after I pick it up",
+    "term": "Player trading"
+  },
+  {
+    "query": "don't grab someone else's loot",
+    "term": "Loot ownership"
+  },
+  {
+    "query": "my friend and I should each get our own reward",
+    "term": "Personal loot"
+  },
+  {
+    "query": "save that drop for me for a few seconds",
+    "term": "Loot reservation"
+  },
+  {
+    "query": "let me heal before the next wave starts",
+    "term": "Intermission"
+  },
+  {
+    "query": "I want my health to come back slowly",
+    "term": "Resource regeneration"
+  },
+  {
+    "query": "make the potion heal over several seconds",
+    "term": "Healing over time"
+  },
+  {
+    "query": "how can I pick up where I left off",
+    "term": "Save file"
+  },
+  {
+    "query": "give us one shared chest to store our spare weapons",
+    "term": "Shared stash"
+  },
+  {
+    "query": "can I stop the run and continue another day",
+    "term": "Manual save"
+  },
+  {
+    "query": "save automatically when a wave ends",
+    "term": "Autosave"
   }
 ]

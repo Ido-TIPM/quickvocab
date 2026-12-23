@@ -1306,7 +1306,10 @@
   "aka": [
    "item drop",
    "enemy drop",
-   "dropped item"
+   "dropped item",
+   "loot on the ground",
+   "gear on the floor",
+   "what the enemy left behind"
   ],
   "area": "gaming",
   "what": "An item left in the world when an enemy dies.",
@@ -1318,10 +1321,12 @@
    "drop chance",
    "drop odds",
    "how often items drop",
-   "loot probability"
+   "loot probability",
+   "how often loot drops",
+   "chance of a drop"
   ],
   "area": "gaming",
-  "what": "The chance that a kill gives an item.",
+  "what": "The chance that a defeated enemy will leave an item such as a weapon.",
   "say": "Set the overall drop rate to 35 percent."
  },
  {
@@ -1362,22 +1367,30 @@
   "aka": [
    "rarity tier",
    "gear rarity",
-   "item quality"
+   "item quality",
+   "how rare it is",
+   "quality tier",
+   "rare items"
   ],
   "area": "gaming",
-  "what": "An item's grade, often related to scarcity and value.",
-  "say": "Label the rarity of each dropped organ."
+  "what": "An item's grade, often shown by a color or a label such as common, rare or legendary.",
+  "say": "Mark rarer organs so I can tell if a heart I found is worth keeping."
  },
  {
   "term": "Resale value",
   "aka": [
    "sell price",
    "vendor price",
-   "what it sells for"
+   "what it sells for",
+   "worth when sold",
+   "what the shop pays",
+   "trade-in value",
+   "selling spare equipment",
+   "sold for"
   ],
   "area": "gaming",
-  "what": "How many coins a merchant pays for an item.",
-  "say": "Pay less for organs than equipment of equal rarity."
+  "what": "How many coins a merchant pays you for an item.",
+  "say": "At the market, pay more for rarer organs but less than for equally rare gear."
  },
  {
   "term": "Pickup radius",
@@ -1495,7 +1508,7 @@
   ],
   "area": "gaming",
   "what": "A body part installed into a character or living item.",
-  "say": "Preview the donor effect before installing a graft."
+  "say": "Preview the donor effect before grafting a second heart."
  },
  {
   "term": "Stat preview",
@@ -2176,7 +2189,10 @@
    "individual drops",
    "my own drops",
    "their own drop",
-   "separate rewards for each player"
+   "separate rewards for each player",
+   "everyone gets a copy",
+   "own drop",
+   "each get our own reward"
   ],
   "area": "gaming",
   "what": "A reward assigned separately to one player in a group.",
@@ -2189,11 +2205,15 @@
    "free for all loot",
    "one drop for everyone",
    "a single set of drops",
-   "first player to grab it"
+   "first player to grab it",
+   "share loot",
+   "share drops",
+   "see the same drops",
+   "the same loot"
   ],
   "area": "gaming",
   "what": "Items available to the group that disappear for everyone once claimed.",
-  "say": "Mark shared loot clearly so we know who took the last potion."
+  "say": "Let friends see the same loot and show the whole team who took the last potion."
  },
  {
   "term": "New Game+",
@@ -8306,7 +8326,10 @@
   "term": "Save file",
   "aka": [
    "saved game",
-   "save data"
+   "save data",
+   "load a saved game",
+   "pick up where I left off",
+   "restore my progress"
   ],
   "area": "gaming",
   "what": "Stored data used to resume a game or recover progress later.",
@@ -8326,7 +8349,8 @@
   "term": "Autosave",
   "aka": [
    "automatic save",
-   "autosaving"
+   "autosaving",
+   "save automatically"
   ],
   "area": "gaming",
   "what": "Saving progress automatically at selected events or intervals.",
@@ -8336,11 +8360,17 @@
   "term": "Manual save",
   "aka": [
    "save anywhere",
-   "save on demand"
+   "save on demand",
+   "save my progress",
+   "save the run",
+   "save and quit",
+   "save and exit",
+   "save now",
+   "continue another day"
   ],
   "area": "gaming",
   "what": "A save deliberately requested by the player.",
-  "say": "Let me make a manual save while exploring outside combat."
+  "say": "Let me save outside combat and come back later to finish the same run."
  },
  {
   "term": "Quicksave",
@@ -20659,29 +20689,39 @@
   "aka": [
    "between waves",
    "between rounds",
-   "post-wave break"
+   "post-wave break",
+   "time to heal",
+   "break between fights",
+   "rest before the next wave"
   ],
   "area": "gaming",
   "what": "A break in combat when players can regroup or make choices before continuing.",
-  "say": "Give everyone time to collect rewards and choose a destination between rounds."
+  "say": "After a wave, give us time to heal, collect rewards and choose where to go before the next fight starts."
  },
  {
   "term": "Vendor",
   "aka": [
    "merchant",
    "shopkeeper",
-   "trader npc"
+   "trader npc",
+   "armor merchant",
+   "weapon dealer",
+   "who buys my gear",
+   "where to sell extra gear"
   ],
   "area": "gaming",
-  "what": "A character or service that offers items in exchange for money or other resources.",
-  "say": "Let the merchant sell weapons and show what I can afford before I buy."
+  "what": "A character or service that buys or sells items for money or other resources.",
+  "say": "Let the armorer buy spare equipment I don't need and show which weapons I can afford."
  },
  {
   "term": "In-game shop",
   "aka": [
    "shop",
    "item shop",
-   "town market"
+   "town market",
+   "visit the market",
+   "shop between fights",
+   "buy and sell items"
   ],
   "area": "gaming",
   "what": "A place where the player inspects stock and spends resources on items.",
@@ -20691,7 +20731,10 @@
   "term": "Buyback",
   "aka": [
    "buyback tab",
-   "buy back sold items"
+   "buy back sold items",
+   "buy it back",
+   "undo a sale",
+   "sold by mistake"
   ],
   "area": "gaming",
   "what": "A way to recover a recently sold item from a vendor, often at a fixed price.",
@@ -20702,11 +20745,16 @@
   "aka": [
    "shop inventory",
    "merchant stock",
-   "shop rotation"
+   "shop rotation",
+   "items for sale",
+   "weapons for sale",
+   "what the merchant sells",
+   "what can I buy",
+   "buy it later"
   ],
   "area": "gaming",
-  "what": "The set of items available from a shop at a particular time.",
-  "say": "Refresh the items for sale only after we clear another wave."
+  "what": "The gear and other items a merchant has for sale at a given time.",
+  "say": "Keep a sword I missed on the floor in the next shop so I can still buy it later."
  },
  {
   "term": "Item pickup",
@@ -20715,11 +20763,13 @@
    "pickup",
    "collect loot",
    "pick up drops",
-   "grabbing loot"
+   "grabbing loot",
+   "grab the loot",
+   "pick it up"
   ],
   "area": "gaming",
   "what": "Acquiring an object in the world by touching it or pressing an interaction button.",
-  "say": "Walk over to a drop and pick it up on camera so I can see it enter the bag."
+  "say": "Walk over to a dropped weapon and pick it up on camera so I can see it enter the bag."
  },
  {
   "term": "Item inspection",
@@ -21473,11 +21523,18 @@
    "who owns the loot",
    "whose drop is this",
    "who can take it",
-   "who the loot belongs to"
+   "who the loot belongs to",
+   "whose loot is this",
+   "which drops are mine",
+   "who owns this item",
+   "pick it up for another player",
+   "someone else's loot",
+   "leave it for the owner",
+   "who can pick it up"
   ],
   "area": "gaming",
-  "what": "The rule that associates a drop with the player or group allowed to claim it.",
-  "say": "Show the owner's name on each reserved drop so I can tell which loot belongs to me."
+  "what": "Which player or group has the right to claim a dropped item.",
+  "say": "Show the owner's name beside each sword on the floor so I can tell which loot belongs to me."
  },
  {
   "term": "Loot allocation",
@@ -21495,7 +21552,10 @@
   "aka": [
    "reserved drops",
    "loot protection timer",
-   "temporary loot allocation"
+   "temporary loot allocation",
+   "save a drop for me",
+   "hold my loot",
+   "first chance to pick it up"
   ],
   "area": "gaming",
   "what": "A rule that gives one player the first chance to claim a drop, sometimes for a limited time.",
@@ -21652,7 +21712,7 @@
    "inventory instance"
   ],
   "area": "gaming",
-  "what": "One particular copy of an item, with its own identity and properties such as wear or upgrades.",
+  "what": "One copy of an item. Even identical shields can have separate IDs, wear and upgrades.",
   "say": "Track the durability of each sword separately even when both use the same design."
  },
  {
@@ -21660,7 +21720,9 @@
   "aka": [
    "shared storage chest",
    "account stash",
-   "common item storage"
+   "common item storage",
+   "shared chest",
+   "store gear together"
   ],
   "area": "gaming",
   "what": "Inventory space that more than one permitted character or player can access.",
@@ -21672,7 +21734,12 @@
    "item trading",
    "direct trade",
    "swap gear",
-   "player to player trade"
+   "player to player trade",
+   "give gear to a friend",
+   "trade weapons",
+   "trade with my friend",
+   "swap items with friends",
+   "pass an item to a teammate"
   ],
   "area": "gaming",
   "what": "An exchange of items or currency between players.",
