@@ -625,7 +625,9 @@
    "heavy attack cooldown",
    "on cooldown",
    "own cooldown",
-   "time between uses"
+   "time between uses",
+   "between two uses of a pet ability",
+   "wait before I can use it again"
   ],
   "area": "gaming",
   "what": "The wait before an ability can be used again.",
@@ -1188,7 +1190,9 @@
   "aka": [
    "flinch",
    "poise break",
-   "interrupt attack"
+   "interrupt attack",
+   "enemy reels back",
+   "briefly interrupt the enemy attack"
   ],
   "area": "gaming",
   "what": "An impact that interrupts a move or briefly throws someone off balance.",
@@ -1203,7 +1207,10 @@
    "knocks me back",
    "push the enemy away",
    "push back on hit",
-   "send them flying backwards"
+   "send them flying backwards",
+   "push nearby enemies back",
+   "send monsters skidding backwards",
+   "knock foes away from the player"
   ],
   "area": "gaming",
   "what": "How far and in what direction a hit pushes a character.",
@@ -4074,7 +4081,9 @@
   "term": "Crowd control",
   "aka": [
    "CC",
-   "control effect"
+   "control effect",
+   "stop a group of enemies moving",
+   "disable nearby attackers"
   ],
   "area": "gaming",
   "what": "Effects that restrict what targets can do, such as moving or casting.",
@@ -23440,7 +23449,11 @@
    "battle pet",
    "fighting pet",
    "animal companion",
-   "pet that fights"
+   "pet that fights",
+   "pet that helps me fight",
+   "animal that protects me",
+   "my pet fights beside me",
+   "pet that joins the fight"
   ],
   "area": "gaming",
   "what": "A creature that helps its owner in combat by attacking enemies or supporting allies.",
@@ -23464,7 +23477,10 @@
    "tame a pet",
    "tame an animal",
    "befriend a creature",
-   "make a wild animal friendly"
+   "make a wild animal friendly",
+   "taming a wild animal",
+   "befriend a wild monster",
+   "gain a wild creature's trust"
   ],
   "area": "gaming",
   "what": "Turning a wild creature into a friendly animal the player can keep or direct.",
@@ -23476,7 +23492,13 @@
    "hire a companion",
    "recruit an ally",
    "hire a follower",
-   "add a helper to my party"
+   "add a helper to my party",
+   "earning a companion's trust",
+   "earn its trust",
+   "freeing it in town",
+   "get a pet to join me",
+   "a new sidekick for my party",
+   "earn a companion's trust"
   ],
   "area": "gaming",
   "what": "Adding an NPC to the player's available allies, sometimes for a fee or after a quest.",
@@ -24434,7 +24456,11 @@
    "after a successful block",
    "ability to go off",
    "what activates",
-   "after a successful parry"
+   "after a successful parry",
+   "when an ability kicks in",
+   "what sets off the ability",
+   "when my pet helps",
+   "when the skill goes off"
   ],
   "area": "gaming",
   "what": "An event or condition that starts an ability or effect.",
@@ -24626,7 +24652,13 @@
    "reduce flashes",
    "disable flashing effects",
    "turn off flashes",
-   "flashing lights"
+   "flashing lights",
+   "avoid rapid flashing",
+   "avoid rapid flashes",
+   "less flashing",
+   "reduce flickering effects",
+   "no full screen flashes",
+   "tone down the flashes"
   ],
   "area": "accessibility",
   "what": "An option to reduce or replace rapidly flashing visual effects.",
@@ -29497,5 +29529,42 @@
   "area": "gaming",
   "what": "A display tied to one player's actions and resources, such as health, ammo and remaining ability uses.",
   "say": "Give all four players separate labeled panels on the shared screen. Show each player's remaining item charges."
+ },
+ {
+  "term": "Peel",
+  "aka": [
+   "peeling enemies",
+   "peel for an ally",
+   "peel for me",
+   "keep attackers off a teammate",
+   "get enemies off me",
+   "step in when I get surrounded",
+   "pet that steps in",
+   "protect a teammate from attackers",
+   "give my friend room to escape",
+   "save an ally by knocking enemies away"
+  ],
+  "area": "gaming",
+  "what": "Protecting a teammate by interfering with the enemies pursuing them. A companion can do this for the player by knocking attackers back or slowing them.",
+  "say": "Have my companion push the two nearest pursuers off me when I am surrounded. Check that I can roll away before they close in again."
+ },
+ {
+  "term": "Fear effect",
+  "aka": [
+   "fear crowd control",
+   "fear CC",
+   "fear debuff",
+   "cause enemies to flee",
+   "scare enemies away",
+   "scare off nearby enemies",
+   "terrify enemies",
+   "enemies run away from me",
+   "enemies panic and flee",
+   "make monsters flee",
+   "turn and flee"
+  ],
+  "area": "gaming",
+  "what": "A temporary effect that makes a character flee from a threat. Their own movement carries them away. Knockback uses an external force.",
+  "say": "Make the nearest monsters turn and run away from the lamp for two seconds. Keep bosses immune and check that a fleeing creature stops at the edge."
  }
 ]

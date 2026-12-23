@@ -31,6 +31,14 @@ Start with the action the player wants to test. “Hold a weapon” usually mean
 
 The [companion and combat checks](../tests/companion-queries.json) include short commands and longer descriptions. For a request that mentions both a time limit and movement, check the **Loot window** separately from what happens when it ends.
 
+### When a companion gives you room to breathe
+
+“Get those enemies off me” describes **peel**. Decide how the companion protects its ally. **Knockback** pushes attackers. A **fear effect** makes them flee under their own movement. A **stagger** can interrupt a strike while leaving the enemy within reach. Compare [how teams describe peel](https://dignitas.gg/articles/blogs/league-of-legends/2028/the-art-of-peeling-an-unappreciated-technique) with [the movement caused by fear](https://wiki.guildwars2.com/wiki/Fear).
+
+For “the pet should help when I get surrounded,” specify how many pursuers count, how close they have to be and which attacks can still land. Try it once near a wall. Check the **ability trigger** and **cooldown** independently. Keep the response readable with **reduced flashing** enabled. [Xbox accessibility guidance](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/118) covers testing visual effects.
+
+Recruitment, taming and issuing orders describe different choices. A player might free a captive to earn its trust, [tame a wild creature](https://wiki.guildwars2.com/wiki/Pet) or tell a companion already in the party to stand guard. Try the [companion response queries](../tests/companion-response-queries.json) to compare them.
+
 ## Blocking, attack timing and extra swings
 
 “Blocking a larger enemy can stun me” involves several checks. Keep the person who gets stunned explicit. **Blocking** stops or reduces a hit. **Blockstun** is the defender’s brief loss of control after a block. An **On-block effect** can target either fighter. **Self-stun** is a consequence of the acting character’s own move.
