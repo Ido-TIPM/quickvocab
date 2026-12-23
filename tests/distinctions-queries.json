@@ -1,0 +1,102 @@
+[
+ {
+  "query": "jobs in line for too long",
+  "term": "Queue wait time"
+ },
+ {
+  "query": "model remembers training examples word for word",
+  "term": "Memorization"
+ },
+ {
+  "query": "make my website usable before the javascript loads",
+  "term": "Progressive enhancement"
+ },
+ {
+  "query": "quieter effects get buried under the music",
+  "term": "Audio masking"
+ },
+ {
+  "query": "Why do the quieter effects get buried under the music?",
+  "term": "Audio masking"
+ },
+ {
+  "query": "How long do jobs wait in the queue before they start?",
+  "term": "Queue wait time"
+ },
+ {
+  "query": "The jobs run quickly but spend ages waiting for a worker",
+  "term": "Queue wait time"
+ },
+ {
+  "query": "Track time in queue separately from how long a job runs",
+  "term": "Queue wait time"
+ },
+ {
+  "query": "How many jobs are waiting to run right now?",
+  "term": "Queue depth"
+ },
+ {
+  "query": "Show the backlog size for each queue",
+  "term": "Queue depth"
+ },
+ {
+  "query": "How many messages are still waiting in the queue?",
+  "term": "Queue depth"
+ },
+ {
+  "query": "Why does the model repeat whole paragraphs from the training data word for word?",
+  "term": "Memorization"
+ },
+ {
+  "query": "The model copies training data verbatim",
+  "term": "Memorization"
+ },
+ {
+  "query": "How can we measure model memorization?",
+  "term": "Memorization"
+ },
+ {
+  "query": "The model does great during training but performs poorly on new data",
+  "term": "Overfitting"
+ },
+ {
+  "query": "I need the checkout to work before JavaScript loads",
+  "term": "Progressive enhancement"
+ },
+ {
+  "query": "Keep the form usable before scripts load",
+  "term": "Progressive enhancement"
+ },
+ {
+  "query": "Make sure the site works with JavaScript disabled",
+  "term": "Progressive enhancement"
+ },
+ {
+  "query": "Render on the server and send the browser the finished HTML",
+  "term": "Server-side rendering"
+ },
+ {
+  "query": "The music drowns out the quiet footsteps",
+  "term": "Audio masking"
+ },
+ {
+  "query": "When the music starts the sound effects get lost in the mix",
+  "term": "Audio masking"
+ },
+ {
+  "query": "Automatically lower the music while characters speak",
+  "term": "Ducking"
+ },
+ {
+  "query": "The model memorizes examples",
+  "term": "Memorization"
+ },
+ {
+  "query": "Count the jobs still in the queue",
+  "term": "Queue depth"
+ },
+ {
+  "query": "Training error falls while validation error rises",
+  "term": "Overfitting"
+ }
+]

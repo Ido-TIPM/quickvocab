@@ -1,0 +1,562 @@
+[
+ {
+  "query": "Which language gives a page its headings, links and paragraphs?",
+  "term": "HTML"
+ },
+ {
+  "query": "What do you call the extra setting inside an opening tag, like the image width?",
+  "term": "HTML attribute"
+ },
+ {
+  "query": "What is one item in the browser's tree of page elements?",
+  "term": "DOM node"
+ },
+ {
+  "query": "Keep styles inside this widget so the rest of the page cannot change them",
+  "term": "Shadow DOM"
+ },
+ {
+  "query": "Can I define my own HTML tag to reuse on several pages?",
+  "term": "Web component"
+ },
+ {
+  "query": "I need a blank area where JavaScript can draw lines and pictures",
+  "term": "Canvas"
+ },
+ {
+  "query": "Start fetching the font now because we need it on this page",
+  "term": "Preload"
+ },
+ {
+  "query": "Can we download the next page in advance in case I visit it?",
+  "term": "Prefetch"
+ },
+ {
+  "query": "What language lets a web page react to clicks and update itself?",
+  "term": "JavaScript"
+ },
+ {
+  "query": "Run a function whenever someone clicks this button",
+  "term": "Event listener"
+ },
+ {
+  "query": "How do I tell which child element actually got clicked?",
+  "term": "Event target"
+ },
+ {
+  "query": "Handle the form myself without letting the browser submit it normally",
+  "term": "preventDefault"
+ },
+ {
+  "query": "Clicking the icon should not trigger the surrounding row's click handler",
+  "term": "stopPropagation"
+ },
+ {
+  "query": "Run my drawing code right before the browser paints the next frame",
+  "term": "requestAnimationFrame"
+ },
+ {
+  "query": "Tell me when another script adds or removes an element on the page",
+  "term": "MutationObserver"
+ },
+ {
+  "query": "Where do I set the name and icon for an installed web app?",
+  "term": "Web manifest"
+ },
+ {
+  "query": "Change the page URL and view without asking the server for a new HTML page",
+  "term": "Client routing"
+ },
+ {
+  "query": "Build the page in the browser from JavaScript and data from the API",
+  "term": "Client-side rendering"
+ },
+ {
+  "query": "Build the website's HTML once before we deploy it",
+  "term": "Static generation"
+ },
+ {
+  "query": "What is the JavaScript library for building screens from components and hooks?",
+  "term": "React"
+ },
+ {
+  "query": "Why does this JavaScript file let me write HTML tags inside a function?",
+  "term": "JSX"
+ },
+ {
+  "query": "Pass the title from a parent component down to a child in React",
+  "term": "Props"
+ },
+ {
+  "query": "Have each card remember whether it is expanded",
+  "term": "Component state"
+ },
+ {
+  "query": "Keep the text box value tied to React state as I type",
+  "term": "Controlled input"
+ },
+ {
+  "query": "Share the active theme with every child without passing it through intermediate components",
+  "term": "React context"
+ },
+ {
+  "query": "Make the page usable without scripts and add richer controls if scripts load",
+  "term": "Progressive enhancement"
+ },
+ {
+  "query": "Which browser step draws the colors, text and borders after layout?",
+  "term": "Browser paint"
+ },
+ {
+  "query": "How does the browser combine separate layers into the final picture?",
+  "term": "Compositing"
+ },
+ {
+  "query": "My loop keeps measuring and changing widths and forces layout over and over",
+  "term": "Layout thrashing"
+ },
+ {
+  "query": "Which set of metrics checks page speed, responsiveness and visual stability?",
+  "term": "Web Vitals"
+ },
+ {
+  "query": "How can I measure the wait between a click and the next visible update?",
+  "term": "INP"
+ },
+ {
+  "query": "Let the parent see a click before it reaches the child",
+  "term": "Event capture"
+ },
+ {
+  "query": "Which URL should the app call to get the current order?",
+  "term": "API endpoint"
+ },
+ {
+  "query": "What is the API style where verbs like GET and PUT act on resources?",
+  "term": "REST"
+ },
+ {
+  "query": "Let the client ask for only the fields it needs in a single query",
+  "term": "GraphQL"
+ },
+ {
+  "query": "Run a shared check before every API handler",
+  "term": "Middleware"
+ },
+ {
+  "query": "Spread incoming requests across several web servers",
+  "term": "Load balancer"
+ },
+ {
+  "query": "Save the result so the next request can reuse it without recalculating",
+  "term": "Cache"
+ },
+ {
+  "query": "How long should a cached result stay valid before it expires?",
+  "term": "TTL"
+ },
+ {
+  "query": "Make looking up a record by email fast without scanning every row",
+  "term": "Database index"
+ },
+ {
+  "query": "How do we roll out a new database column with the next app version?",
+  "term": "Migration"
+ },
+ {
+  "query": "Where do we define our tables, field types and relationships?",
+  "term": "Schema"
+ },
+ {
+  "query": "Can I use objects in my code to work with rows in the database?",
+  "term": "ORM"
+ },
+ {
+  "query": "Why does loading one list make a separate SQL call for every item?",
+  "term": "N+1 query"
+ },
+ {
+  "query": "Two transactions are stuck waiting for each other to release their locks",
+  "term": "Deadlock"
+ },
+ {
+  "query": "Put work somewhere that a background process can pick up later",
+  "term": "Message queue"
+ },
+ {
+  "query": "Wait a little longer each time a failed request is tried again",
+  "term": "Retry with backoff"
+ },
+ {
+  "query": "Stop calling a failing service for a while before trying it again",
+  "term": "Circuit breaker"
+ },
+ {
+  "query": "Give up if a request takes more than five seconds",
+  "term": "Timeout"
+ },
+ {
+  "query": "How many requests can this service finish per second?",
+  "term": "Throughput"
+ },
+ {
+  "query": "How long do the slowest one percent of requests take?",
+  "term": "p99"
+ },
+ {
+  "query": "How do we check that someone really is who they claim to be?",
+  "term": "Authentication"
+ },
+ {
+  "query": "Check whether the signed-in user is allowed to edit this record",
+  "term": "Authorization"
+ },
+ {
+  "query": "What is the compact token that carries claims about a user as JSON?",
+  "term": "JWT"
+ },
+ {
+  "query": "Let another app use my calendar with my approval without giving it my password",
+  "term": "OAuth"
+ },
+ {
+  "query": "Let the browser read API replies from a different origin",
+  "term": "CORS"
+ },
+ {
+  "query": "What protection stops another site from submitting a form on a signed-in user's behalf?",
+  "term": "CSRF"
+ },
+ {
+  "query": "Keep the database from treating text entered in a form as part of a SQL command",
+  "term": "SQL injection"
+ },
+ {
+  "query": "Set the API address outside the code for each deployment",
+  "term": "Environment variable"
+ },
+ {
+  "query": "Package the app and its dependencies in a container that runs the same way locally",
+  "term": "Docker"
+ },
+ {
+  "query": "Which platform schedules containers across machines and replaces failed ones?",
+  "term": "Kubernetes"
+ },
+ {
+  "query": "Automatically build, test and deploy the code when we merge",
+  "term": "CI/CD"
+ },
+ {
+  "query": "Add more instances of the service as traffic grows",
+  "term": "Horizontal scaling"
+ },
+ {
+  "query": "Make each request self contained so any server can handle it",
+  "term": "Stateless"
+ },
+ {
+  "query": "How can we understand what is happening inside a running system from its logs and metrics?",
+  "term": "Observability"
+ },
+ {
+  "query": "Give the monitor a URL to see whether the service is alive",
+  "term": "Health check"
+ },
+ {
+  "query": "Split the users across databases so each server owns a different subset",
+  "term": "Sharding"
+ },
+ {
+  "query": "Keep a copy of the main database on another machine for reads",
+  "term": "Replica"
+ },
+ {
+  "query": "Make billing a small service we can deploy independently",
+  "term": "Microservice"
+ },
+ {
+  "query": "What do we call an entire application shipped as one deployable unit?",
+  "term": "Monolith"
+ },
+ {
+  "query": "Pass the database connection into a class instead of creating it inside the class",
+  "term": "Dependency injection"
+ },
+ {
+  "query": "Put a single public entry point in front of several services",
+  "term": "API gateway"
+ },
+ {
+  "query": "Give the phone app its own API tailored to its smaller screens",
+  "term": "Backend for frontend"
+ },
+ {
+  "query": "Run one copy of our app for many different companies",
+  "term": "Multi-tenancy"
+ },
+ {
+  "query": "The same server needs to remember what happened on earlier requests",
+  "term": "Stateful service"
+ },
+ {
+  "query": "Have other services respond when a new order is placed",
+  "term": "Event-driven architecture"
+ },
+ {
+  "query": "Save the sequence of changes so we can reconstruct the current state",
+  "term": "Event sourcing"
+ },
+ {
+  "query": "If shipping fails after a charge succeeds, issue a refund as a separate operation",
+  "term": "Compensating transaction"
+ },
+ {
+  "query": "Replace a legacy app one route at a time while both versions stay live",
+  "term": "Strangler fig pattern"
+ },
+ {
+  "query": "Give each dependency its own pool so one slow provider cannot use every worker",
+  "term": "Bulkhead pattern"
+ },
+ {
+  "query": "What receives messages from producers and routes them to consumers?",
+  "term": "Message broker"
+ },
+ {
+  "query": "What is the named channel that clients subscribe to for updates?",
+  "term": "Message topic"
+ },
+ {
+  "query": "Divide one stream of messages among several readers working as a team",
+  "term": "Consumer group"
+ },
+ {
+  "query": "How does a reader remember where it stopped in a stream of events?",
+  "term": "Stream offset"
+ },
+ {
+  "query": "Tell the queue a worker successfully finished processing a message",
+  "term": "Message acknowledgment"
+ },
+ {
+  "query": "If a worker crashes, make its unfinished message available again after a delay",
+  "term": "Visibility timeout"
+ },
+ {
+  "query": "Keep sending until it gets through, even if the receiver gets a duplicate",
+  "term": "At-least-once delivery"
+ },
+ {
+  "query": "Avoid sending a message twice even if some messages get lost",
+  "term": "At-most-once delivery"
+ },
+ {
+  "query": "Handle the oldest job first, in the order jobs came in",
+  "term": "FIFO queue"
+ },
+ {
+  "query": "Send one incoming event to several independent queues",
+  "term": "Fan-out"
+ },
+ {
+  "query": "Gather the results from multiple workers into one response",
+  "term": "Fan-in"
+ },
+ {
+  "query": "Have one coordinator decide which service runs at each step",
+  "term": "Workflow orchestration"
+ },
+ {
+  "query": "Let services trigger each other through events without a central controller",
+  "term": "Event choreography"
+ },
+ {
+  "query": "Return a job number now and let me check progress later",
+  "term": "Asynchronous request-reply"
+ },
+ {
+  "query": "Check the cache first and fill it from the database only on a miss",
+  "term": "Cache-aside"
+ },
+ {
+  "query": "When the cache fills up, remove older entries to make room",
+  "term": "Cache eviction"
+ },
+ {
+  "query": "When a popular entry expires everyone hits the database at once",
+  "term": "Cache stampede"
+ },
+ {
+  "query": "Which parts of the request determine whether we reuse a cached result?",
+  "term": "Cache key"
+ },
+ {
+  "query": "Cap the total number of extra attempts across the service",
+  "term": "Retry budget"
+ },
+ {
+  "query": "Which examples should I use to choose my model settings during training?",
+  "term": "Validation set"
+ },
+ {
+  "query": "Keep some examples completely untouched until we measure final performance",
+  "term": "Test set"
+ },
+ {
+  "query": "Train with examples where we already know the correct answers",
+  "term": "Supervised learning"
+ },
+ {
+  "query": "Find patterns in the data without giving the model any labels",
+  "term": "Unsupervised learning"
+ },
+ {
+  "query": "Have the model choose which category each item belongs to",
+  "term": "Classification"
+ },
+ {
+  "query": "Predict a numeric value like the selling price of a house",
+  "term": "Regression model"
+ },
+ {
+  "query": "Group similar records together without deciding the categories ahead of time",
+  "term": "Clustering"
+ },
+ {
+  "query": "Turn raw dates into useful model inputs like the day of the week",
+  "term": "Feature engineering"
+ },
+ {
+  "query": "What is the step where a model learns by adjusting its weights?",
+  "term": "Model training"
+ },
+ {
+  "query": "The model is too simple to get even the training examples right",
+  "term": "Underfitting"
+ },
+ {
+  "query": "Our predictions are getting less reliable over time on real users",
+  "term": "Model drift"
+ },
+ {
+  "query": "Which single score combines precision and recall using their harmonic mean?",
+  "term": "F1 score"
+ },
+ {
+  "query": "The model raised an alert even though nothing was wrong",
+  "term": "False positive"
+ },
+ {
+  "query": "What cutoff score should turn a prediction into a yes?",
+  "term": "Classification threshold"
+ },
+ {
+  "query": "Which model learns through layers of connected artificial neurons?",
+  "term": "Neural network"
+ },
+ {
+  "query": "What is the model architecture built around attention instead of recurrence?",
+  "term": "Transformer"
+ },
+ {
+  "query": "How does a model decide which other words matter most for this word?",
+  "term": "Attention mechanism"
+ },
+ {
+  "query": "Can we train a small set of low rank adapters while keeping the original weights frozen?",
+  "term": "LoRA"
+ },
+ {
+  "query": "How does a language model split my text into smaller pieces?",
+  "term": "Tokenization"
+ },
+ {
+  "query": "Reserve enough space in the prompt for the model to finish its answer",
+  "term": "Token budget"
+ },
+ {
+  "query": "Keep likely next tokens until their probabilities add up to ninety percent",
+  "term": "Top-p sampling"
+ },
+ {
+  "query": "How do I word the instructions so the AI gives more useful answers?",
+  "term": "Prompt engineering"
+ },
+ {
+  "query": "Use the same instructions every time but fill in different names and topics",
+  "term": "Prompt template"
+ },
+ {
+  "query": "Where can I put instructions the chatbot should follow throughout the conversation?",
+  "term": "System prompt"
+ },
+ {
+  "query": "Ask the model to do a task without showing it any examples",
+  "term": "Zero-shot prompting"
+ },
+ {
+  "query": "Can the model avoid processing the same long instructions on every request?",
+  "term": "Prompt caching"
+ },
+ {
+  "query": "Let the assistant ask my app to run a function with arguments",
+  "term": "Tool calling"
+ },
+ {
+  "query": "Can the AI choose tools and carry out a task over several steps?",
+  "term": "AI agent"
+ },
+ {
+  "query": "Is there a common protocol for connecting AI assistants to tools and data sources?",
+  "term": "MCP"
+ },
+ {
+  "query": "Turn a sentence into a vector that represents its meaning",
+  "term": "Embedding"
+ },
+ {
+  "query": "Where can we store embeddings and look up their nearest neighbors?",
+  "term": "Vector database"
+ },
+ {
+  "query": "Find documents that contain the exact words I typed",
+  "term": "Keyword search"
+ },
+ {
+  "query": "Combine exact word matches with results that are similar in meaning",
+  "term": "Hybrid search"
+ },
+ {
+  "query": "Compare the angle between two vectors instead of comparing their lengths",
+  "term": "Cosine similarity"
+ },
+ {
+  "query": "Keep a collection of test prompts and expected answers for comparing models",
+  "term": "Evaluation dataset"
+ },
+ {
+  "query": "Ask a person to approve important AI decisions before they take effect",
+  "term": "Human-in-the-loop"
+ },
+ {
+  "query": "Extract people's names, companies and places from these sentences",
+  "term": "Named entity recognition"
+ },
+ {
+  "query": "Classify the comments as positive, negative or neutral",
+  "term": "Sentiment analysis"
+ },
+ {
+  "query": "Which part of React handles button clicks in the browser?",
+  "term": "Client component"
+ },
+ {
+  "query": "Generate from only the top ten candidate tokens",
+  "term": "Top-k sampling"
+ },
+ {
+  "query": "Can we flag unusual data points that look different from normal?",
+  "term": "Anomaly detection"
+ }
+]

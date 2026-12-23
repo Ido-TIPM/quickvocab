@@ -1,0 +1,830 @@
+[
+ {
+  "query": "When I tab down, the selected link disappears behind the sticky footer",
+  "term": "Focus not obscured"
+ },
+ {
+  "query": "Let me move the card with a button instead of dragging it",
+  "term": "Drag alternative"
+ },
+ {
+  "query": "I'm saying the exact words on the button but voice control can't find it",
+  "term": "Label in name"
+ },
+ {
+  "query": "Keep the help bubble open when I move my pointer onto it",
+  "term": "Content on hover or focus"
+ },
+ {
+  "query": "Let me paste a login code instead of memorizing it",
+  "term": "Accessible authentication"
+ },
+ {
+  "query": "Why do I have to enter the same address twice on this form?",
+  "term": "Redundant entry"
+ },
+ {
+  "query": "Keep the help link in the same place on every page",
+  "term": "Consistent help"
+ },
+ {
+  "query": "Let me slide my finger off a button to cancel before I lift it",
+  "term": "Pointer cancellation"
+ },
+ {
+  "query": "Increasing the gaps between words makes my lines overlap",
+  "term": "Text spacing"
+ },
+ {
+  "query": "I can read the text but the box around the field is too faint",
+  "term": "Non-text contrast"
+ },
+ {
+  "query": "Let me pause the rotating slides so I can read one",
+  "term": "Pause control"
+ },
+ {
+  "query": "Don't force me to turn the phone sideways to use the page",
+  "term": "Orientation lock"
+ },
+ {
+  "query": "The screen reader is pronouncing the whole page in the wrong language",
+  "term": "Page language"
+ },
+ {
+  "query": "The screen reader jumps between columns in the middle of a sentence",
+  "term": "Reading order"
+ },
+ {
+  "query": "Tell a screen reader how many search results came back without moving focus",
+  "term": "Status message"
+ },
+ {
+  "query": "Make the rest of the page ignore clicks and tab presses while this dialog is open",
+  "term": "Inert"
+ },
+ {
+  "query": "Read the extra instructions after the name of the field",
+  "term": "Accessible description"
+ },
+ {
+  "query": "Let screen reader users jump straight to the main section of the page",
+  "term": "ARIA landmark"
+ },
+ {
+  "query": "Let me jump between section titles with my screen reader",
+  "term": "Heading"
+ },
+ {
+  "query": "Why does Tab stop on the same button twice?",
+  "term": "Tab stop"
+ },
+ {
+  "query": "Which control gets my keystrokes right now?",
+  "term": "Keyboard focus"
+ },
+ {
+  "query": "Announce whether the list is folded up or open",
+  "term": "aria-expanded"
+ },
+ {
+  "query": "Give this group of radio buttons a visible title",
+  "term": "Legend"
+ },
+ {
+  "query": "Group these related form controls together",
+  "term": "Fieldset"
+ },
+ {
+  "query": "Let me operate the app by speaking commands",
+  "term": "Voice control"
+ },
+ {
+  "query": "Let me open the search box with a key combination",
+  "term": "Keyboard shortcut"
+ },
+ {
+  "query": "Show who is talking and describe the important sounds in the subtitles",
+  "term": "Captions"
+ },
+ {
+  "query": "Put me back on the button I used to open the dialog when I close it",
+  "term": "Focus return"
+ },
+ {
+  "query": "Show the submitted answers as labels next to each value",
+  "term": "Summary list"
+ },
+ {
+  "query": "Show which sections I've finished and let me do the rest in any order",
+  "term": "Task list"
+ },
+ {
+  "query": "Hide the optional instructions until I ask to read them",
+  "term": "Details disclosure"
+ },
+ {
+  "query": "Make the consequences of this action easy to spot before I go ahead",
+  "term": "Warning text"
+ },
+ {
+  "query": "After I send it show a receipt with my reference number",
+  "term": "Confirmation page"
+ },
+ {
+  "query": "Break this long form into one question per screen",
+  "term": "Question page"
+ },
+ {
+  "query": "Let me save a half finished form and finish it tomorrow",
+  "term": "Save and resume"
+ },
+ {
+  "query": "Keep a dollar sign in front of the amount without making me type it",
+  "term": "Input prefix"
+ },
+ {
+  "query": "Put kg after the weight inside the field so I don't type the unit",
+  "term": "Input suffix"
+ },
+ {
+  "query": "Let me type my birth date instead of scrolling back through a calendar",
+  "term": "Date input"
+ },
+ {
+  "query": "Before I submit let me check all my answers and change one",
+  "term": "Review step"
+ },
+ {
+  "query": "Tell people on every page that the whole service is delayed",
+  "term": "Banner"
+ },
+ {
+  "query": "Show each application's status as a little label",
+  "term": "Tag"
+ },
+ {
+  "query": "Show a list of links to the sections on this page",
+  "term": "Contents list"
+ },
+ {
+  "query": "Tell me nothing matched my search and let me change the filters",
+  "term": "No results"
+ },
+ {
+  "query": "Show what to do the first time when there aren't any projects yet",
+  "term": "Empty state"
+ },
+ {
+  "query": "What should I show if the list could not load?",
+  "term": "Error state"
+ },
+ {
+  "query": "Check the fields before I send the form",
+  "term": "Form validation"
+ },
+ {
+  "query": "Make it clear that pressing this will permanently delete the file",
+  "term": "Destructive action"
+ },
+ {
+  "query": "Make the current choice stay highlighted after I click it",
+  "term": "Selected state"
+ },
+ {
+  "query": "Change how the button looks while I'm pushing it down",
+  "term": "Pressed state"
+ },
+ {
+  "query": "Make the less important action stand out less than Save",
+  "term": "Secondary button"
+ },
+ {
+  "query": "Add a tiny arrow to open or close each folder",
+  "term": "Disclosure triangle"
+ },
+ {
+  "query": "Put the editing tools in a strip above the document",
+  "term": "Toolbar"
+ },
+ {
+  "query": "Let me edit the table with arrow keys like a spreadsheet",
+  "term": "Data grid"
+ },
+ {
+  "query": "Show the newest entries first",
+  "term": "Sort order"
+ },
+ {
+  "query": "Show how many items I would get for each filter option",
+  "term": "Facet"
+ },
+ {
+  "query": "Give me a box to type what I'm looking for",
+  "term": "Search field"
+ },
+ {
+  "query": "Make the dot I drag along the slider bigger",
+  "term": "Slider thumb"
+ },
+ {
+  "query": "Show the page number and word count in a strip along the bottom",
+  "term": "Status bar"
+ },
+ {
+  "query": "Open the picture over a darkened page without leaving the gallery",
+  "term": "Lightbox"
+ },
+ {
+  "query": "Use a small preview of each photo in the list",
+  "term": "Thumbnail"
+ },
+ {
+  "query": "Put a thin line between the two groups of controls",
+  "term": "Divider"
+ },
+ {
+  "query": "Make the little grips at the ends of selected text easier to drag",
+  "term": "Selection handle"
+ },
+ {
+  "query": "Put a link at the end that jumps to the top of the page",
+  "term": "Back-to-top link"
+ },
+ {
+  "query": "Can visitors see the sign up button before they scroll?",
+  "term": "Page fold"
+ },
+ {
+  "query": "Where do people arrive after clicking our ad?",
+  "term": "Landing page"
+ },
+ {
+  "query": "How do we find out what the people using this actually need?",
+  "term": "User research"
+ },
+ {
+  "query": "Talk to people one on one about the last time they used a service like this",
+  "term": "User interview"
+ },
+ {
+  "query": "Watch staff use their usual tools at work and ask why they do things that way",
+  "term": "Contextual inquiry"
+ },
+ {
+  "query": "Make a profile of a typical customer based on what people actually told us",
+  "term": "Persona"
+ },
+ {
+  "query": "Group notes from our interviews by common themes",
+  "term": "Affinity mapping"
+ },
+ {
+  "query": "Show what's happening behind the scenes at each step the customer takes",
+  "term": "Service blueprint"
+ },
+ {
+  "query": "What percentage of people who start the form finish it?",
+  "term": "Completion rate"
+ },
+ {
+  "query": "Measure how long it takes people to finish the checkout",
+  "term": "Time on task"
+ },
+ {
+  "query": "At what step do visitors leave the checkout?",
+  "term": "Funnel analysis"
+ },
+ {
+  "query": "Map the screens someone goes through to sign up",
+  "term": "User flow"
+ },
+ {
+  "query": "Have an expert compare these screens with established usability principles",
+  "term": "Heuristic evaluation"
+ },
+ {
+  "query": "What do people expect will happen when they close the window?",
+  "term": "Mental model"
+ },
+ {
+  "query": "Draw what the finished screen will look like without making it clickable",
+  "term": "Mockup"
+ },
+ {
+  "query": "Give me a sign that my click worked",
+  "term": "Feedback"
+ },
+ {
+  "query": "Point at the new feature with a short tip the first time I see it",
+  "term": "Coach mark"
+ },
+ {
+  "query": "Warn me before leaving if I changed something and haven't saved",
+  "term": "Dirty state"
+ },
+ {
+  "query": "Bring back the change I just undid",
+  "term": "Redo"
+ },
+ {
+  "query": "Which option is already selected when the form opens?",
+  "term": "Default choice"
+ },
+ {
+  "query": "Don't trick people into signing up for something they don't want",
+  "term": "Deceptive pattern"
+ },
+ {
+  "query": "Show recent choices so I don't have to remember what I typed last time",
+  "term": "Recognition over recall"
+ },
+ {
+  "query": "Reload this list when I pull down from the top",
+  "term": "Pull-to-refresh"
+ },
+ {
+  "query": "Stop on the nearest card when I finish scrolling",
+  "term": "Scroll snapping"
+ },
+ {
+  "query": "Let me slide my finger across an item to reveal its actions",
+  "term": "Swipe"
+ },
+ {
+  "query": "Build the color by mixing red green and blue light",
+  "term": "RGB"
+ },
+ {
+  "query": "Which four inks are used for a full color print?",
+  "term": "CMYK"
+ },
+ {
+  "query": "Which system tells us what these color numbers actually mean?",
+  "term": "Color space"
+ },
+ {
+  "query": "What is the usual color space for web images and hex colors?",
+  "term": "sRGB"
+ },
+ {
+  "query": "Why can't the printer reproduce all the colors I see on screen?",
+  "term": "Color gamut"
+ },
+ {
+  "query": "How do I tell another app how to interpret the colors in this file?",
+  "term": "Color profile"
+ },
+ {
+  "query": "Preview on screen how the colors will look when printed on this paper",
+  "term": "Soft proofing"
+ },
+ {
+  "query": "Extend the background past the cut so I don't get a white edge",
+  "term": "Print bleed"
+ },
+ {
+  "query": "Add little lines to show the printer where to cut",
+  "term": "Crop marks"
+ },
+ {
+  "query": "Put the desktop and phone designs on separate canvases in the same file",
+  "term": "Artboard"
+ },
+ {
+  "query": "Hide part of this photo with a brush without erasing it",
+  "term": "Layer mask"
+ },
+ {
+  "query": "Fit the photo inside the shape of a circle",
+  "term": "Clipping mask"
+ },
+ {
+  "query": "Change how the colors on this layer mix with the layer below",
+  "term": "Blend mode"
+ },
+ {
+  "query": "Add or remove pixels when I resize the picture",
+  "term": "Image resampling"
+ },
+ {
+  "query": "Make a recognizable symbol for the brand",
+  "term": "Logo"
+ },
+ {
+  "query": "Use just the company name in distinctive lettering as the logo",
+  "term": "Wordmark"
+ },
+ {
+  "query": "Keep the symbol and company name together in fixed proportions",
+  "term": "Logo lockup"
+ },
+ {
+  "query": "Keep other graphics away from the logo on all sides",
+  "term": "Clear space"
+ },
+ {
+  "query": "What kind of artwork can I enlarge without getting blurry edges?",
+  "term": "Vector graphic"
+ },
+ {
+  "query": "What do you call a picture made up of a grid of pixels?",
+  "term": "Raster image"
+ },
+ {
+  "query": "Cut away the edges of a photo to change the framing",
+  "term": "Cropping"
+ },
+ {
+  "query": "Change the thickness of the outline around a shape",
+  "term": "Stroke"
+ },
+ {
+  "query": "Change the color inside this shape and leave its outline alone",
+  "term": "Fill"
+ },
+ {
+  "query": "The page feels too heavy on the left",
+  "term": "Visual balance"
+ },
+ {
+  "query": "Can all of our gaps use the same small set of sizes?",
+  "term": "Spacing scale"
+ },
+ {
+  "query": "Which color should I use to make a few important controls pop?",
+  "term": "Accent color"
+ },
+ {
+  "query": "Mix some white into this color to make it paler",
+  "term": "Tint"
+ },
+ {
+  "query": "Where do we document how our logo and brand colors should be used?",
+  "term": "Style guide"
+ },
+ {
+  "query": "Make related controls feel like a group by putting them closer together",
+  "term": "Proximity"
+ },
+ {
+  "query": "Give the app a dark background with light text",
+  "term": "Dark mode"
+ },
+ {
+  "query": "Make text on different columns sit on the same horizontal lines",
+  "term": "Baseline grid"
+ },
+ {
+  "query": "Leave the first line flush left and push the other lines in",
+  "term": "Hanging indent"
+ },
+ {
+  "query": "Let the quote marks hang outside the margin so the letters line up",
+  "term": "Hanging punctuation"
+ },
+ {
+  "query": "Make the first letter of the chapter several lines tall",
+  "term": "Drop cap"
+ },
+ {
+  "query": "Set lowercase letters as shorter capitals",
+  "term": "Small caps"
+ },
+ {
+  "query": "Adjust the design of the letters for tiny text versus large headlines",
+  "term": "Optical sizing"
+ },
+ {
+  "query": "Make both lines of this heading about the same length",
+  "term": "Balanced wrapping"
+ },
+ {
+  "query": "Keep the number and its unit together on the same line",
+  "term": "Nonbreaking space"
+ },
+ {
+  "query": "Lay out the characters from top to bottom in columns",
+  "term": "Vertical text"
+ },
+ {
+  "query": "Change the spacing and alignment of every paragraph using one saved format",
+  "term": "Paragraph style"
+ },
+ {
+  "query": "Apply a reusable text format to just a few words inside a paragraph",
+  "term": "Character style"
+ },
+ {
+  "query": "What do you call the shape a font draws for a character?",
+  "term": "Glyph"
+ },
+ {
+  "query": "Make the lines touch both margins by adjusting the spaces",
+  "term": "Justification"
+ },
+ {
+  "query": "Line up the left side of the paragraph but leave the right edge uneven",
+  "term": "Ragged right"
+ },
+ {
+  "query": "Add more space between the words without changing the gaps between letters",
+  "term": "Word spacing"
+ },
+ {
+  "query": "Move the next word onto another line if it won't fit",
+  "term": "Word wrap"
+ },
+ {
+  "query": "Break long words at syllables with a dash at the end of the line",
+  "term": "Hyphenation"
+ },
+ {
+  "query": "Don't leave the last line of a paragraph alone at the top of the next page",
+  "term": "Widow"
+ },
+ {
+  "query": "Keep the first line of a paragraph from sitting alone at the bottom of the page",
+  "term": "Orphan"
+ },
+ {
+  "query": "Can one font file contain a whole range of weights?",
+  "term": "Variable font"
+ },
+ {
+  "query": "Make the paragraph read from right to left",
+  "term": "Text direction"
+ },
+ {
+  "query": "Keep phone numbers in the right order when Arabic and English appear together",
+  "term": "Bidirectional text"
+ },
+ {
+  "query": "Pick a consistent set of text sizes for headings and paragraphs",
+  "term": "Type scale"
+ },
+ {
+  "query": "Change the font for the main paragraphs but leave titles alone",
+  "term": "Body text"
+ },
+ {
+  "query": "Can you make long passages more comfortable to read?",
+  "term": "Readability"
+ },
+ {
+  "query": "Frame the presenter from the waist up",
+  "term": "Medium shot"
+ },
+ {
+  "query": "Keep both speakers visible together in the same frame",
+  "term": "Two-shot"
+ },
+ {
+  "query": "Put the camera above the character looking down so they seem small",
+  "term": "High-angle shot"
+ },
+ {
+  "query": "Shoot from below looking up to make the person look imposing",
+  "term": "Low-angle shot"
+ },
+ {
+  "query": "Show this scene through the character's own eyes",
+  "term": "POV shot"
+ },
+ {
+  "query": "Cut in briefly to show the message on her phone",
+  "term": "Insert shot"
+ },
+ {
+  "query": "While the speaker talks, cut to the audience for a moment and then come back",
+  "term": "Cutaway"
+ },
+ {
+  "query": "Move the camera closer while zooming out so the subject stays the same size and the background stretches",
+  "term": "Dolly zoom"
+ },
+ {
+  "query": "How do I stop the two speakers from switching sides when I cut between cameras?",
+  "term": "180-degree rule"
+ },
+ {
+  "query": "Show her looking off screen and then cut to what she's looking at",
+  "term": "Eyeline match"
+ },
+ {
+  "query": "Switch camera angles halfway through opening the door and keep the motion continuous",
+  "term": "Match on action"
+ },
+ {
+  "query": "Make all the shots feel like one uninterrupted sequence of events",
+  "term": "Continuity editing"
+ },
+ {
+  "query": "Cut out little bits of the same shot so time skips forward visibly",
+  "term": "Jump cut"
+ },
+ {
+  "query": "Alternate between two things happening at the same time in different places",
+  "term": "Crosscutting"
+ },
+ {
+  "query": "Hold the last image still for two seconds before the video continues",
+  "term": "Freeze frame"
+ },
+ {
+  "query": "Gradually slow the clip down and speed it back up around the jump",
+  "term": "Speed ramp"
+ },
+ {
+  "query": "Replace the green background behind the presenter with another video",
+  "term": "Chroma key"
+ },
+ {
+  "query": "Keep a blur over a person's face as they move through the video",
+  "term": "Mask tracking"
+ },
+ {
+  "query": "Fix the color cast and make the shots from both cameras match",
+  "term": "Color correction"
+ },
+ {
+  "query": "What does the number in millimeters on my lens control?",
+  "term": "Focal length"
+ },
+ {
+  "query": "How wide should I open the lens to blur the background?",
+  "term": "Aperture"
+ },
+ {
+  "query": "How long is each frame exposed to light?",
+  "term": "Shutter speed"
+ },
+ {
+  "query": "Keep the lens wide open in bright sunlight without overexposing the picture",
+  "term": "ND filter"
+ },
+ {
+  "query": "Why does raising the ISO make dark video look noisier?",
+  "term": "Camera ISO"
+ },
+ {
+  "query": "Don't let a floating banner cover the link I tabbed to",
+  "term": "Focus not obscured"
+ },
+ {
+  "query": "The checkout keeps asking me for details I've already typed",
+  "term": "Redundant entry"
+ },
+ {
+  "query": "I can't drag these rows on my phone so give me up and down arrows",
+  "term": "Drag alternative"
+ },
+ {
+  "query": "The icons almost disappear against that background",
+  "term": "Non-text contrast"
+ },
+ {
+  "query": "Why can't I activate this button by saying its label?",
+  "term": "Label in name"
+ },
+ {
+  "query": "Put support in a predictable place across the site",
+  "term": "Consistent help"
+ },
+ {
+  "query": "Show which steps are done and which ones I still need to do",
+  "term": "Task list"
+ },
+ {
+  "query": "Show a receipt once the application goes through",
+  "term": "Confirmation page"
+ },
+ {
+  "query": "Put a percent sign to the right of what I type",
+  "term": "Input suffix"
+ },
+ {
+  "query": "Give me separate boxes for day month and year",
+  "term": "Date input"
+ },
+ {
+  "query": "I want to come back to this unfinished application later",
+  "term": "Save and resume"
+ },
+ {
+  "query": "Map what our staff do behind the scenes when someone makes a booking",
+  "term": "Service blueprint"
+ },
+ {
+  "query": "Sort the sticky notes from our research into groups",
+  "term": "Affinity mapping"
+ },
+ {
+  "query": "Out of everyone who began checkout, what fraction made it to the end?",
+  "term": "Completion rate"
+ },
+ {
+  "query": "How much time do users spend completing a booking?",
+  "term": "Time on task"
+ },
+ {
+  "query": "Describe a typical user and what they want, based on interviews",
+  "term": "Persona"
+ },
+ {
+  "query": "Carry the image past the trim line so the cut won't leave a white strip",
+  "term": "Print bleed"
+ },
+ {
+  "query": "How do I simulate my printer's output on my monitor?",
+  "term": "Soft proofing"
+ },
+ {
+  "query": "These colors look vivid on the display but my printer can't make them",
+  "term": "Color gamut"
+ },
+ {
+  "query": "Put my picture inside an oval and let me move it around",
+  "term": "Clipping mask"
+ },
+ {
+  "query": "Paint away some of the background and bring it back later",
+  "term": "Layer mask"
+ },
+ {
+  "query": "Set the spacing and proportions of our logo and company name",
+  "term": "Logo lockup"
+ },
+ {
+  "query": "Don't split a measurement like 20 kg over two lines",
+  "term": "Nonbreaking space"
+ },
+ {
+  "query": "Start each paragraph with a huge capital letter",
+  "term": "Drop cap"
+ },
+ {
+  "query": "Show the lowercase text in smaller capital letters",
+  "term": "Small caps"
+ },
+ {
+  "query": "Indent everything except the first line of the citation",
+  "term": "Hanging indent"
+ },
+ {
+  "query": "Make the two lines of the headline equally long",
+  "term": "Balanced wrapping"
+ },
+ {
+  "query": "Make the lines of type in both columns line up horizontally",
+  "term": "Baseline grid"
+ },
+ {
+  "query": "Show them from the belt up so I can see their hands",
+  "term": "Medium shot"
+ },
+ {
+  "query": "Frame the two people talking side by side",
+  "term": "Two-shot"
+ },
+ {
+  "query": "Keep the actor the same size but make the background rush toward us",
+  "term": "Dolly zoom"
+ },
+ {
+  "query": "She looks to the right, then we see what she was looking at",
+  "term": "Eyeline match"
+ },
+ {
+  "query": "Cut to another view halfway through a movement without a visible break",
+  "term": "Match on action"
+ },
+ {
+  "query": "Go smoothly from fast to slow then back to normal speed in one clip",
+  "term": "Speed ramp"
+ },
+ {
+  "query": "How can I put my own picture behind a person filmed in front of green?",
+  "term": "Chroma key"
+ },
+ {
+  "query": "What setting changes the size of the opening in the lens?",
+  "term": "Aperture"
+ },
+ {
+  "query": "Tapping Tab scrolls the next input under the fixed menu and I can't see it",
+  "term": "Focus not obscured"
+ },
+ {
+  "query": "Can I leave the application halfway through and continue where I left off?",
+  "term": "Save and resume"
+ },
+ {
+  "query": "I want the unit after the amount on the form",
+  "term": "Input suffix"
+ },
+ {
+  "query": "Show where customers drop out during the purchase",
+  "term": "Funnel analysis"
+ }
+]
