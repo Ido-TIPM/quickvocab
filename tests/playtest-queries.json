@@ -1,0 +1,754 @@
+[
+  {
+    "query": "can you film yourself actually playing and send me the video with sound",
+    "term": "Gameplay capture"
+  },
+  {
+    "query": "show one whole attempt from the character picker up to beating the first boss",
+    "term": "Playthrough"
+  },
+  {
+    "query": "play it straight through and let me see every choice you make",
+    "term": "Playthrough"
+  },
+  {
+    "query": "end the video right after you defeat the first boss",
+    "term": "Boss encounter"
+  },
+  {
+    "query": "leave the menus and loading screens in the video, no cuts",
+    "term": "Uncut footage"
+  },
+  {
+    "query": "record the whole run in one take without skipping anything",
+    "term": "Uncut footage"
+  },
+  {
+    "query": "start me on a clean slot with nothing unlocked yet",
+    "term": "Fresh save"
+  },
+  {
+    "query": "show me you can finish the whole thing without dying once",
+    "term": "No-death run"
+  },
+  {
+    "query": "can you beat it without getting hit even once",
+    "term": "No-hit run"
+  },
+  {
+    "query": "do we get anything extra the first time we beat this boss",
+    "term": "First clear"
+  },
+  {
+    "query": "let me try the boss again right away after a loss",
+    "term": "Encounter retry"
+  },
+  {
+    "query": "show the controller buttons you press on top of the video",
+    "term": "Input overlay"
+  },
+  {
+    "query": "I forgot to record, can I still save the last 30 seconds",
+    "term": "Replay buffer"
+  },
+  {
+    "query": "send the short bit of footage where the shield breaks",
+    "term": "Video clip"
+  },
+  {
+    "query": "stitch the best moments together into one short video",
+    "term": "Highlight reel"
+  },
+  {
+    "query": "let me jump straight to each boss kill in the recording",
+    "term": "Timeline marker"
+  },
+  {
+    "query": "tell me the exact minute second and frame where that happens",
+    "term": "Timecode"
+  },
+  {
+    "query": "grab a still picture of the upgrade screen",
+    "term": "Screenshot"
+  },
+  {
+    "query": "only show the game window in the recording even if I switch apps",
+    "term": "Window capture"
+  },
+  {
+    "query": "I need to film the whole monitor including every open window",
+    "term": "Display capture"
+  },
+  {
+    "query": "record only the game's sound, leave the rest of the computer out",
+    "term": "Application audio capture"
+  },
+  {
+    "query": "I want game audio only, no microphone or desktop sounds",
+    "term": "Application audio capture"
+  },
+  {
+    "query": "why can I hear my browser and notifications in the recording",
+    "term": "Desktop audio"
+  },
+  {
+    "query": "the recording picked up me talking in the room",
+    "term": "Microphone capture"
+  },
+  {
+    "query": "keep my voice and game sounds separate so I can edit each later",
+    "term": "Multitrack recording"
+  },
+  {
+    "query": "the movie has sound in the editor but my player picked the silent track",
+    "term": "Audio track"
+  },
+  {
+    "query": "let me hear the mic in my headphones while recording",
+    "term": "Audio monitoring"
+  },
+  {
+    "query": "the sound of the hit comes after the impact in the video",
+    "term": "Audio sync"
+  },
+  {
+    "query": "sound starts lined up and slowly gets further behind as the video plays",
+    "term": "Audio drift"
+  },
+  {
+    "query": "delay the sound by 80 milliseconds to match the picture",
+    "term": "Sync offset"
+  },
+  {
+    "query": "turn down the whole game's volume together at the final output",
+    "term": "Master bus"
+  },
+  {
+    "query": "record all the weapons together before the music gets added",
+    "term": "Audio bus"
+  },
+  {
+    "query": "can the audio be recorded at 48 kHz",
+    "term": "Sample rate"
+  },
+  {
+    "query": "give me the raw uncompressed sound samples",
+    "term": "PCM audio"
+  },
+  {
+    "query": "I only hear the recording on the left side of my headphones",
+    "term": "Audio channel"
+  },
+  {
+    "query": "the player opens the file but can't decode the picture",
+    "term": "Video codec"
+  },
+  {
+    "query": "which file format holds the picture sound and subtitles together",
+    "term": "Media container"
+  },
+  {
+    "query": "can we change the MKV into an MP4 without encoding it again",
+    "term": "Remuxing"
+  },
+  {
+    "query": "convert this video to a different codec so my phone can play it",
+    "term": "Transcoding"
+  },
+  {
+    "query": "how many megabits per second does the recording use",
+    "term": "Bitrate"
+  },
+  {
+    "query": "let the graphics card do the video compression",
+    "term": "Hardware encoding"
+  },
+  {
+    "query": "export exactly 60 equally spaced frames per second",
+    "term": "Constant frame rate"
+  },
+  {
+    "query": "this video changes how many frames it saves every second",
+    "term": "Variable frame rate"
+  },
+  {
+    "query": "save the video at 1080p even though I play at 4K",
+    "term": "Recording resolution"
+  },
+  {
+    "query": "make the file smaller but keep every original sample exact",
+    "term": "Lossless compression"
+  },
+  {
+    "query": "the game skips frames when a lot of enemies spawn",
+    "term": "Frame drop"
+  },
+  {
+    "query": "my hand hurts from hammering the same button so fast",
+    "term": "Button mashing"
+  },
+  {
+    "query": "can I just keep attack held down and swing over and over",
+    "term": "Hold to repeat"
+  },
+  {
+    "query": "press once to sprint then press again to stop sprinting",
+    "term": "Hold versus toggle"
+  },
+  {
+    "query": "what's that bit where an icon pops up and I have to press it fast",
+    "term": "QTE"
+  },
+  {
+    "query": "automatically pass the timed button sequences in cutscenes",
+    "term": "QTE skip"
+  },
+  {
+    "query": "let one tap open the gate rather than making me mash",
+    "term": "Single-press alternative"
+  },
+  {
+    "query": "can I hit these two buttons one after the other instead of together",
+    "term": "Sequential input"
+  },
+  {
+    "query": "the menu waits too long before the held arrow starts scrolling",
+    "term": "Repeat delay"
+  },
+  {
+    "query": "when I hold down the arrow the menu scrolls too fast",
+    "term": "Repeat rate"
+  },
+  {
+    "query": "shorten how long I need to keep the button pressed to confirm",
+    "term": "Hold duration"
+  },
+  {
+    "query": "give me longer to react when the button prompt appears",
+    "term": "Response window"
+  },
+  {
+    "query": "I need to change how long the timer gives me to choose",
+    "term": "Adjustable time limit"
+  },
+  {
+    "query": "can I solve the puzzle with the countdown turned off",
+    "term": "Untimed mode"
+  },
+  {
+    "query": "let me ask for another minute before my turn expires",
+    "term": "Time extension"
+  },
+  {
+    "query": "warn me before the menu kicks me out for taking too long",
+    "term": "Timeout warning"
+  },
+  {
+    "query": "leave the dialogue up until I press next",
+    "term": "Manual text advance"
+  },
+  {
+    "query": "freeze the action while I'm reading the inventory",
+    "term": "Pause"
+  },
+  {
+    "query": "stop the game automatically if I switch to a different window",
+    "term": "Auto-pause"
+  },
+  {
+    "query": "give me three seconds to get ready after I unpause",
+    "term": "Resume countdown"
+  },
+  {
+    "query": "slow down the whole fight so I have more time to react",
+    "term": "Time scale"
+  },
+  {
+    "query": "let me play using just my left hand",
+    "term": "One-handed controls"
+  },
+  {
+    "query": "cycle through the choices and let one button pick the highlighted one",
+    "term": "Switch access"
+  },
+  {
+    "query": "I can't press shift and another key at the same time",
+    "term": "Sticky Keys"
+  },
+  {
+    "query": "ignore keys I just brush while typing",
+    "term": "Slow Keys"
+  },
+  {
+    "query": "my fingers shake and the same key registers twice",
+    "term": "Bounce Keys"
+  },
+  {
+    "query": "after the last kill give us a minute to collect everything",
+    "term": "Loot window"
+  },
+  {
+    "query": "show whose name is on each drop and who can take it",
+    "term": "Loot ownership"
+  },
+  {
+    "query": "we should each see our own drops after the fight",
+    "term": "Personal loot"
+  },
+  {
+    "query": "when my friend grabs the potion it should disappear for me too",
+    "term": "Shared loot"
+  },
+  {
+    "query": "how does the party decide who gets which drops",
+    "term": "Loot allocation"
+  },
+  {
+    "query": "give me a few seconds to grab my drop before anyone else can",
+    "term": "Loot reservation"
+  },
+  {
+    "query": "let everyone roll dice to see who wins the sword",
+    "term": "Loot roll"
+  },
+  {
+    "query": "people who can use the weapon should get priority over people selling it",
+    "term": "Need before greed"
+  },
+  {
+    "query": "let the raid leader hand out the rewards",
+    "term": "Master looter"
+  },
+  {
+    "query": "give the next drop to the next player in turn",
+    "term": "Round-robin loot"
+  },
+  {
+    "query": "do I qualify for rewards if I joined halfway through the fight",
+    "term": "Loot eligibility"
+  },
+  {
+    "query": "why can't I get rewards from the same boss again this week",
+    "term": "Loot lockout"
+  },
+  {
+    "query": "hide common junk on the ground and only show rare drops",
+    "term": "Loot filter"
+  },
+  {
+    "query": "put nearby coins straight into my bag without pressing a button",
+    "term": "Auto-loot"
+  },
+  {
+    "query": "take everything in this chest with one click",
+    "term": "Loot all"
+  },
+  {
+    "query": "why can't I trade this sword once it's tied to me",
+    "term": "Item binding"
+  },
+  {
+    "query": "tell me if grabbing a drop will stop me giving it to my friend",
+    "term": "Bind on pickup"
+  },
+  {
+    "query": "I should still be able to sell the armor to another player until I wear it",
+    "term": "Bind on equip"
+  },
+  {
+    "query": "let my other characters use this ring but nobody else's account",
+    "term": "Account-bound item"
+  },
+  {
+    "query": "track the wear on each copy of the same sword separately",
+    "term": "Item instance"
+  },
+  {
+    "query": "let both characters get to the same storage chest",
+    "term": "Shared stash"
+  },
+  {
+    "query": "let me swap gear with a teammate and both confirm the deal",
+    "term": "Player trading"
+  },
+  {
+    "query": "divide the gold equally between all party members",
+    "term": "Currency split"
+  },
+  {
+    "query": "we should take turns picking one prize each from the same pile",
+    "term": "Loot draft"
+  },
+  {
+    "query": "my buddy wants to join halfway through the run",
+    "term": "Drop-in co-op"
+  },
+  {
+    "query": "let player two leave without ending my run",
+    "term": "Drop-out co-op"
+  },
+  {
+    "query": "let us play together over the internet from different homes",
+    "term": "Online co-op"
+  },
+  {
+    "query": "who in our group gets to pick the next mission",
+    "term": "Party leader"
+  },
+  {
+    "query": "send a friend a request to join our group",
+    "term": "Party invite"
+  },
+  {
+    "query": "let my friends type a short room code to join",
+    "term": "Join code"
+  },
+  {
+    "query": "let only invited friends into our lobby",
+    "term": "Session privacy"
+  },
+  {
+    "query": "wait until the whole party says they're ready",
+    "term": "Ready check"
+  },
+  {
+    "query": "clear my ready flag when I change characters",
+    "term": "Ready state"
+  },
+  {
+    "query": "someone who connects after the match starts needs the current map and scores",
+    "term": "Late join synchronization"
+  },
+  {
+    "query": "if the person running the lobby leaves, make someone else the host",
+    "term": "Host migration"
+  },
+  {
+    "query": "put me back into the same match after my internet cuts out",
+    "term": "Rejoin"
+  },
+  {
+    "query": "keep my spot open for a minute if my connection drops",
+    "term": "Reconnect grace period"
+  },
+  {
+    "query": "have a bot play my character while I reconnect",
+    "term": "AI takeover"
+  },
+  {
+    "query": "keep each player's score and team when their character respawns",
+    "term": "Player state"
+  },
+  {
+    "query": "show everyone whether the round is waiting, running or over",
+    "term": "Match state"
+  },
+  {
+    "query": "notify me when somebody joins or leaves the lobby",
+    "term": "Session events"
+  },
+  {
+    "query": "when I open a chest it needs to look open on both screens",
+    "term": "Network replication"
+  },
+  {
+    "query": "the two screens disagree, bring both players back into sync",
+    "term": "Resynchronization"
+  },
+  {
+    "query": "hand over control of the vehicle when the driver changes",
+    "term": "Network ownership"
+  },
+  {
+    "query": "let the whole team change maps without disconnecting",
+    "term": "Seamless travel"
+  },
+  {
+    "query": "if I finish a quest with a friend it should count for both of us",
+    "term": "Shared quest progress"
+  },
+  {
+    "query": "restart at the checkpoint only when the entire team is dead",
+    "term": "Party wipe"
+  },
+  {
+    "query": "bring me back into the match after I die",
+    "term": "Respawning"
+  },
+  {
+    "query": "can a teammate pick me up when I go down",
+    "term": "Revive"
+  },
+  {
+    "query": "show how much time my friend has left to revive me",
+    "term": "Bleedout timer"
+  },
+  {
+    "query": "add more enemies when a second player joins",
+    "term": "Co-op scaling"
+  },
+  {
+    "query": "keep the music and effects and all the voices from characters in the game",
+    "term": "Game audio"
+  },
+  {
+    "query": "the clip should leave out teammates talking to each other",
+    "term": "Voice chat"
+  },
+  {
+    "query": "send my voice to the team only when I'm holding the talk button",
+    "term": "Push-to-talk"
+  },
+  {
+    "query": "can I talk to my party without holding a button down",
+    "term": "Open mic"
+  },
+  {
+    "query": "make sure my microphone is off before the recording starts",
+    "term": "Microphone mute"
+  },
+  {
+    "query": "send chat to the headset but only music and effects to the recording",
+    "term": "Audio routing"
+  },
+  {
+    "query": "leave out the person talking over the gameplay so I can hear it",
+    "term": "Commentary track"
+  },
+  {
+    "query": "play the video at the original speed, don't rush through the menus",
+    "term": "Playback speed"
+  },
+  {
+    "query": "player two's gamepad is moving the wrong character",
+    "term": "Controller assignment"
+  },
+  {
+    "query": "Can I see a screen recording with the game sound on?",
+    "term": "Gameplay capture"
+  },
+  {
+    "query": "show the whole thing with no cuts and leave the shops in",
+    "term": "Uncut footage"
+  },
+  {
+    "query": "film just the game audio without my mic in the background",
+    "term": "Application audio capture"
+  },
+  {
+    "query": "I don't want the browser or desktop noises on this, just the game",
+    "term": "Application audio capture"
+  },
+  {
+    "query": "could you play from the title screen through the first boss and show me all of it",
+    "term": "Playthrough"
+  },
+  {
+    "query": "do a continuous recording and stop when the first boss goes down",
+    "term": "Uncut footage"
+  },
+  {
+    "query": "once you kill the first boss you can stop",
+    "term": "Boss encounter"
+  },
+  {
+    "query": "can you record yourself playing a fresh run with the sound on",
+    "term": "Gameplay capture"
+  },
+  {
+    "query": "keeping the attack button down should make me swing again whenever I'm ready",
+    "term": "Hold to repeat"
+  },
+  {
+    "query": "replace all that tapping with a single press please",
+    "term": "Single-press alternative"
+  },
+  {
+    "query": "I can't mash the same button that fast",
+    "term": "Button mashing"
+  },
+  {
+    "query": "make it so I tap to run and tap to stop running",
+    "term": "Hold versus toggle"
+  },
+  {
+    "query": "the prompt goes by too fast, I need a couple more seconds to press it",
+    "term": "Response window"
+  },
+  {
+    "query": "let me turn the timer off completely for the puzzles",
+    "term": "Untimed mode"
+  },
+  {
+    "query": "please stop moving on to the next line while I'm still reading the dialogue",
+    "term": "Manual text advance"
+  },
+  {
+    "query": "how do I tell which loot belongs to me",
+    "term": "Loot ownership"
+  },
+  {
+    "query": "everyone gets their own drop when the monster dies",
+    "term": "Personal loot"
+  },
+  {
+    "query": "make everyone fight over a single set of drops",
+    "term": "Shared loot"
+  },
+  {
+    "query": "nobody else should be able to pick this item up for the first ten seconds",
+    "term": "Loot reservation"
+  },
+  {
+    "query": "when I choose an item take it away from the other players so nobody can pick it twice",
+    "term": "Loot draft"
+  },
+  {
+    "query": "don't move to the next room until everyone is ready",
+    "term": "Ready check"
+  },
+  {
+    "query": "my friend should be able to quit while I carry on alone",
+    "term": "Drop-out co-op"
+  },
+  {
+    "query": "if our host disconnects pass hosting over to someone else",
+    "term": "Host migration"
+  },
+  {
+    "query": "if I lose my internet let me join back without losing my progress",
+    "term": "Rejoin"
+  },
+  {
+    "query": "will we both get credit if my partner completes the objective",
+    "term": "Shared quest progress"
+  },
+  {
+    "query": "if one player opens that door every player should see it open",
+    "term": "Network replication"
+  },
+  {
+    "query": "after dying I want to be brought back at the checkpoint",
+    "term": "Respawning"
+  },
+  {
+    "query": "can I get extra time before the countdown ends",
+    "term": "Time extension"
+  },
+  {
+    "query": "Could you give me the unedited video of the whole thing including all the choices?",
+    "term": "Uncut footage"
+  },
+  {
+    "query": "I'd like to see one full run from picking a character to the first boss.",
+    "term": "Playthrough"
+  },
+  {
+    "query": "Keep going until you beat the first boss, then end the video.",
+    "term": "Boss encounter"
+  },
+  {
+    "query": "All I want to hear is the game sound only.",
+    "term": "Application audio capture"
+  },
+  {
+    "query": "Please mute my mic before you start recording.",
+    "term": "Microphone mute"
+  },
+  {
+    "query": "Can I see the buttons you're pressing on the controller while playing?",
+    "term": "Input overlay"
+  },
+  {
+    "query": "Is it possible to save the last 20 seconds after the fight ends?",
+    "term": "Replay buffer"
+  },
+  {
+    "query": "Can I get my microphone and game audio on separate tracks?",
+    "term": "Multitrack recording"
+  },
+  {
+    "query": "The voices get further behind the video the longer it plays.",
+    "term": "Audio drift"
+  },
+  {
+    "query": "Holding down attack should keep attacking until I release it.",
+    "term": "Hold to repeat"
+  },
+  {
+    "query": "Don't make me hammer the same button over and over.",
+    "term": "Button mashing"
+  },
+  {
+    "query": "Give me a way to skip timed prompts in the story scenes.",
+    "term": "QTE skip"
+  },
+  {
+    "query": "Could that be one tap instead of mashing the whole time?",
+    "term": "Single-press alternative"
+  },
+  {
+    "query": "The list flies by when I keep the arrow key held down.",
+    "term": "Repeat rate"
+  },
+  {
+    "query": "Can I play this part with no timer at all?",
+    "term": "Untimed mode"
+  },
+  {
+    "query": "Please let me read at my own pace before the next dialogue line.",
+    "term": "Manual text advance"
+  },
+  {
+    "query": "Whose drop is this and am I allowed to grab it?",
+    "term": "Loot ownership"
+  },
+  {
+    "query": "When we win, everyone should have their own drop.",
+    "term": "Personal loot"
+  },
+  {
+    "query": "Hold this loot for me for ten seconds before anyone else can take it.",
+    "term": "Loot reservation"
+  },
+  {
+    "query": "Let me take all the rewards from this chest in one go.",
+    "term": "Loot all"
+  },
+  {
+    "query": "Each person should take turns picking a single reward.",
+    "term": "Loot draft"
+  },
+  {
+    "query": "Let everyone in the party get quest credit for doing this together.",
+    "term": "Shared quest progress"
+  },
+  {
+    "query": "If the host leaves, let somebody else run the match.",
+    "term": "Host migration"
+  },
+  {
+    "query": "Can a friend join halfway through our fight?",
+    "term": "Drop-in co-op"
+  },
+  {
+    "query": "I got disconnected, how do I get back into the match I was in?",
+    "term": "Rejoin"
+  },
+  {
+    "query": "We should fail the encounter when everyone dies.",
+    "term": "Party wipe"
+  },
+  {
+    "query": "Raise the challenge as more players join my group.",
+    "term": "Co-op scaling"
+  },
+  {
+    "query": "Why is my gamepad moving the other player's character?",
+    "term": "Controller assignment"
+  },
+  {
+    "query": "Can you turn off the microphone while making the video?",
+    "term": "Microphone mute"
+  }
+]

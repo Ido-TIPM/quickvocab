@@ -1164,7 +1164,10 @@
   "aka": [
    "hold to attack",
    "button spam",
-   "autofire"
+   "autofire",
+   "keep attack held down",
+   "swing repeatedly",
+   "hold instead of tapping"
   ],
   "area": "gaming",
   "what": "Holding a button repeats an action as it becomes available.",
@@ -1403,7 +1406,10 @@
    "loot timer",
    "scavenge timer",
    "time to pick up drops",
-   "looting phase"
+   "looting phase",
+   "after the last kill",
+   "time to collect loot",
+   "post fight looting"
   ],
   "area": "gaming",
   "what": "Time after a fight when players can move and gather drops.",
@@ -1427,7 +1433,9 @@
    "boss rewards",
    "unique boss loot",
    "choose one reward",
-   "one reward per player"
+   "one reward per player",
+   "take turns picking",
+   "one prize each"
   ],
   "area": "gaming",
   "what": "Players take turns or choose from one shared reward pool.",
@@ -2165,7 +2173,10 @@
   "term": "Personal loot",
   "aka": [
    "instanced loot",
-   "individual drops"
+   "individual drops",
+   "my own drops",
+   "their own drop",
+   "separate rewards for each player"
   ],
   "area": "gaming",
   "what": "A reward assigned separately to one player in a group.",
@@ -2175,7 +2186,10 @@
   "term": "Shared loot",
   "aka": [
    "shared drops",
-   "free for all loot"
+   "free for all loot",
+   "one drop for everyone",
+   "a single set of drops",
+   "first player to grab it"
   ],
   "area": "gaming",
   "what": "Items available to the group that disappear for everyone once claimed.",
@@ -2415,7 +2429,10 @@
   "aka": [
    "toggle option",
    "toggle aim",
-   "toggle sprint"
+   "toggle sprint",
+   "press once to start",
+   "tap again to stop",
+   "toggle sprinting"
   ],
   "area": "gaming",
   "what": "A choice between holding a control and tapping to switch an action on or off.",
@@ -4234,7 +4251,9 @@
   "aka": [
    "game speed",
    "slow motion",
-   "time dilation"
+   "time dilation",
+   "slow down the fight",
+   "slow down the whole game"
   ],
   "area": "gaming",
   "what": "How fast game time passes relative to real time.",
@@ -6910,7 +6929,10 @@
   "aka": [
    "mixer group",
    "submix",
-   "sound bus"
+   "sound bus",
+   "audio submix",
+   "group sounds together",
+   "separate music and weapon sounds"
   ],
   "area": "gaming",
   "what": "A shared audio path for adjusting a group of sounds together.",
@@ -7738,7 +7760,10 @@
   "term": "QTE",
   "aka": [
    "quick time event",
-   "timed button prompt"
+   "timed button prompt",
+   "press it fast",
+   "button icon pops up",
+   "timed button sequence"
   ],
   "area": "gaming",
   "what": "A short sequence where the player must respond to an on-screen prompt in time.",
@@ -7748,7 +7773,10 @@
   "term": "Button mashing",
   "aka": [
    "repeated presses",
-   "rapid tapping"
+   "rapid tapping",
+   "mash the button",
+   "hammering the same button",
+   "tap as fast as possible"
   ],
   "area": "gaming",
   "what": "Pressing a button rapidly and repeatedly to complete an action.",
@@ -7910,7 +7938,9 @@
   "term": "Drop-in co-op",
   "aka": [
    "drop in drop out",
-   "join in progress"
+   "join in progress",
+   "join halfway through",
+   "join a running game"
   ],
   "area": "gaming",
   "what": "A teammate can join an ongoing session without restarting it.",
@@ -7970,7 +8000,11 @@
   "term": "Ready check",
   "aka": [
    "ready up",
-   "confirm ready"
+   "confirm ready",
+   "party ready check",
+   "wait for everyone",
+   "everyone is ready",
+   "whole party ready"
   ],
   "area": "gaming",
   "what": "A check that everyone is prepared before starting a group activity.",
@@ -8020,7 +8054,11 @@
   "term": "Host migration",
   "aka": [
    "host transfer",
-   "host quits"
+   "host quits",
+   "switch hosts",
+   "host leaves",
+   "host disconnects",
+   "pass hosting to someone else"
   ],
   "area": "gaming",
   "what": "Moving responsibility for a session to another machine when the host leaves.",
@@ -8070,7 +8108,9 @@
   "term": "Network ownership",
   "aka": [
    "object ownership",
-   "owning client"
+   "owning client",
+   "ownership transfer",
+   "who controls the vehicle"
   ],
   "area": "gaming",
   "what": "The relationship that gives a particular player control or permissions over a network object.",
@@ -8080,7 +8120,11 @@
   "term": "Network replication",
   "aka": [
    "state replication",
-   "replicated variables"
+   "replicated variables",
+   "state synchronization",
+   "keep both screens updated",
+   "sync chest and door states",
+   "every player sees the same door open"
   ],
   "area": "gaming",
   "what": "Keeping copies of game objects and their state updated across connected machines.",
@@ -8200,7 +8244,9 @@
   "term": "Rejoin",
   "aka": [
    "match reconnect",
-   "resume session"
+   "resume session",
+   "join back",
+   "get back into the match"
   ],
   "area": "gaming",
   "what": "Returning to the same active match after losing the connection.",
@@ -8462,7 +8508,9 @@
   "term": "Frame drop",
   "aka": [
    "dropped frames",
-   "FPS drop"
+   "FPS drop",
+   "skips frames",
+   "game missing frames"
   ],
   "area": "gaming",
   "what": "A fall below the intended frame rate or a missed display update.",
@@ -11559,7 +11607,10 @@
   "aka": [
    "switch control",
    "switch scanning",
-   "one switch"
+   "one switch",
+   "cycle through choices",
+   "one button scanning",
+   "pick the highlighted option"
   ],
   "area": "accessibility",
   "what": "Moving through controls and activating them with one or more switches.",
@@ -20526,7 +20577,11 @@
    "game capture",
    "gameplay recording",
    "record gameplay",
-   "gameplay footage"
+   "gameplay footage",
+   "film yourself playing",
+   "video with sound",
+   "record a run",
+   "screen recording of gameplay"
   ],
   "area": "gaming",
   "what": "Recording the picture and audio produced while someone plays a game.",
@@ -20537,7 +20592,10 @@
   "aka": [
    "full run",
    "complete run",
-   "uninterrupted gameplay"
+   "uninterrupted gameplay",
+   "play it straight through",
+   "whole attempt",
+   "start to finish"
   ],
   "area": "gaming",
   "what": "Playing through a game or a defined stretch of it in sequence.",
@@ -20767,5 +20825,1192 @@
   "area": "gaming",
   "what": "A record of combat events that can explain damage, healing and status changes.",
   "say": "Show the last few hits in the combat log so I know how I died."
+ },
+ {
+  "term": "Fresh save",
+  "aka": [
+   "new save",
+   "clean save",
+   "empty save slot",
+   "start from scratch"
+  ],
+  "area": "gaming",
+  "what": "A new game file with no earlier progress or unlocks carried into the playthrough.",
+  "say": "Leave my old save untouched and check that the new slot starts clean with no items unlocked."
+ },
+ {
+  "term": "No-death run",
+  "aka": [
+   "deathless run",
+   "without dying",
+   "zero deaths"
+  ],
+  "area": "gaming",
+  "what": "An attempt to complete a game or section without the character dying.",
+  "say": "Show a full run with zero deaths and keep the ending stats visible."
+ },
+ {
+  "term": "No-hit run",
+  "aka": [
+   "hitless run",
+   "without getting hit",
+   "no hits taken"
+  ],
+  "area": "gaming",
+  "what": "An attempt to finish a section while avoiding every hit that counts under the challenge rules.",
+  "say": "Count blocked attacks separately and show whether I took a hit during the fight."
+ },
+ {
+  "term": "First clear",
+  "aka": [
+   "first completion",
+   "first victory",
+   "first clear bonus"
+  ],
+  "area": "gaming",
+  "what": "The first time a player or group finishes a challenge, sometimes unlocking a one-time reward.",
+  "say": "Give the bonus only the first time we beat the boss and mark it claimed."
+ },
+ {
+  "term": "Encounter retry",
+  "aka": [
+   "retry fight",
+   "try the fight again",
+   "restart boss",
+   "boss retry"
+  ],
+  "area": "gaming",
+  "what": "Starting another attempt at the same fight after a loss.",
+  "say": "Let me try the boss again from the entrance without replaying the walk there."
+ },
+ {
+  "term": "Input overlay",
+  "aka": [
+   "controller overlay",
+   "button display",
+   "show button presses",
+   "keystroke overlay"
+  ],
+  "area": "gaming",
+  "what": "A live display of the controller buttons or keys someone is pressing while playing, often drawn over the video.",
+  "say": "Show the controller buttons as I press them and fade each one on release."
+ },
+ {
+  "term": "Uncut footage",
+  "aka": [
+   "unedited video",
+   "one take",
+   "no cuts",
+   "continuous recording",
+   "uninterrupted footage"
+  ],
+  "area": "media",
+  "what": "Video that keeps everything between the start and end of the recording in order, with no sections removed.",
+  "say": "Show one uninterrupted run through the first boss, including menus, choices and loading screens."
+ },
+ {
+  "term": "Replay buffer",
+  "aka": [
+   "instant replay buffer",
+   "last few seconds",
+   "background recording"
+  ],
+  "area": "media",
+  "what": "A rolling recording that lets you save a recent stretch of video after something happens.",
+  "say": "Let me save the last thirty seconds even if I forgot to start a recording."
+ },
+ {
+  "term": "Video clip",
+  "aka": [
+   "short video",
+   "gameplay clip",
+   "clip from a game"
+  ],
+  "area": "media",
+  "what": "A short section of recorded footage that can be saved or shared on its own.",
+  "say": "Send the bit where the shield breaks, including a few seconds on either side."
+ },
+ {
+  "term": "Highlight reel",
+  "aka": [
+   "highlights video",
+   "best moments",
+   "gameplay montage"
+  ],
+  "area": "media",
+  "what": "An edited sequence of selected moments from longer recordings.",
+  "say": "Combine the best moments from three games into a single video under a minute long."
+ },
+ {
+  "term": "Timeline marker",
+  "aka": [
+   "event marker",
+   "video bookmark",
+   "chapter marker"
+  ],
+  "area": "media",
+  "what": "A labeled point in a recording that lets viewers jump to an event.",
+  "say": "Mark each boss kill so I can find it on the timeline without scrubbing through the fight."
+ },
+ {
+  "term": "Timecode",
+  "aka": [
+   "frame timecode",
+   "video timestamp",
+   "hours minutes seconds frames"
+  ],
+  "area": "media",
+  "what": "A position in video expressed as hours, minutes, seconds and frames at a given frame rate.",
+  "say": "Show the exact timecode of the first frame where the weapon passes through the shield."
+ },
+ {
+  "term": "Screenshot",
+  "aka": [
+   "screen grab",
+   "capture a still",
+   "still picture"
+  ],
+  "area": "media",
+  "what": "A still image of the contents of a screen, window or selected region at one moment.",
+  "say": "Grab a picture of the upgrade screen with the selected item visible."
+ },
+ {
+  "term": "Window capture",
+  "aka": [
+   "record one window",
+   "specific window capture",
+   "single window recording"
+  ],
+  "area": "media",
+  "what": "Recording the picture from a selected app window while leaving other desktop windows out.",
+  "say": "Keep the recording on the game window when I switch apps."
+ },
+ {
+  "term": "Display capture",
+  "aka": [
+   "monitor capture",
+   "entire screen recording",
+   "whole desktop"
+  ],
+  "area": "media",
+  "what": "Recording everything visible on a selected monitor, including other apps and notifications.",
+  "say": "Film my whole screen so I can demonstrate dragging a file between windows."
+ },
+ {
+  "term": "Application audio capture",
+  "aka": [
+   "per app audio",
+   "game audio only",
+   "only game sound",
+   "isolated game audio",
+   "just the game audio",
+   "game sound only",
+   "game only audio"
+  ],
+  "area": "media",
+  "what": "Recording sound from a chosen application separately from the microphone and other desktop sounds.",
+  "say": "Record only the game sound and exclude audio from other apps."
+ },
+ {
+  "term": "Desktop audio",
+  "aka": [
+   "system audio",
+   "computer sounds",
+   "desktop sound"
+  ],
+  "area": "media",
+  "what": "The combined sound sent to a computer output, which can include multiple apps and notifications.",
+  "say": "I can hear browser notifications in the recording. Remove the desktop audio source."
+ },
+ {
+  "term": "Microphone capture",
+  "aka": [
+   "mic input",
+   "microphone recording",
+   "record my voice"
+  ],
+  "area": "media",
+  "what": "Sound recorded from a microphone, including your voice and nearby room noise.",
+  "say": "Mute the mic so the gameplay recording never picks up people talking in the room."
+ },
+ {
+  "term": "Multitrack recording",
+  "aka": [
+   "separate audio tracks",
+   "split audio tracks",
+   "separate mic and game",
+   "isolated tracks"
+  ],
+  "area": "media",
+  "what": "Recording sound sources onto independent tracks so each can be adjusted later.",
+  "say": "Record my voice and the game on separate tracks so I can mute or edit either one later."
+ },
+ {
+  "term": "Audio track",
+  "aka": [
+   "alternate audio",
+   "audio stream",
+   "sound in a video"
+  ],
+  "area": "media",
+  "what": "A selectable stream of sound stored alongside the picture in a video file.",
+  "say": "Set the game mix as the default track so a movie player never opens on silent commentary."
+ },
+ {
+  "term": "Audio monitoring",
+  "aka": [
+   "monitor my mic",
+   "hear myself",
+   "headphone monitoring"
+  ],
+  "area": "media",
+  "what": "Listening to a sound source while recording or mixing it.",
+  "say": "Play my mic in my headphones while I check the volume, keeping it off the recorded mix."
+ },
+ {
+  "term": "Audio sync",
+  "aka": [
+   "AV sync",
+   "sound out of sync",
+   "sound comes late",
+   "audio video synchronization"
+  ],
+  "area": "media",
+  "what": "How closely the sound in a recording lines up with the corresponding action in the picture.",
+  "say": "Make the hit sound land on the same video frame as the visible impact."
+ },
+ {
+  "term": "Audio drift",
+  "aka": [
+   "sync drift",
+   "sound drifts",
+   "gradually out of sync"
+  ],
+  "area": "media",
+  "what": "Sound gradually falls behind or moves ahead of the picture as a video plays.",
+  "say": "Check why voices start lined up but fall further behind the longer the clip runs."
+ },
+ {
+  "term": "Sync offset",
+  "aka": [
+   "audio offset",
+   "audio delay adjustment",
+   "shift the audio"
+  ],
+  "area": "media",
+  "what": "A fixed time shift applied to one stream to align it with another.",
+  "say": "Delay the sound by the measured number of milliseconds and check the start and end of the video."
+ },
+ {
+  "term": "Master bus",
+  "aka": [
+   "master mix",
+   "master submix",
+   "main audio output",
+   "master volume"
+  ],
+  "area": "media",
+  "what": "The final path where the sounds routed to the main output come together.",
+  "say": "Turn down the whole game with one master volume slider while preserving the music and effects balance."
+ },
+ {
+  "term": "Sample rate",
+  "aka": [
+   "audio sampling rate",
+   "samples per second",
+   "sampling frequency"
+  ],
+  "area": "media",
+  "what": "The number of samples recorded per second for each audio channel. At 48 kHz, that means 48,000 samples each second.",
+  "say": "Check whether the recorded audio is 48 kHz and preserve that rate on export."
+ },
+ {
+  "term": "PCM audio",
+  "aka": [
+   "pulse code modulation",
+   "uncompressed sound",
+   "raw audio samples"
+  ],
+  "area": "media",
+  "what": "Digital audio represented by numeric samples of a sound wave at regular intervals.",
+  "say": "Export the original mix as uncompressed linear PCM in a WAV file for editing."
+ },
+ {
+  "term": "Audio channel",
+  "aka": [
+   "left channel",
+   "right channel",
+   "left and right audio"
+  ],
+  "area": "media",
+  "what": "One signal in a sound format, such as the left or right side of a stereo track.",
+  "say": "Play the recording through headphones and identify the silent side using separate left and right tones."
+ },
+ {
+  "term": "Video codec",
+  "aka": [
+   "video compression format",
+   "video coding format"
+  ],
+  "area": "media",
+  "what": "A method for encoding and decoding a video stream, such as H.264 or AV1.",
+  "say": "Choose a codec the player can decode so the picture appears when the file opens."
+ },
+ {
+  "term": "Media container",
+  "aka": [
+   "video file format",
+   "container format",
+   "video wrapper"
+  ],
+  "area": "media",
+  "what": "A file structure such as MP4 or MKV that holds streams of video, audio, subtitles and related information.",
+  "say": "Use a file format that supports two sound tracks, a picture stream and selectable subtitles."
+ },
+ {
+  "term": "Remuxing",
+  "aka": [
+   "remux",
+   "rewrap video",
+   "change container",
+   "without reencoding"
+  ],
+  "area": "media",
+  "what": "Moving encoded streams into a compatible container without decoding and encoding them again.",
+  "say": "Remux the MKV to MP4 and confirm that the original audio and video streams survived."
+ },
+ {
+  "term": "Transcoding",
+  "aka": [
+   "reencode video",
+   "convert video codec",
+   "media conversion"
+  ],
+  "area": "media",
+  "what": "Decoding a media stream and encoding it again, often to change its format, size or quality.",
+  "say": "Convert this video to a codec my phone can play while copying the original audio track."
+ },
+ {
+  "term": "Bitrate",
+  "aka": [
+   "bits per second",
+   "video data rate",
+   "audio data rate",
+   "Mbps"
+  ],
+  "area": "media",
+  "what": "How much data a recording uses each second, often measured in kilobits or megabits per second.",
+  "say": "Compare the file sizes and detail in motion at two recording bitrates."
+ },
+ {
+  "term": "Hardware encoding",
+  "aka": [
+   "GPU encoding",
+   "hardware encoder",
+   "graphics card encoder"
+  ],
+  "area": "media",
+  "what": "Using dedicated hardware to compress media and reduce the encoding work done by the CPU.",
+  "say": "Let the graphics card handle video compression and compare game performance while recording."
+ },
+ {
+  "term": "Constant frame rate",
+  "aka": [
+   "CFR",
+   "fixed video frame rate",
+   "equally spaced frames"
+  ],
+  "area": "media",
+  "what": "A video timing mode that presents frames at equal intervals throughout the file.",
+  "say": "Export at exactly 60 frames per second and check their timestamps are evenly spaced."
+ },
+ {
+  "term": "Variable frame rate",
+  "aka": [
+   "VFR",
+   "variable FPS video",
+   "uneven frame intervals"
+  ],
+  "area": "media",
+  "what": "A video timing mode in which the time between successive frames can change.",
+  "say": "Check whether the recording saves fewer frames per second when the screen is still."
+ },
+ {
+  "term": "Recording resolution",
+  "aka": [
+   "capture resolution",
+   "output resolution",
+   "recording dimensions"
+  ],
+  "area": "media",
+  "what": "The width and height of the saved video in pixels.",
+  "say": "Save a 1080p video while I play at 4K and verify the export dimensions."
+ },
+ {
+  "term": "Lossless compression",
+  "aka": [
+   "lossless encoding",
+   "compress without losing quality"
+  ],
+  "area": "media",
+  "what": "Reducing the data required to store a signal while preserving the exact original values when decoded.",
+  "say": "Make the sound file smaller and check that decoding restores every original sample."
+ },
+ {
+  "term": "QTE skip",
+  "aka": [
+   "skip timed prompts",
+   "disable quick time events",
+   "auto complete QTEs"
+  ],
+  "area": "accessibility",
+  "what": "An option that bypasses a timed button sequence or completes it automatically.",
+  "say": "Allow players to automatically pass button sequences in cutscenes while keeping the scene playing."
+ },
+ {
+  "term": "Single-press alternative",
+  "aka": [
+   "one tap option",
+   "single button press",
+   "single press",
+   "tap instead of mashing"
+  ],
+  "area": "accessibility",
+  "what": "An option that replaces a hold or a series of repeated presses with one tap.",
+  "say": "Let one tap open a gate that normally requires me to mash the button."
+ },
+ {
+  "term": "Sequential input",
+  "aka": [
+   "one button at a time",
+   "press in sequence",
+   "buttons one after another"
+  ],
+  "area": "accessibility",
+  "what": "Entering the parts of a combination one after the other, with no need to hold them together.",
+  "say": "Let me hit the two buttons in order even if I release the first before pressing the second."
+ },
+ {
+  "term": "Repeat delay",
+  "aka": [
+   "delay until repeat",
+   "initial repeat delay",
+   "wait before repeating"
+  ],
+  "area": "accessibility",
+  "what": "How long a held control waits before it sends the first repeated input.",
+  "say": "Shorten the wait before a held arrow starts moving through menu choices."
+ },
+ {
+  "term": "Repeat rate",
+  "aka": [
+   "key repeat speed",
+   "button repeat speed",
+   "key repeat rate"
+  ],
+  "area": "accessibility",
+  "what": "How often a held key or button sends additional inputs after the initial delay.",
+  "say": "Slow down how fast the menu scrolls when I hold an arrow key."
+ },
+ {
+  "term": "Hold duration",
+  "aka": [
+   "hold time",
+   "press and hold duration",
+   "long press threshold"
+  ],
+  "area": "gaming",
+  "what": "The time a button must stay down before a hold action activates.",
+  "say": "Let me choose how long to keep the confirm button pressed and show a progress ring."
+ },
+ {
+  "term": "Response window",
+  "aka": [
+   "reaction window",
+   "input timing window",
+   "time to respond"
+  ],
+  "area": "gaming",
+  "what": "The interval during which a player can respond successfully to a cue.",
+  "say": "Give me two more seconds to press dodge when the prompt appears without slowing the fight."
+ },
+ {
+  "term": "Adjustable time limit",
+  "aka": [
+   "timer length",
+   "custom timer",
+   "change countdown duration"
+  ],
+  "area": "accessibility",
+  "what": "A setting that lets a player change how much time is available for a task.",
+  "say": "Let me choose how long the reward timer runs before the selection closes."
+ },
+ {
+  "term": "Untimed mode",
+  "aka": [
+   "no timer",
+   "remove timer",
+   "remove time limit",
+   "disable countdown"
+  ],
+  "area": "accessibility",
+  "what": "An option for completing a task without a deadline or a penalty for taking longer.",
+  "say": "Let me solve the puzzle with the timer turned off and keep its rules intact."
+ },
+ {
+  "term": "Time extension",
+  "aka": [
+   "add more time",
+   "extend countdown",
+   "request extra time"
+  ],
+  "area": "accessibility",
+  "what": "An increase to the time left on an active deadline.",
+  "say": "Let me request another minute before my turn ends and show the new time remaining."
+ },
+ {
+  "term": "Timeout warning",
+  "aka": [
+   "expiry notice",
+   "time running out",
+   "inactivity warning"
+  ],
+  "area": "accessibility",
+  "what": "A notice that a time limit or idle period is about to expire.",
+  "say": "If I spend too long in the menu, warn me and offer to extend the session before it closes."
+ },
+ {
+  "term": "Manual text advance",
+  "aka": [
+   "advance dialogue by hand",
+   "press to continue",
+   "read at my own pace"
+  ],
+  "area": "accessibility",
+  "what": "Text stays visible until the reader chooses to move on to the next line or page.",
+  "say": "Keep the dialogue on screen until I press a button for the next line."
+ },
+ {
+  "term": "Pause",
+  "aka": [
+   "pause game",
+   "freeze the action",
+   "stop game time"
+  ],
+  "area": "gaming",
+  "what": "Suspending gameplay temporarily while preserving the current state for resuming.",
+  "say": "Pause combat while I read the inventory in solo play and resume when I close it."
+ },
+ {
+  "term": "Auto-pause",
+  "aka": [
+   "automatic pause",
+   "pause on focus loss",
+   "pause on alt tab"
+  ],
+  "area": "gaming",
+  "what": "The game pauses on its own in response to an event such as losing window focus.",
+  "say": "When I switch windows during solo play, automatically stop the action until I return."
+ },
+ {
+  "term": "Resume countdown",
+  "aka": [
+   "unpause countdown",
+   "count in after pause",
+   "delay before resuming"
+  ],
+  "area": "gaming",
+  "what": "A brief count before action starts again after a pause.",
+  "say": "Give me three seconds to get ready when I unpause and keep enemies still until the count ends."
+ },
+ {
+  "term": "One-handed controls",
+  "aka": [
+   "one hand mode",
+   "single handed play",
+   "left hand layout",
+   "right hand layout"
+  ],
+  "area": "accessibility",
+  "what": "A control layout that makes the necessary actions reachable with one hand.",
+  "say": "Let me play with just my left hand, including menus and camera controls."
+ },
+ {
+  "term": "Sticky Keys",
+  "aka": [
+   "sticky modifiers",
+   "modifier key latch",
+   "press shortcuts one key at a time"
+  ],
+  "area": "accessibility",
+  "what": "A keyboard feature that holds a modifier such as Shift for a later key press.",
+  "say": "Check that I can press Shift and the next key separately to use the shortcut."
+ },
+ {
+  "term": "Slow Keys",
+  "aka": [
+   "key acceptance delay",
+   "ignore brief keystrokes"
+  ],
+  "area": "accessibility",
+  "what": "A keyboard setting that accepts a key only after it has been held for a chosen time.",
+  "say": "Ignore keys I accidentally brush while typing and accept deliberate presses."
+ },
+ {
+  "term": "Bounce Keys",
+  "aka": [
+   "ignore repeated keystrokes",
+   "key bounce filter",
+   "reject double presses"
+  ],
+  "area": "accessibility",
+  "what": "A keyboard setting that ignores extra presses of the same key shortly after release.",
+  "say": "Filter out a second press when my fingers shake so the key registers only once."
+ },
+ {
+  "term": "Loot ownership",
+  "aka": [
+   "who owns the loot",
+   "whose drop is this",
+   "who can take it",
+   "who the loot belongs to"
+  ],
+  "area": "gaming",
+  "what": "The rule that associates a drop with the player or group allowed to claim it.",
+  "say": "Show the owner's name on each reserved drop so I can tell which loot belongs to me."
+ },
+ {
+  "term": "Loot allocation",
+  "aka": [
+   "loot distribution",
+   "who gets the loot",
+   "reward assignment"
+  ],
+  "area": "gaming",
+  "what": "The method a group uses to decide which player receives each drop.",
+  "say": "Let the party decide how to divide drops before the first fight starts."
+ },
+ {
+  "term": "Loot reservation",
+  "aka": [
+   "reserved drops",
+   "loot protection timer",
+   "temporary loot allocation"
+  ],
+  "area": "gaming",
+  "what": "A rule that gives one player the first chance to claim a drop, sometimes for a limited time.",
+  "say": "Reserve my drop for a few seconds before anyone else can grab it."
+ },
+ {
+  "term": "Loot roll",
+  "aka": [
+   "roll for loot",
+   "roll dice for gear",
+   "loot dice"
+  ],
+  "area": "gaming",
+  "what": "A random roll that decides which eligible player wins an item.",
+  "say": "Let everyone roll for the sword and show the winning number to the party."
+ },
+ {
+  "term": "Need before greed",
+  "aka": [
+   "need or greed",
+   "need greed pass",
+   "priority loot rolls"
+  ],
+  "area": "gaming",
+  "what": "A loot rule that puts players who need an item to use it ahead of those who want it for other reasons.",
+  "say": "Give players who can equip the weapon priority over anyone planning to sell it."
+ },
+ {
+  "term": "Master looter",
+  "aka": [
+   "loot master",
+   "designated loot distributor",
+   "leader assigns loot"
+  ],
+  "area": "gaming",
+  "what": "A designated player who chooses which group member receives each item.",
+  "say": "Let the raid leader hand out rewards and show everyone the result."
+ },
+ {
+  "term": "Round-robin loot",
+  "aka": [
+   "rotating loot",
+   "take turns getting drops",
+   "loot rotation"
+  ],
+  "area": "gaming",
+  "what": "A distribution rule that gives each eligible player a turn at claiming a drop.",
+  "say": "Move to the next player after each drop and skip teammates who left."
+ },
+ {
+  "term": "Loot eligibility",
+  "aka": [
+   "reward eligibility",
+   "qualify for loot",
+   "who qualifies for rewards"
+  ],
+  "area": "gaming",
+  "what": "The conditions a player must meet to receive a reward or enter a loot roll.",
+  "say": "If I joined a fight late, explain which rewards I qualify for before I roll."
+ },
+ {
+  "term": "Loot lockout",
+  "aka": [
+   "boss loot cooldown",
+   "weekly reward limit",
+   "reward reset timer"
+  ],
+  "area": "gaming",
+  "what": "A restriction on earning an encounter reward again until its reset.",
+  "say": "Let me fight the same boss again this week and show when I can next earn rewards."
+ },
+ {
+  "term": "Loot filter",
+  "aka": [
+   "item filter",
+   "hide junk drops",
+   "highlight rare loot"
+  ],
+  "area": "gaming",
+  "what": "Rules that show, hide or highlight dropped items according to traits such as rarity.",
+  "say": "Hide common gear labels on the ground and make rare drops easier to spot."
+ },
+ {
+  "term": "Auto-loot",
+  "aka": [
+   "automatic pickup",
+   "auto pickup",
+   "automatic looting"
+  ],
+  "area": "gaming",
+  "what": "Collecting eligible items without a separate button press for each one.",
+  "say": "Send nearby coins directly to my bag as I walk past them, leaving equipment on the ground."
+ },
+ {
+  "term": "Loot all",
+  "aka": [
+   "take all",
+   "collect everything at once",
+   "empty chest button"
+  ],
+  "area": "gaming",
+  "what": "A command that takes every available item that fits in the inventory from a container or loot list.",
+  "say": "Let me take everything in the chest in one click and leave excess items behind."
+ },
+ {
+  "term": "Item binding",
+  "aka": [
+   "bound gear",
+   "soulbound",
+   "trade restriction"
+  ],
+  "area": "gaming",
+  "what": "A rule tying an item to a character or account and restricting transfers.",
+  "say": "Explain why I cannot trade a bound sword and show who it is tied to."
+ },
+ {
+  "term": "Bind on pickup",
+  "aka": [
+   "BoP",
+   "bound when looted",
+   "bind on acquire"
+  ],
+  "area": "gaming",
+  "what": "An item becomes bound to a character or account when collected.",
+  "say": "Before grabbing a rare drop, show whether I can give it to a friend once I own it."
+ },
+ {
+  "term": "Bind on equip",
+  "aka": [
+   "BoE",
+   "bound when worn",
+   "bound when equipped"
+  ],
+  "area": "gaming",
+  "what": "An item becomes bound the first time a character equips it.",
+  "say": "Warn me that other players cannot buy the armor from me after I wear it."
+ },
+ {
+  "term": "Account-bound item",
+  "aka": [
+   "account bound gear",
+   "bound to account",
+   "account locked item"
+  ],
+  "area": "gaming",
+  "what": "An item tied to a single account that may be usable by multiple characters on that account.",
+  "say": "Allow any character on my account to wear this ring and block trades to other accounts."
+ },
+ {
+  "term": "Item instance",
+  "aka": [
+   "individual item",
+   "unique copy of an item",
+   "inventory instance"
+  ],
+  "area": "gaming",
+  "what": "One particular copy of an item, with its own identity and properties such as wear or upgrades.",
+  "say": "Track the durability of each sword separately even when both use the same design."
+ },
+ {
+  "term": "Shared stash",
+  "aka": [
+   "shared storage chest",
+   "account stash",
+   "common item storage"
+  ],
+  "area": "gaming",
+  "what": "Inventory space that more than one permitted character or player can access.",
+  "say": "Deposit a sword with one character, switch characters and retrieve it from the shared chest."
+ },
+ {
+  "term": "Player trading",
+  "aka": [
+   "item trading",
+   "direct trade",
+   "swap gear",
+   "player to player trade"
+  ],
+  "area": "gaming",
+  "what": "An exchange of items or currency between players.",
+  "say": "Show both offers and have each teammate confirm the deal again if anything changes."
+ },
+ {
+  "term": "Currency split",
+  "aka": [
+   "split gold",
+   "divide coins",
+   "shared coin drops"
+  ],
+  "area": "gaming",
+  "what": "A rule dividing currency rewards among eligible group members.",
+  "say": "Divide gold equally between party members and explain who receives any remainder."
+ },
+ {
+  "term": "Drop-out co-op",
+  "aka": [
+   "leave mid game",
+   "teammate drops out",
+   "continue solo",
+   "carry on alone"
+  ],
+  "area": "gaming",
+  "what": "A co-op feature that lets a teammate leave an ongoing game while the others continue.",
+  "say": "Let my friend quit as player two without ending the run for player one."
+ },
+ {
+  "term": "Online co-op",
+  "aka": [
+   "internet co-op",
+   "co-op over the internet",
+   "play together online"
+  ],
+  "area": "gaming",
+  "what": "Cooperative play over a network with other players at different locations.",
+  "say": "Let us team up from different homes and finish a mission together."
+ },
+ {
+  "term": "Party leader",
+  "aka": [
+   "group leader",
+   "party captain",
+   "team leader"
+  ],
+  "area": "gaming",
+  "what": "The member responsible for group decisions such as selecting missions or inviting players.",
+  "say": "Show who gets to pick the next mission and let the leader pass that role to a teammate."
+ },
+ {
+  "term": "Party invite",
+  "aka": [
+   "invite a friend",
+   "group invitation",
+   "party invitation"
+  ],
+  "area": "gaming",
+  "what": "A request for another player to join a group.",
+  "say": "Send a friend an invitation to our party and show whether they accepted."
+ },
+ {
+  "term": "Join code",
+  "aka": [
+   "room code",
+   "lobby code",
+   "invite code"
+  ],
+  "area": "gaming",
+  "what": "A short code that identifies a particular multiplayer session for people joining it.",
+  "say": "Let friends type the code to join the same room without searching a server list."
+ },
+ {
+  "term": "Session privacy",
+  "aka": [
+   "private lobby",
+   "invite only",
+   "friends only"
+  ],
+  "area": "gaming",
+  "what": "Settings that control who can discover or join a multiplayer session.",
+  "say": "Limit entry to invited friends and hide the lobby from public searches."
+ },
+ {
+  "term": "Ready state",
+  "aka": [
+   "ready flag",
+   "unready",
+   "player readiness"
+  ],
+  "area": "gaming",
+  "what": "Whether an individual player has signaled that they are prepared to begin.",
+  "say": "Clear my ready status if I change characters and show it to the rest of the group."
+ },
+ {
+  "term": "Late join synchronization",
+  "aka": [
+   "late join sync",
+   "initial state sync",
+   "catch up a new player"
+  ],
+  "area": "gaming",
+  "what": "Sending the current world state to a player who connects after a match has started.",
+  "say": "Give anyone joining late the current scores, opened doors and map changes before they can move."
+ },
+ {
+  "term": "Reconnect grace period",
+  "aka": [
+   "rejoin window",
+   "disconnect grace period",
+   "reserve a seat"
+  ],
+  "area": "gaming",
+  "what": "The time a disconnected player has to return before their place becomes available to others.",
+  "say": "Save my spot for one minute after a dropped connection and show the countdown to my teammates."
+ },
+ {
+  "term": "AI takeover",
+  "aka": [
+   "bot takeover",
+   "computer takes over",
+   "bot substitute"
+  ],
+  "area": "gaming",
+  "what": "A computer-controlled replacement temporarily takes control of a player's character.",
+  "say": "Have a bot cover my character while I reconnect and return control once I am ready."
+ },
+ {
+  "term": "Player state",
+  "aka": [
+   "per player state",
+   "player stats in a match"
+  ],
+  "area": "gaming",
+  "what": "Information attached to an individual participant, such as score, team or lives remaining.",
+  "say": "Restore the score and team from player state when a replacement character spawns."
+ },
+ {
+  "term": "Match state",
+  "aka": [
+   "round status",
+   "match phase",
+   "gameplay phase"
+  ],
+  "area": "gaming",
+  "what": "The current stage of a match, such as waiting for players, in progress or finished.",
+  "say": "Show a waiting banner before the round starts and replace it with results when play is over."
+ },
+ {
+  "term": "Session events",
+  "aka": [
+   "lobby events",
+   "player joined",
+   "player left"
+  ],
+  "area": "gaming",
+  "what": "Notifications about changes in a multiplayer session, such as a player joining or leaving.",
+  "say": "Refresh the roster and alert everyone in the lobby as soon as a player joins or leaves."
+ },
+ {
+  "term": "Resynchronization",
+  "aka": [
+   "resync",
+   "bring back into sync",
+   "repair a desync"
+  ],
+  "area": "gaming",
+  "what": "Restoring agreement between copies of game data after they have drifted apart.",
+  "say": "When the two screens disagree, refresh both players from the server without repeating rewards."
+ },
+ {
+  "term": "Seamless travel",
+  "aka": [
+   "seamless map change",
+   "multiplayer level transition",
+   "change maps together"
+  ],
+  "area": "gaming",
+  "what": "A multiplayer transition between maps that keeps the network session connected.",
+  "say": "Move the whole team to the next map without disconnecting and preserve their equipment."
+ },
+ {
+  "term": "Shared quest progress",
+  "aka": [
+   "group quest credit",
+   "quest credit",
+   "co-op progression"
+  ],
+  "area": "gaming",
+  "what": "A rule allowing one player's objective completion to count toward other eligible players' quests.",
+  "say": "When I finish a quest with a friend, give both of us credit and update both logs."
+ },
+ {
+  "term": "Party wipe",
+  "aka": [
+   "team wipe",
+   "squad wiped",
+   "everyone dies"
+  ],
+  "area": "gaming",
+  "what": "A defeat in which the entire party is dead or unable to continue.",
+  "say": "Only restart the checkpoint when the whole team is down and nobody can revive anyone."
+ },
+ {
+  "term": "Respawning",
+  "aka": [
+   "return after death",
+   "come back to life",
+   "player respawn"
+  ],
+  "area": "gaming",
+  "what": "Bringing a player or entity back into the game after death or removal.",
+  "say": "Bring me back into the match at the last checkpoint after dying."
+ },
+ {
+  "term": "Bleedout timer",
+  "aka": [
+   "bleed out countdown",
+   "revive timer",
+   "time until death"
+  ],
+  "area": "gaming",
+  "what": "The time left to rescue a downed player before they die.",
+  "say": "Show my friend how much time is left to revive me and pause the countdown during a rescue."
+ },
+ {
+  "term": "Co-op scaling",
+  "aka": [
+   "party size scaling",
+   "player count scaling",
+   "scale with group size"
+  ],
+  "area": "gaming",
+  "what": "Adjusting the challenge or available resources to match the number of players in a group.",
+  "say": "Add more enemies when a second player joins and reduce the next wave when they leave."
+ },
+ {
+  "term": "Game audio",
+  "aka": [
+   "in game audio",
+   "music dialogue and effects",
+   "game soundtrack and effects"
+  ],
+  "area": "gaming",
+  "what": "The sound produced during play, including music, character voices, effects and interface cues.",
+  "say": "Keep the game audio audible throughout the video, including menu sounds and spoken dialogue."
+ },
+ {
+  "term": "Voice chat",
+  "aka": [
+   "team voice chat",
+   "party chat",
+   "voice comms",
+   "in game chat audio"
+  ],
+  "area": "gaming",
+  "what": "A live audio channel for players to talk to each other during a game.",
+  "say": "Remove the sound of teammates talking from my clip and keep the character dialogue."
+ },
+ {
+  "term": "Push-to-talk",
+  "aka": [
+   "PTT",
+   "hold to talk",
+   "press to speak"
+  ],
+  "area": "gaming",
+  "what": "A voice chat mode that transmits the microphone while a designated control is pressed.",
+  "say": "Only let the team hear me while I hold the assigned talk button."
+ },
+ {
+  "term": "Open mic",
+  "aka": [
+   "always on microphone",
+   "hands free voice chat",
+   "open microphone"
+  ],
+  "area": "gaming",
+  "what": "A voice chat mode that allows the microphone to transmit without holding a talk button.",
+  "say": "Show when my mic is live and let me turn off hands-free chat in the lobby."
+ },
+ {
+  "term": "Microphone mute",
+  "aka": [
+   "mute mic",
+   "mute the microphone",
+   "turn off the microphone",
+   "mic off",
+   "silence my microphone"
+  ],
+  "area": "media",
+  "what": "A control that stops the microphone signal from reaching the selected output or recording.",
+  "say": "Start with my microphone off and show whether my voice can reach the recording."
+ },
+ {
+  "term": "Audio routing",
+  "aka": [
+   "route audio",
+   "sound routing",
+   "output routing",
+   "audio signal path"
+  ],
+  "area": "media",
+  "what": "The paths that carry sound sources to particular speakers, headphones, recordings or mixer channels.",
+  "say": "Send team chat to my headset and route only the game mix to the recorded output."
+ },
+ {
+  "term": "Commentary track",
+  "aka": [
+   "recorded commentary",
+   "no commentary",
+   "spoken commentary"
+  ],
+  "area": "media",
+  "what": "A recording of someone talking about the action as viewers watch it.",
+  "say": "Leave out the commentary so I can hear the game itself, including dialogue and music."
+ },
+ {
+  "term": "Playback speed",
+  "aka": [
+   "playback rate",
+   "normal speed",
+   "real time playback",
+   "fast forwarding"
+  ],
+  "area": "media",
+  "what": "How quickly a recording plays relative to its original duration, with 1x meaning normal speed.",
+  "say": "Show the whole run at normal speed without fast forwarding through the menus."
+ },
+ {
+  "term": "Controller assignment",
+  "aka": [
+   "player device pairing",
+   "gamepad assignment",
+   "controller slots"
+  ],
+  "area": "gaming",
+  "what": "The mapping between each local player and the input devices that control that player.",
+  "say": "After player two reconnects, verify that moving either gamepad controls the correct character."
  }
 ]

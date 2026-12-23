@@ -56,7 +56,7 @@ Closing the window keeps QuickVocab running. Open it again from the Dock or **Aa
 ## 📚 What it knows
 
 - **Interface parts:** buttons, toggles, sheets, breadcrumbs, toasts and more, in [`glossary/terms.json`](glossary/terms.json)
-- **2,030 technical terms** across 22 areas in [the glossary](glossary/concepts.json), including 920 game terms. These counts refer to this source tree. Check the changelog for the contents of a downloaded release.
+- **2,136 technical terms** across 23 areas in [the glossary](glossary/concepts.json), including 976 game terms. These counts refer to this source tree. Check the changelog for the contents of a downloaded release.
 
 Try explaining what you saw and what you wanted.
 
@@ -66,10 +66,11 @@ Try explaining what you saw and what you wanted.
 | I need more monsters at once | Enemy cap |
 | How long do I get to pick up drops? | Loot window |
 | What can I sell the organs for? | Resale value |
+| Record the whole run in one take without skipping anything | Uncut footage |
 | The text goes outside of the button | Overflow |
 | Two things waiting on each other | Deadlock |
 
-Browse the examples and sources for [games](docs/game-vocabulary.md), [interfaces and design](docs/interface-vocabulary.md) and [software](docs/software-vocabulary.md). If a result misses the point, add the phrasing to the matching concept and add a question under [tests](tests). See the [agent guide](skills/quickvocab/SKILL.md) for local text lookup.
+Browse the examples and sources for [games](docs/game-vocabulary.md), [playtests and recordings](docs/playtest-vocabulary.md), [interfaces and design](docs/interface-vocabulary.md) and [software](docs/software-vocabulary.md). If a result misses the point, add the phrasing to the matching concept and add a question under [tests](tests). See the [agent guide](skills/quickvocab/SKILL.md) for local text lookup.
 
 ## 🔒 Privacy
 

@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Expanded the offline glossary to 2,030 terms across 22 areas, with 4,548 aliases. Added guides for game development, interfaces and software.
-- Improved exact-name, phrase and plain-language matching on Windows and macOS. Added 587 example questions with expected results.
+- Expanded the offline glossary to 2,136 terms across 23 areas, with 4,945 aliases. Added guides for game development, playtests and recording, interfaces and software.
+- Improved exact-name, phrase and plain-language matching on Windows and macOS. Added 775 example questions with expected results.
 - Added local JSON lookup for scripts and agents. The lookup command exits before launching the overlay.
 - Improved recognition of longer technical names under the pointer on Mac.
 
