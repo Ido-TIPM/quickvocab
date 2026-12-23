@@ -973,11 +973,14 @@
   "aka": [
    "hit pause",
    "impact freeze",
-   "hit stop"
+   "hit stop",
+   "freeze on impact",
+   "freeze on hit",
+   "pause on contact"
   ],
   "area": "gaming",
   "what": "A brief freeze on contact that gives a hit weight.",
-  "say": "Use a tiny hitstop on heavy impact."
+  "say": "Freeze the action for a few frames when a heavy hit lands, then resume movement."
  },
  {
   "term": "Hitstun",
@@ -1065,11 +1068,14 @@
   "aka": [
    "hit trade",
    "simultaneous hits",
-   "double hit"
+   "double hit",
+   "both hit",
+   "hit each other",
+   "both took damage"
   ],
   "area": "gaming",
   "what": "Both fighters land an attack at nearly the same time.",
-  "say": "Let my spear hit even if the charging boar knocks me down."
+  "say": "If the enemy hits me as I land my attack, show both hits and apply damage to both fighters."
  },
  {
   "term": "Armor frames",
@@ -1210,11 +1216,13 @@
   "aka": [
    "blend time",
    "stiff movement",
-   "clunky animation"
+   "clunky animation",
+   "stiff attacks",
+   "stiff animation"
   ],
   "area": "gaming",
   "what": "How the pose changes from one animation to the next.",
-  "say": "Blend the last thrust into a running step."
+  "say": "If the spear stab looks stiff, blend the last thrust into the return to idle or a running step."
  },
  {
   "term": "Root motion",
@@ -1407,11 +1415,18 @@
    "what the shop pays",
    "trade-in value",
    "selling spare equipment",
-   "sold for"
+   "sold for",
+   "this sells for",
+   "sell for",
+   "how much can I sell",
+   "what can I sell",
+   "price for selling",
+   "what the shop will give me",
+   "how much will I get"
   ],
   "area": "gaming",
-  "what": "How many coins a merchant pays you for an item.",
-  "say": "At the market, pay more for rarer organs but less than for equally rare gear."
+  "what": "How much money you get for selling an item to a merchant.",
+  "say": "At the market, pay more for rarer organs but less than for equally rare gear. List how many coins I would get before I sell."
  },
  {
   "term": "Pickup radius",
@@ -1457,11 +1472,14 @@
   "aka": [
    "countdown",
    "remaining time",
-   "time left"
+   "time left",
+   "time remaining",
+   "how much time is left",
+   "countdown clock"
   ],
   "area": "gaming",
   "what": "A visible clock that counts down to a deadline.",
-  "say": "Show a bold top-center countdown and a clear prompt at zero."
+  "say": "Keep the timer in the middle along the top of the screen and show a clear prompt when the countdown reaches zero."
  },
  {
   "term": "Loot draft",
@@ -1507,17 +1525,27 @@
    "inventory menu",
    "what I am carrying",
    "open my bag",
-   "organ list"
+   "organ list",
+   "spare gear",
+   "spare weapons",
+   "spare sword",
+   "items in my bag",
+   "weapons are in my bag",
+   "what I have on me",
+   "what am I carrying",
+   "other sword"
   ],
   "area": "gaming",
   "what": "The items a player currently carries.",
-  "say": "Show which organs are stored and which are installed."
+  "say": "Show the weapons in my bag. Separate stored organs from installed ones."
  },
  {
   "term": "Loadout",
   "aka": [
    "equipped gear",
-   "equipment setup"
+   "equipment setup",
+   "what I'm wearing",
+   "what I have equipped"
   ],
   "area": "gaming",
   "what": "The gear and abilities a player has equipped.",
@@ -1624,11 +1652,17 @@
   "term": "Damage feedback",
   "aka": [
    "hit feedback",
-   "hurt cue"
+   "hurt cue",
+   "impact feedback",
+   "hits feel",
+   "feel the hit",
+   "feel my attacks",
+   "hit landed",
+   "hits lack weight"
   ],
   "area": "gaming",
-  "what": "Visual, sound or controller cues showing that a hit landed.",
-  "say": "Give heavy impacts a distinct sound and body reaction."
+  "what": "Visual, sound or controller cues that tell the player a hit landed and help give it weight.",
+  "say": "Make it obvious when my spear or sword hits an enemy. Time a satisfying sound and reaction to the point of impact."
  },
  {
   "term": "Stamina bar",
@@ -1654,11 +1688,16 @@
   "term": "Visual clutter",
   "aka": [
    "busy screen",
-   "crowded hud"
+   "crowded hud",
+   "too many effects",
+   "effects hide",
+   "sparks cover",
+   "too many explosions",
+   "too much stuff on screen"
   ],
   "area": "gaming",
   "what": "Too many competing details make important information hard to see.",
-  "say": "Only label the nearest item in a crowded fight."
+  "say": "Tone down the sparks and explosions if they obscure the enemy or hide its next attack."
  },
  {
   "term": "Safe area",
@@ -4021,11 +4060,13 @@
   "term": "Hit marker",
   "aka": [
    "hit indicator",
-   "hitmarker sound"
+   "hitmarker sound",
+   "cross on hit",
+   "crosshair hit indicator"
   ],
   "area": "gaming",
   "what": "A visual or sound cue confirming that a shot struck a target.",
-  "say": "Flash a small hit marker at the crosshair only on confirmed hits."
+  "say": "Flash a little cross over the crosshair when a shot hits. Keep it hidden if the bullet misses."
  },
  {
   "term": "Crosshair",
@@ -4903,7 +4944,9 @@
  {
   "term": "Shape language",
   "aka": [
-   "shape design"
+   "shape design",
+   "boxy shapes",
+   "angular shapes"
   ],
   "area": "gaming",
   "what": "Repeated shapes that suggest a character's personality or an object's role.",
@@ -4982,11 +5025,14 @@
   "term": "Low-poly model",
   "aka": [
    "low poly mesh",
-   "low polygon model"
+   "low polygon model",
+   "blocky model",
+   "boxy character",
+   "angular mesh"
   ],
   "area": "gaming",
   "what": "A model built with relatively few faces for efficiency or a faceted style.",
-  "say": "Keep the low-poly silhouette round enough to read at gameplay distance."
+  "say": "Round out the square shoulders if the character looks too blocky from the side."
  },
  {
   "term": "Triangle count",
@@ -7878,11 +7924,17 @@
   "term": "HUD scaling",
   "aka": [
    "UI scale",
-   "interface size"
+   "interface size",
+   "resize HUD",
+   "bigger timer",
+   "timer is too small",
+   "read from the couch",
+   "read from the sofa",
+   "see from the couch"
   ],
   "area": "gaming",
   "what": "Changing the size of on-screen game information independently of display resolution.",
-  "say": "Enlarge the HUD on a TV without cropping the minimap."
+  "say": "Let me make the countdown bigger if the numbers on the TV are too tiny to read from the couch."
  },
  {
   "term": "Text scaling",
@@ -8107,11 +8159,14 @@
    "party ready check",
    "wait for everyone",
    "everyone is ready",
-   "whole party ready"
+   "whole party ready",
+   "everyone press a button",
+   "press ready",
+   "everyone has to confirm"
   ],
   "area": "gaming",
   "what": "A check that everyone is prepared before starting a group activity.",
-  "say": "Start the match only when all teammates have confirmed they are ready."
+  "say": "Wait until all players have pressed the ready button before we continue to the next room."
  },
  {
   "term": "MMR",
@@ -20825,11 +20880,16 @@
    "buy back sold items",
    "buy it back",
    "undo a sale",
-   "sold by mistake"
+   "sold by mistake",
+   "after selling it",
+   "sold by accident",
+   "recover sold gear",
+   "after I sold it",
+   "sold the wrong item"
   ],
   "area": "gaming",
   "what": "A way to recover a recently sold item from a vendor, often at a fixed price.",
-  "say": "Let me buy back the exact sword I accidentally sold, with its upgrades."
+  "say": "After I sell the wrong sword by mistake, let me buy back the exact weapon with its original upgrades."
  },
  {
   "term": "Vendor stock",
@@ -20893,11 +20953,13 @@
    "wield a weapon",
    "put a weapon in my hand",
    "equip a sword",
-   "put on armor"
+   "put on armor",
+   "start using a weapon",
+   "put it in my hand"
   ],
   "area": "gaming",
   "what": "Moving an owned item into active use so its behavior or bonuses apply.",
-  "say": "Equip the armor I picked up and show its effects."
+  "say": "Equip the armor or weapon I just picked up and show its effects."
  },
  {
   "term": "Unequip",
@@ -21929,7 +21991,9 @@
   "aka": [
    "ready flag",
    "unready",
-   "player readiness"
+   "player readiness",
+   "who is ready",
+   "who pressed ready"
   ],
   "area": "gaming",
   "what": "Whether an individual player has signaled that they are prepared to begin.",
@@ -22364,11 +22428,20 @@
    "change weapons",
    "swap weapons",
    "switch to another weapon",
-   "swap the weapon"
+   "swap the weapon",
+   "swap back",
+   "switch back",
+   "previous weapon",
+   "old weapon",
+   "original sword",
+   "old sword back",
+   "weapon I had before",
+   "sword I had before",
+   "weapon I started with"
   ],
   "area": "gaming",
   "what": "Changing the active weapon or weapon set during play.",
-  "say": "Switch from my sword to my bow without opening the inventory."
+  "say": "Switch from my sword to my bow, then put my original sword back in my hand without opening the inventory."
  },
  {
   "term": "Main hand",
@@ -22538,7 +22611,9 @@
    "jaggies",
    "staircase edges",
    "pixelated edges",
-   "edge aliasing"
+   "edge aliasing",
+   "stair steps",
+   "square edges"
   ],
   "area": "gaming",
   "what": "A sampling artifact that makes fine details appear as false patterns or jagged steps.",
@@ -22568,5 +22643,149 @@
   "area": "gaming",
   "what": "Increasing local contrast around edges to make detail look clearer. Excessive sharpening can produce halos or emphasize noise.",
   "say": "Make the picture look sharper without bright outlines around characters or amplified grain."
+ },
+ {
+  "term": "Hit spark",
+  "aka": [
+   "hit sparks",
+   "impact sparks",
+   "sparks on hit",
+   "blocky sparks",
+   "square sparks",
+   "hit effect",
+   "sparks to fly",
+   "square particles"
+  ],
+  "area": "gaming",
+  "what": "A quick flash or burst of particles at the point where a weapon or attack connects.",
+  "say": "Show tapered sparks where my blade lands. If they look like blocks, replace the square particles at the spear tip with short streaks."
+ },
+ {
+  "term": "Impact frame",
+  "aka": [
+   "impact frames",
+   "black and white flash",
+   "single frame flash"
+  ],
+  "area": "gaming",
+  "what": "A stylized frame or brief sequence that emphasizes an impact, often by changing the contrast or colors of the whole image.",
+  "say": "Show the punch landing in black and white for one frame without pausing the action."
+ },
+ {
+  "term": "Pixelation",
+  "aka": [
+   "pixelated image",
+   "blocky graphics",
+   "blocky image",
+   "visible pixels",
+   "pixelated textures",
+   "pixelated effects"
+  ],
+  "area": "gaming",
+  "what": "Visible blocks of color where individual pixels become large enough to obscure detail.",
+  "say": "If the whole image looks like huge squares, compare the same scene at a higher render resolution."
+ },
+ {
+  "term": "Active weapon",
+  "aka": [
+   "current weapon",
+   "held weapon",
+   "what am I holding",
+   "have in my hand",
+   "actually in my hand",
+   "which one do I have out",
+   "weapon I'm holding",
+   "weapon I am using",
+   "which one I'm using",
+   "weapon I've got out"
+  ],
+  "area": "gaming",
+  "what": "The weapon currently selected for attacks. A player may carry several others in reserve.",
+  "say": "Mark the weapon I am using so I can tell it apart from the spare."
+ },
+ {
+  "term": "Auto-equip",
+  "aka": [
+   "equip on pickup",
+   "automatically switch weapons",
+   "equip everything I pick up",
+   "switch to the loot",
+   "keep my current weapon",
+   "straight in my hand"
+  ],
+  "area": "gaming",
+  "what": "A rule that puts newly acquired gear into use without a separate equip action.",
+  "say": "Let me keep using my first sword after I grab another one. Put newly picked up weapons in my bag until I equip them."
+ },
+ {
+  "term": "Item lock",
+  "aka": [
+   "lock an item",
+   "protect my gear",
+   "prevent accidental sales",
+   "don't let us sell",
+   "protect the item",
+   "stop me selling",
+   "don't let me sell",
+   "protect equipped gear"
+  ],
+  "area": "gaming",
+  "what": "A restriction on an individual item that can prevent actions such as selling or discarding it.",
+  "say": "Keep my equipped weapon safe from being sold by mistake. Mark the item with a lock while I'm holding it."
+ },
+ {
+  "term": "Sell item",
+  "aka": [
+   "sell my spare",
+   "sell my old",
+   "sell off",
+   "sell unwanted gear",
+   "sell unused equipment",
+   "sell stuff",
+   "sell everything"
+  ],
+  "area": "gaming",
+  "what": "Giving an item to a merchant in return for currency.",
+  "say": "Let me sell the extra swords I'm not using at the shop. Keep the one in my hand and add the price of each spare to my balance."
+ },
+ {
+  "term": "Purchase price",
+  "aka": [
+   "buy price",
+   "shop price",
+   "how much it costs",
+   "cost to buy"
+  ],
+  "area": "gaming",
+  "what": "The amount a player pays a shop to acquire an item.",
+  "say": "Show how many coins the armor costs before I buy it. List its resale value separately."
+ },
+ {
+  "term": "UI anchor",
+  "aka": [
+   "HUD anchor",
+   "widget anchor",
+   "top center",
+   "top centre",
+   "middle at the top",
+   "centered along the top"
+  ],
+  "area": "gaming",
+  "what": "A reference point or region in a parent container that positions an interface element as the layout changes size.",
+  "say": "Keep the timer centered at the top of the screen when the aspect ratio changes. Check that it stays inside the safe area."
+ },
+ {
+  "term": "Movement lock",
+  "aka": [
+   "freeze everyone",
+   "disable movement",
+   "freeze movement",
+   "lock players in place",
+   "freeze in place",
+   "stop everyone walking"
+  ],
+  "area": "gaming",
+  "what": "A rule that temporarily blocks player movement, such as during a round transition.",
+  "say": "When time runs out, stop anyone already moving. Ignore new movement input until the next round."
  }
 ]

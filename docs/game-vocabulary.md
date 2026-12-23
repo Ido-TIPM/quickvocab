@@ -46,6 +46,37 @@ For “stabbing with a spear,” check **Thrust**. Test an enemy straight ahead 
 | Previous poses linger behind a character | Ghosting | Step through consecutive frames and look for fading copies. |
 | Bright or dark outlines surround crisp edges | Image sharpening | Lower sharpening and compare edge contrast and visible noise. |
 
+## What feels blocky?
+
+Compare a hit, a miss and a blocked attack at the same camera distance. “Spear hits feel blocky” could describe the response at contact, a stiff change of pose or the shape of the sparks. Keep the original wording until the player identifies which one they mean.
+
+| What to check | Terms to try |
+| --- | --- |
+| The strike lands but feels weightless. Compare the sound and target reaction with the instant of contact. | Damage feedback |
+| The stab snaps back to idle. Inspect the transition between poses. | Animation blending |
+| Square particles burst from the tip. Step through the effect where the weapon connects. | Hit spark |
+| The entire image changes style for a frame. A tint on the target alone is a different cue. | Impact frame, Impact flash |
+| The action pauses on contact. Count how many frames the pause lasts. | Hitstop |
+| Sparks hide the enemy’s next move. Check whether its windup stays visible in a crowd. | Visual clutter |
+| The character has an angular outline even when standing still. Inspect the mesh and intended shapes. | Low-poly model, Shape language |
+| The whole picture breaks into visible squares. Compare render resolutions. | Pixelation |
+
+A **Hit marker** tells the player a shot landed. A **Hit confirm** means recognizing a successful hit in time to choose a follow-up. A **Trade** means both opponents landed attacks on each other.
+
+## Which item, and which price?
+
+Check the item in hand (**Active weapon**), the equipped set (**Loadout**) and the spare copies in the **Inventory**. Pick up a second sword and see whether **Auto-equip** changes the active weapon. For “I want my original sword back,” use **Weapon swap** if the player still owns it. If the player sold it, check **Buyback** and verify the recovered copy has the same upgrades.
+
+Check **Purchase price** when the player spends coins and **Resale value** when the shop pays them. For **Sell item**, verify the selected spare leaves the bag and the balance increases once. Check **Item lock** if protected equipment must stay in the bag. **Inventory lock** controls access to the whole menu.
+
+## A timed break for the party
+
+Try increasing **HUD scaling** for numbers too small to read from the couch. For a timer that should stay at the top center, check its **UI anchor** across screen shapes and its position inside the **Safe area**.
+
+Test the end of the **Loot window** while a player is already walking and holding a direction. If players must stop when time runs out, the **Movement lock** needs to halt existing movement and prevent another step. Check the **Ready state** of each player during a **Ready check**. Hold jump across the transition and verify **Input consumption** keeps that press from confirming the new menu.
+
+The [player feedback checks](../tests/player-queries.json) cover these distinctions with short commands and longer questions.
+
 ## Coverage and sources
 
 These references cover the disciplines behind the entries. The definitions and example requests are original. Terms can vary by game and engine. The links are for further reading and lookup works offline.
@@ -64,6 +95,9 @@ These references cover the disciplines behind the entries. The definitions and e
 | Attack controls | Drawing, sheathing, auto-attacks, melee attacks, taps and holds | [Square Enix controls](https://na.finalfantasyxiv.com/game_manual/operation/) · [Epic on melee attacks](https://dev.epicgames.com/documentation/fortnite/using-melee-designer-devices-in-fortnite-creative) · [Unity input interactions](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.14/manual/Interactions.html) · [Epic on repeated input](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UInputTriggerPulse) · [Xbox accessibility guidance](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/107) |
 | Attack direction | Spear thrusts, sweeping strikes | [Amazon Games on thrusts](https://www.newworld.com/en-us/game/releases/december-update-winter-convergence) · [Sweep adjustments](https://www.newworld.com/en-gb/game/releases/into-the-void) · [Torn Banner on attack types](https://chivalry2.com/2022/10/04/reinforced-update-patch-notes/) |
 | Image quality | Grain, motion blur, shimmering, aliasing, ghosting and sharpening | [Unity film grain](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@14.0/manual/Post-Processing-Film-Grain.html) · [Unity motion blur](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@14.0/manual/Post-Processing-Motion-Blur.html) · [Godot antialiasing](https://docs.godotengine.org/en/4.5/tutorials/3d/3d_antialiasing.html) · [Epic temporal reconstruction](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine) · [AMD sharpening](https://gpuopen.com/fidelityfx-cas/) |
+| Combat feedback | Hit sparks, hit confirms, stylized frames and effect visibility | [Infil on hit sparks](https://ki.infil.net/basics4.html) · [Hit confirms in play](https://ki.infil.net/jago.html) · [80 Level on Pierrick Picaut’s impact frames](https://80.lv/articles/learn-how-to-add-accents-to-your-animations-with-impact-frames) · [Riot on visual clarity](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/) · [Adobe on pixelation](https://www.adobe.com/products/photoshop/fix-pixelated-image.html) |
+| Gear changes and sales | Automatic equipping, buying and selling prices, protecting an item | [Epic on granting and equipping items](https://dev.epicgames.com/documentation/en-us/fortnite/using-item-granter-devices-in-fortnite-creative) · [RPG Maker equipment prices](https://rpgmakerofficial.com/product/MZ_help-en/01_08_05.html) · [Item locking in the official patch notes](https://forums.elderscrollsonline.com/en/discussion/272087/playstation-4-patch-notes-v1-14) |
+| Timed group play | Readability, positioning, stopping movement and confirming readiness | [Xbox on viewing distance](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101) · [Epic on UI anchors](https://dev.epicgames.com/documentation/unreal-engine/umg-anchors-in-unreal-engine-ui?lang=en-US) · [Stopping current movement](https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Components/Movement/StopMovementImmediately) · [Ignoring movement input](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/Input/SetIgnoreMoveInput) · [Square Enix on ready checks](https://na.finalfantasyxiv.com/game_manual/pp/) |
 | Combat timing | Frame advantage, anti-air, hit confirms, pressure | [Infil on attacking](https://ki.infil.net/basics2.html) · [Riot on move timing](https://2xko.riotgames.com/en-us/news/game-updates/2xko-patch-notes-1-1-5/) |
 | Abilities and shooting | Status effects, hitscan, projectiles, spread | [Epic gameplay effects](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine) · [Epic shooter sample](https://dev.epicgames.com/documentation/en-us/unreal-engine/shooter-game?application_version=4.27) · [Riot on spread](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-6-11/) |
 | Movement and physics | Walkable slopes, impulses, joints, tunneling | [Unity character controller](https://docs.unity3d.com/6000.0/Documentation/Manual/class-CharacterController.html) · [Unity bounding boxes](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Bounds.html) · [Box2D simulation](https://box2d.org/documentation/md_simulation.html) |

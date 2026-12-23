@@ -1,0 +1,222 @@
+[
+  {
+    "query": "spear hits feel blocky",
+    "term": "Damage feedback"
+  },
+  {
+    "query": "my sword stroke needs more weight",
+    "term": "Damage feedback"
+  },
+  {
+    "query": "I can't tell when I hit an enemy",
+    "term": "Damage feedback"
+  },
+  {
+    "query": "the stab looks stiff",
+    "term": "Animation blending"
+  },
+  {
+    "query": "stab",
+    "term": "Thrust"
+  },
+  {
+    "query": "blocky sparks",
+    "term": "Hit spark"
+  },
+  {
+    "query": "I want sparks where my blade lands",
+    "term": "Hit spark"
+  },
+  {
+    "query": "the sparks look like giant square blocks",
+    "term": "Hit spark"
+  },
+  {
+    "query": "flash black and white for one frame when I land a punch",
+    "term": "Impact frame"
+  },
+  {
+    "query": "a white flash on the enemy I just hit",
+    "term": "Impact flash"
+  },
+  {
+    "query": "the hit should freeze for a few frames",
+    "term": "Hitstop"
+  },
+  {
+    "query": "show a little cross when my bullet hits",
+    "term": "Hit marker"
+  },
+  {
+    "query": "only keep the combo going if the first hit lands",
+    "term": "Hit confirm"
+  },
+  {
+    "query": "the enemy hit me at the same time",
+    "term": "Trade"
+  },
+  {
+    "query": "we both took damage at once",
+    "term": "Trade"
+  },
+  {
+    "query": "the sparks obscure the target",
+    "term": "Visual clutter"
+  },
+  {
+    "query": "too many explosions can't see the attack",
+    "term": "Visual clutter"
+  },
+  {
+    "query": "why does the model look so boxy",
+    "term": "Low-poly model"
+  },
+  {
+    "query": "the shapes look too boxy",
+    "term": "Shape language"
+  },
+  {
+    "query": "the whole image looks blocky",
+    "term": "Pixelation"
+  },
+  {
+    "query": "square edges on everything",
+    "term": "Aliasing"
+  },
+  {
+    "query": "I want to know how much this sells for",
+    "term": "Resale value"
+  },
+  {
+    "query": "how much will I get if I sell my spare sword",
+    "term": "Resale value"
+  },
+  {
+    "query": "what's the price for selling my sword",
+    "term": "Resale value"
+  },
+  {
+    "query": "how many coins does the armor cost to buy",
+    "term": "Purchase price"
+  },
+  {
+    "query": "sell my spare",
+    "term": "Sell item"
+  },
+  {
+    "query": "let us sell unused equipment",
+    "term": "Sell item"
+  },
+  {
+    "query": "sell the one I'm not using",
+    "term": "Sell item"
+  },
+  {
+    "query": "don't let me sell the weapon I'm holding",
+    "term": "Item lock"
+  },
+  {
+    "query": "keep my equipped weapon safe from being sold",
+    "term": "Item lock"
+  },
+  {
+    "query": "who buys my extra weapons",
+    "term": "Vendor"
+  },
+  {
+    "query": "which weapons are in my bag",
+    "term": "Inventory"
+  },
+  {
+    "query": "where is my spare sword",
+    "term": "Inventory"
+  },
+  {
+    "query": "what am I holding",
+    "term": "Active weapon"
+  },
+  {
+    "query": "show me which one I'm using",
+    "term": "Active weapon"
+  },
+  {
+    "query": "what have I got equipped",
+    "term": "Loadout"
+  },
+  {
+    "query": "I want to use the weapon I just picked up",
+    "term": "Equip"
+  },
+  {
+    "query": "don't equip everything I pick up",
+    "term": "Auto-equip"
+  },
+  {
+    "query": "don't put new weapons in my hand automatically",
+    "term": "Auto-equip"
+  },
+  {
+    "query": "after picking up a weapon swap back to the one I started with",
+    "term": "Weapon swap"
+  },
+  {
+    "query": "I want my original sword back",
+    "term": "Weapon swap"
+  },
+  {
+    "query": "put my old sword back in my hand",
+    "term": "Weapon swap"
+  },
+  {
+    "query": "get my original sword back after selling it",
+    "term": "Buyback"
+  },
+  {
+    "query": "the timer is too small on the couch",
+    "term": "HUD scaling"
+  },
+  {
+    "query": "I can't read those numbers from the sofa",
+    "term": "HUD scaling"
+  },
+  {
+    "query": "the timer should be in the middle at the top",
+    "term": "UI anchor"
+  },
+  {
+    "query": "keep the countdown centered along the top",
+    "term": "UI anchor"
+  },
+  {
+    "query": "stop moving when time runs out",
+    "term": "Movement lock"
+  },
+  {
+    "query": "freeze everyone once the clock hits zero",
+    "term": "Movement lock"
+  },
+  {
+    "query": "make everyone press a button before we continue",
+    "term": "Ready check"
+  },
+  {
+    "query": "wait until all the players have pressed ready",
+    "term": "Ready check"
+  },
+  {
+    "query": "show who is ready and who still needs to press the button",
+    "term": "Ready state"
+  },
+  {
+    "query": "holding jump should not confirm the next menu",
+    "term": "Input consumption"
+  },
+  {
+    "query": "give everyone time to loot after the wave",
+    "term": "Loot window"
+  },
+  {
+    "query": "how much time do we have left",
+    "term": "Countdown timer"
+  }
+]
