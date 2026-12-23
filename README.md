@@ -56,7 +56,7 @@ Closing the window keeps QuickVocab running. Open it again from the Dock or **Aa
 ## 📚 What it knows
 
 - **Interface parts:** buttons, toggles, sheets, breadcrumbs, toasts and more, in [`glossary/terms.json`](glossary/terms.json)
-- **99 backend and gaming words:** rate limiting, idempotent, hitbox, aggro and more, in [`glossary/concepts.json`](glossary/concepts.json)
+- **Technical vocabulary** covers rate limiting, idempotency, hitboxes, loot tables, attack timing and more, in [`glossary/concepts.json`](glossary/concepts.json)
 
 Something missing? Add a line to either file.
 

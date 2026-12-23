@@ -901,5 +901,739 @@
   "area": "gaming",
   "what": "Randomised runs where dying resets progress.",
   "say": "Keep one unlock between roguelike runs."
+ },
+ {
+  "term": "Startup",
+  "aka": [
+   "windup",
+   "wind up",
+   "attack startup",
+   "attack delay",
+   "attack buildup"
+  ],
+  "area": "gaming",
+  "what": "Time from starting an attack until its first possible hit.",
+  "say": "Give the first quick spear stab zero startup."
+ },
+ {
+  "term": "Active frames",
+  "aka": [
+   "hit window",
+   "damage window"
+  ],
+  "area": "gaming",
+  "what": "The part of an attack when its hitbox can connect.",
+  "say": "Keep the spear tip active through full extension."
+ },
+ {
+  "term": "Recovery",
+  "aka": [
+   "recovery frames",
+   "attack recovery",
+   "end lag",
+   "follow through"
+  ],
+  "area": "gaming",
+  "what": "How long the attacker stays committed after the hit window.",
+  "say": "Shorten recovery after a clean stab."
+ },
+ {
+  "term": "Input buffer",
+  "aka": [
+   "input buffering",
+   "queued input",
+   "early press"
+  ],
+  "area": "gaming",
+  "what": "A short period when an early button press waits until the action becomes legal.",
+  "say": "Buffer the next tap for four ticks and clear it on pause."
+ },
+ {
+  "term": "Cancel window",
+  "aka": [
+   "action cancel",
+   "dodge cancel",
+   "roll cancel",
+   "roll out of an attack"
+  ],
+  "area": "gaming",
+  "what": "When a move can interrupt the current action.",
+  "say": "Let me roll out of a successful hit sooner than a miss."
+ },
+ {
+  "term": "Hitstop",
+  "aka": [
+   "hit pause",
+   "impact freeze",
+   "hit stop"
+  ],
+  "area": "gaming",
+  "what": "A brief freeze on contact that gives a hit weight.",
+  "say": "Use a tiny hitstop on heavy impact."
+ },
+ {
+  "term": "Hitstun",
+  "aka": [
+   "hit stun",
+   "stun duration",
+   "hit reaction"
+  ],
+  "area": "gaming",
+  "what": "Time after a hit when the victim cannot act.",
+  "say": "After a jab, let the player recover before the next hit."
+ },
+ {
+  "term": "Stagger",
+  "aka": [
+   "flinch",
+   "poise break",
+   "interrupt attack"
+  ],
+  "area": "gaming",
+  "what": "An impact that interrupts a move or briefly throws someone off balance.",
+  "say": "Heavy strikes should stagger an unguarded enemy."
+ },
+ {
+  "term": "Knockback",
+  "aka": [
+   "pushback",
+   "shove",
+   "knocked back",
+   "knocks me back"
+  ],
+  "area": "gaming",
+  "what": "How far and in what direction a hit pushes a character.",
+  "say": "Make a head-on boar charge push me farther than a glancing hit."
+ },
+ {
+  "term": "Knockdown",
+  "aka": [
+   "knocked down",
+   "knocks me over",
+   "boar charge knocks me down",
+   "fall down",
+   "get knocked down"
+  ],
+  "area": "gaming",
+  "what": "A hit that puts a character on the ground before they get up.",
+  "say": "Show the fall and get-up after a direct charge."
+ },
+ {
+  "term": "Stun",
+  "aka": [
+   "stunned",
+   "paralysis",
+   "paralyzed",
+   "cannot move"
+  ],
+  "area": "gaming",
+  "what": "A temporary effect that stops movement or actions.",
+  "say": "Keep the electric stun short and show when control returns."
+ },
+ {
+  "term": "Stunlock",
+  "aka": [
+   "stun lock",
+   "chain stun",
+   "permanent stun"
+  ],
+  "area": "gaming",
+  "what": "Repeated hits keep someone from getting a chance to respond.",
+  "say": "Give me time to roll between stuns."
+ },
+ {
+  "term": "Invulnerability frames",
+  "aka": [
+   "iframes",
+   "i frames",
+   "invincibility frames"
+  ],
+  "area": "gaming",
+  "what": "Brief protection from damage during part of a move.",
+  "say": "Let the roll avoid a charge during its invulnerability frames."
+ },
+ {
+  "term": "Trade",
+  "aka": [
+   "hit trade",
+   "simultaneous hits",
+   "double hit"
+  ],
+  "area": "gaming",
+  "what": "Both fighters land an attack at nearly the same time.",
+  "say": "Let my spear hit even if the charging boar knocks me down."
+ },
+ {
+  "term": "Armor frames",
+  "aka": [
+   "hyper armor",
+   "super armor",
+   "interruption resistance"
+  ],
+  "area": "gaming",
+  "what": "A window when a hit can deal damage without interrupting a move.",
+  "say": "Keep a committed charge moving through a light hit."
+ },
+ {
+  "term": "Parry",
+  "aka": [
+   "timed block",
+   "perfect guard",
+   "deflect"
+  ],
+  "area": "gaming",
+  "what": "A timed defense that turns aside an incoming strike.",
+  "say": "Reward a late parry with an opening to counter."
+ },
+ {
+  "term": "Attack telegraph",
+  "aka": [
+   "telegraph",
+   "tell",
+   "warning circle",
+   "attack preview"
+  ],
+  "area": "gaming",
+  "what": "A cue that shows what an enemy is about to do.",
+  "say": "Hide ground warnings on Standard and keep the body tell."
+ },
+ {
+  "term": "Area of effect",
+  "aka": [
+   "aoe",
+   "aeo",
+   "damage radius",
+   "area attack"
+  ],
+  "area": "gaming",
+  "what": "The region affected by an attack or ability.",
+  "say": "Let a jump clear a ground shockwave."
+ },
+ {
+  "term": "Quick attack",
+  "aka": [
+   "light attack",
+   "fast attack",
+   "jab",
+   "weak attack"
+  ],
+  "area": "gaming",
+  "what": "A fast strike you can repeat between stronger moves.",
+  "say": "Let me chain quick attacks during heavy cooldown."
+ },
+ {
+  "term": "Heavy attack",
+  "aka": [
+   "strong attack",
+   "power attack",
+   "charged strike"
+  ],
+  "area": "gaming",
+  "what": "A more committed strike that hits hard or breaks guard.",
+  "say": "Make the heavy stab spend more stamina."
+ },
+ {
+  "term": "Attack speed",
+  "aka": [
+   "attack rate",
+   "attack cadence",
+   "faster attacks",
+   "spam quick attacks"
+  ],
+  "area": "gaming",
+  "what": "How many strikes a character can start per second.",
+  "say": "Measure the time between two quick hits."
+ },
+ {
+  "term": "Combo",
+  "aka": [
+   "attack chain",
+   "chain attacks",
+   "combo string"
+  ],
+  "area": "gaming",
+  "what": "A sequence of moves linked together.",
+  "say": "Keep my light combo fast all the way through."
+ },
+ {
+  "term": "Hold to repeat",
+  "aka": [
+   "hold to attack",
+   "button spam",
+   "autofire"
+  ],
+  "area": "gaming",
+  "what": "Holding a button repeats an action as it becomes available.",
+  "say": "Let me hold RB to repeat quick stabs."
+ },
+ {
+  "term": "Input latency",
+  "aka": [
+   "input lag",
+   "delayed controls",
+   "button delay"
+  ],
+  "area": "gaming",
+  "what": "Time from pressing a control to seeing its response.",
+  "say": "Measure input latency at 60 frames per second."
+ },
+ {
+  "term": "Animation blending",
+  "aka": [
+   "blend time",
+   "stiff movement",
+   "clunky animation"
+  ],
+  "area": "gaming",
+  "what": "How the pose changes from one animation to the next.",
+  "say": "Blend the last thrust into a running step."
+ },
+ {
+  "term": "Root motion",
+  "aka": [
+   "animation driven movement"
+  ],
+  "area": "gaming",
+  "what": "An animation moves the character through the world.",
+  "say": "Match a lunge's travel to its footwork."
+ },
+ {
+  "term": "Contact pose",
+  "aka": [
+   "impact pose",
+   "hit pose"
+  ],
+  "area": "gaming",
+  "what": "The shape of the attacker at the instant a hit connects.",
+  "say": "Line up the contact pose with the spear tip."
+ },
+ {
+  "term": "Silhouette",
+  "aka": [
+   "outline",
+   "shape readability"
+  ],
+  "area": "gaming",
+  "what": "The outline that lets you recognize a character at a distance.",
+  "say": "Keep my silhouette readable after adding a third arm."
+ },
+ {
+  "term": "Adaptive camera",
+  "aka": [
+   "dynamic camera",
+   "camera framing",
+   "zoom out"
+  ],
+  "area": "gaming",
+  "what": "A view that adjusts to player spread or action.",
+  "say": "Zoom out gently as four players separate."
+ },
+ {
+  "term": "Occlusion",
+  "aka": [
+   "blocked view",
+   "hidden behind scenery"
+  ],
+  "area": "gaming",
+  "what": "Something nearer the camera hides an important object.",
+  "say": "Fade roofs that hide the player."
+ },
+ {
+  "term": "Reinforcements",
+  "aka": [
+   "extra enemies",
+   "replacement spawns",
+   "enemy reinforcements"
+  ],
+  "area": "gaming",
+  "what": "New enemies that join a battle in progress.",
+  "say": "Send replacements in small groups."
+ },
+ {
+  "term": "Spawn weighting",
+  "aka": [
+   "spawn weights",
+   "enemy frequency",
+   "spawn odds"
+  ],
+  "area": "gaming",
+  "what": "How likely each enemy is to appear compared with the others.",
+  "say": "Reduce repeat boars without removing them."
+ },
+ {
+  "term": "Wave",
+  "aka": [
+   "enemy wave",
+   "round of enemies"
+  ],
+  "area": "gaming",
+  "what": "A group of enemies that must be cleared to move on.",
+  "say": "Wait for all reinforcements before ending the wave."
+ },
+ {
+  "term": "Enemy cap",
+  "aka": [
+   "active enemy limit",
+   "alive cap",
+   "maximum enemies"
+  ],
+  "area": "gaming",
+  "what": "The most enemies allowed to be alive at once.",
+  "say": "Raise the cap gradually toward thirty in later rounds."
+ },
+ {
+  "term": "Terrain hazard",
+  "aka": [
+   "environmental hazard",
+   "floor trap"
+  ],
+  "area": "gaming",
+  "what": "A dangerous part of the level that affects movement or health.",
+  "say": "Let me knock enemies into hazards too."
+ },
+ {
+  "term": "Loot drop",
+  "aka": [
+   "item drop",
+   "enemy drop",
+   "dropped item"
+  ],
+  "area": "gaming",
+  "what": "An item left in the world when an enemy dies.",
+  "say": "Give an ordinary kill at most one loot drop."
+ },
+ {
+  "term": "Drop rate",
+  "aka": [
+   "drop chance",
+   "drop odds",
+   "how often items drop",
+   "loot probability"
+  ],
+  "area": "gaming",
+  "what": "The chance that a kill gives an item.",
+  "say": "Set the overall drop rate to 35 percent."
+ },
+ {
+  "term": "No drop",
+  "aka": [
+   "empty roll",
+   "nothing drops",
+   "no loot"
+  ],
+  "area": "gaming",
+  "what": "A valid loot result that gives no item.",
+  "say": "Leave 65 percent of ordinary kills empty."
+ },
+ {
+  "term": "Weighted random selection",
+  "aka": [
+   "weighted roll",
+   "weighted choice",
+   "probability weights"
+  ],
+  "area": "gaming",
+  "what": "Choosing one result with odds set by its weight.",
+  "say": "Roll once for an organ, weapon, armor or nothing."
+ },
+ {
+  "term": "Random seed",
+  "aka": [
+   "rng seed",
+   "run seed",
+   "seeded run"
+  ],
+  "area": "gaming",
+  "what": "A starting value that can reproduce the same random choices.",
+  "say": "Use one seed to compare the same wave twice."
+ },
+ {
+  "term": "Item rarity",
+  "aka": [
+   "rarity tier",
+   "gear rarity",
+   "item quality"
+  ],
+  "area": "gaming",
+  "what": "An item's grade, often related to scarcity and value.",
+  "say": "Label the rarity of each dropped organ."
+ },
+ {
+  "term": "Resale value",
+  "aka": [
+   "sell price",
+   "vendor price",
+   "what it sells for"
+  ],
+  "area": "gaming",
+  "what": "How many coins a merchant pays for an item.",
+  "say": "Pay less for organs than equipment of equal rarity."
+ },
+ {
+  "term": "Pickup radius",
+  "aka": [
+   "pickup range",
+   "grab distance",
+   "interact range"
+  ],
+  "area": "gaming",
+  "what": "How close you need to stand to collect a drop.",
+  "say": "Only offer pickups in reach with a clear path."
+ },
+ {
+  "term": "Pickup prompt",
+  "aka": [
+   "interact prompt",
+   "pick up key"
+  ],
+  "area": "gaming",
+  "what": "A button label that tells the player how to take a nearby item.",
+  "say": "Show X or E beside the closest drop."
+ },
+ {
+  "term": "Loot window",
+  "aka": [
+   "loot timer",
+   "scavenge timer",
+   "time to pick up drops",
+   "looting phase"
+  ],
+  "area": "gaming",
+  "what": "Time after a fight when players can move and gather drops.",
+  "say": "Give us 90 seconds and let us leave early."
+ },
+ {
+  "term": "Countdown timer",
+  "aka": [
+   "countdown",
+   "remaining time",
+   "time left"
+  ],
+  "area": "gaming",
+  "what": "A visible clock that counts down to a deadline.",
+  "say": "Show a bold top-center countdown and a clear prompt at zero."
+ },
+ {
+  "term": "Loot draft",
+  "aka": [
+   "exclusive picks",
+   "boss rewards",
+   "unique boss loot"
+  ],
+  "area": "gaming",
+  "what": "Players take turns or choose from one shared reward pool.",
+  "say": "Let everyone claim one organ and mark taken parts."
+ },
+ {
+  "term": "Inventory lock",
+  "aka": [
+   "inventory locked",
+   "combat lock",
+   "can't open inventory"
+  ],
+  "area": "gaming",
+  "what": "A rule that prevents opening the item menu during combat.",
+  "say": "Allow pickups during a wave but lock inventory until it ends."
+ },
+ {
+  "term": "Inventory",
+  "aka": [
+   "bag",
+   "backpack",
+   "organ case"
+  ],
+  "area": "gaming",
+  "what": "The items a player currently carries.",
+  "say": "Show which organs are stored and which are installed."
+ },
+ {
+  "term": "Loadout",
+  "aka": [
+   "equipped gear",
+   "equipment setup"
+  ],
+  "area": "gaming",
+  "what": "The gear and abilities a player has equipped.",
+  "say": "Picking up a weapon should leave my loadout alone."
+ },
+ {
+  "term": "Equipment slot",
+  "aka": [
+   "gear slot",
+   "armor slot"
+  ],
+  "area": "gaming",
+  "what": "A position for one worn item or attached part.",
+  "say": "Show which boots I replace when I equip a new pair."
+ },
+ {
+  "term": "Graft",
+  "aka": [
+   "organ implant",
+   "organ surgery",
+   "transplant"
+  ],
+  "area": "gaming",
+  "what": "A body part installed into a character or living item.",
+  "say": "Preview the donor effect before installing a graft."
+ },
+ {
+  "term": "Stat preview",
+  "aka": [
+   "compare stats",
+   "stat comparison"
+  ],
+  "area": "gaming",
+  "what": "A preview of how an item or choice would change your stats.",
+  "say": "Show the stamina gain before replacing lungs."
+ },
+ {
+  "term": "Withdrawal",
+  "aka": [
+   "withdrawal effect",
+   "dependency penalty"
+  ],
+  "area": "gaming",
+  "what": "A penalty triggered when a character stops using something they depend on.",
+  "say": "Explain what will happen if I skip the next dose."
+ },
+ {
+  "term": "Hidden cost",
+  "aka": [
+   "unrevealed penalty",
+   "sealed drawback"
+  ],
+  "area": "gaming",
+  "what": "A price or penalty the player cannot fully see before choosing.",
+  "say": "Let the right eyes reveal a hidden cost."
+ },
+ {
+  "term": "Risk and reward",
+  "aka": [
+   "risk reward"
+  ],
+  "area": "gaming",
+  "what": "The benefit offered for accepting a danger.",
+  "say": "Offer more healing in exchange for a harsher curse."
+ },
+ {
+  "term": "Trade-off",
+  "aka": [
+   "tradeoff",
+   "benefit and drawback"
+  ],
+  "area": "gaming",
+  "what": "What a player gives up to gain another advantage.",
+  "say": "Give faster legs a modest stamina cost."
+ },
+ {
+  "term": "Unlock condition",
+  "aka": [
+   "unlock requirement",
+   "achievement unlock"
+  ],
+  "area": "gaming",
+  "what": "What a player must accomplish to gain access to something.",
+  "say": "Show what unlocks each traveler."
+ },
+ {
+  "term": "Damage absorption",
+  "aka": [
+   "damage shield",
+   "damage soak"
+  ],
+  "area": "gaming",
+  "what": "How much incoming damage a shield or effect can take for you.",
+  "say": "Show how much of the blow my armor absorbed."
+ },
+ {
+  "term": "Damage feedback",
+  "aka": [
+   "hit feedback",
+   "hurt cue"
+  ],
+  "area": "gaming",
+  "what": "Visual, sound or controller cues showing that a hit landed.",
+  "say": "Give heavy impacts a distinct sound and body reaction."
+ },
+ {
+  "term": "Stamina bar",
+  "aka": [
+   "energy meter",
+   "stamina meter"
+  ],
+  "area": "gaming",
+  "what": "A display of the energy available for actions.",
+  "say": "Show how much stamina a roll will cost."
+ },
+ {
+  "term": "Focus indicator",
+  "aka": [
+   "selection outline",
+   "controller focus"
+  ],
+  "area": "gaming",
+  "what": "A visible mark on the control or item currently selected.",
+  "say": "Keep the selected item clear when I use a gamepad."
+ },
+ {
+  "term": "Visual clutter",
+  "aka": [
+   "busy screen",
+   "crowded hud"
+  ],
+  "area": "gaming",
+  "what": "Too many competing details make important information hard to see.",
+  "say": "Only label the nearest item in a crowded fight."
+ },
+ {
+  "term": "Safe area",
+  "aka": [
+   "title safe",
+   "screen margins",
+   "overscan"
+  ],
+  "area": "gaming",
+  "what": "The region where text and controls stay visible on a TV.",
+  "say": "Keep the loot timer inside the safe area."
+ },
+ {
+  "term": "Color palette",
+  "aka": [
+   "colour palette",
+   "biome colors"
+  ],
+  "area": "gaming",
+  "what": "The set of colors that gives a scene a consistent look.",
+  "say": "Change the palette to match each biome."
+ },
+ {
+  "term": "Establishing shot",
+  "aka": [
+   "wide opening shot"
+  ],
+  "area": "gaming",
+  "what": "A wide view introducing a location and its scale.",
+  "say": "Show the frozen city before following the hunter."
+ },
+ {
+  "term": "A/B test",
+  "aka": [
+   "ab test",
+   "compare two versions"
+  ],
+  "area": "gaming",
+  "what": "A comparison that changes one thing and measures the result.",
+  "say": "Compare two attack timings on the same encounter."
+ },
+ {
+  "term": "Toast",
+  "aka": [
+   "pickup notification",
+   "temporary message"
+  ],
+  "area": "gaming",
+  "what": "A brief message that fades without requiring a response.",
+  "say": "Show a short message when an organ enters the case."
  }
 ]

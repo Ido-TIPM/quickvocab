@@ -48,6 +48,9 @@ if CommandLine.arguments.contains("--selftest") {
         ("enemy wants to attack me", "Aggro"), ("wait before I can use the ability again", "Cooldown"),
         ("making a weapon weaker", "Nerf"), ("level generated randomly by rules", "Procedural generation"),
         ("on screen health and ammo", "HUD"), ("snapping back because of lag", "Rubber banding"),
+        ("how far a hit pushes me", "Knockback"), ("time to pick up drops", "Loot window"),
+        ("delay before the attack hits", "Startup"), ("what it sells for", "Resale value"),
+        ("when can I roll out of an attack", "Cancel window"), ("one organ each from a boss", "Loot draft"),
         ("run on a schedule", "Cron job"), ("rows that stay but marked deleted", "Soft delete")]
     for (q, want) in asks { precondition(search(q, concepts).prefix(3).contains { $0.term == want }, "ask failed: \(q)") }
     print("selftest ok (\(glossary.count) UI terms, \(concepts.count) concepts)")

@@ -6,24 +6,39 @@ $path = Join-Path $PSScriptRoot '..\glossary\terms.json'
 $glossary = Get-Content -Raw -Encoding UTF8 $path | ConvertFrom-Json
 
 # Windows PowerShell 5.1 hands a JSON array over as ONE object; foreach unrolls it (found by CI: 1 concept instead of 99).
-$raw = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '..\glossary\concepts.json') | ConvertFrom-Json
+$data = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '..\glossary\concepts.json')
+$raw = $data | ConvertFrom-Json
 $concepts = @(foreach ($c in $raw) { $c })
 $stop = 'what','that','this','with','when','word','term','called','does','have','from','thing','make','like','your','about','which','where','there','their'
 function Get-Norm($s) { -join ($s.ToLower().ToCharArray() | Where-Object { [char]::IsLetterOrDigit($_) -or $_ -eq '+' -or $_ -eq '*' }) }
+# Normalize the shared glossary once instead of once per character typed.
+$conceptIndex = foreach ($entry in $concepts) {
+  [pscustomobject]@{
+    Concept = $entry
+    Names = @(@($entry.term) + @($entry.aka) | ForEach-Object { Get-Norm $_ })
+    Summary = Get-Norm $entry.what
+    Hay = ($entry.what + ' ' + $entry.say + ' ' + ($entry.aka -join ' ')).ToLower()
+  }
+}
 # Typed lookup: exact name beats prefix beats words inside the definition; a question in plain words scores by shared words.
 function Search-Concepts($q) {
   $n = Get-Norm $q
   if (-not $n) { return @() }
   $ws = @($q.ToLower() -split '[^a-z]+' | Where-Object { $_.Length -gt 3 -and $stop -notcontains $_ })
-  $scored = foreach ($c in $concepts) {
-    $names = @($c.term) + @($c.aka) | ForEach-Object { Get-Norm $_ }
+  $scored = foreach ($entry in $conceptIndex) {
+    $c = $entry.Concept
+    $names = $entry.Names
     $s = 0
     if ($names -contains $n) { $s = 4 }
-    elseif (@($names | Where-Object { $_.StartsWith($n) }).Count) { $s = 3 }
-    elseif (@($names | Where-Object { $_.Contains($n) }).Count) { $s = 2 }
-    elseif ((Get-Norm $c.what).Contains($n) -or $c.area.Contains($n)) { $s = 1 }
-    $hay = ($c.what + ' ' + $c.say + ' ' + ($c.aka -join ' ')).ToLower()
-    $o = @($ws | Where-Object { $hay.Contains($_.TrimEnd('s')) }).Count
+    else {
+      foreach ($name in $names) {
+        if ($name.StartsWith($n)) { $s = 3; break }
+        if ($name.Contains($n)) { $s = 2 }
+      }
+      if (!$s -and ($entry.Summary.Contains($n) -or $c.area.Contains($n))) { $s = 1 }
+    }
+    $o = 0
+    foreach ($word in $ws) { if ($entry.Hay.Contains($word.TrimEnd('s'))) { $o++ } }
     if ($s * 10 + $o -gt 0) { [pscustomobject]@{ C = $c; Score = $s * 10 + $o } }
   }
   @($scored | Sort-Object Score -Descending | ForEach-Object { $_.C })
@@ -133,12 +148,17 @@ if ($SelfTest) {
   Check ((Get-ClassicType 'Edit' 0) -eq 'Edit') 'classic edit'
   Check ($null -eq (Get-ClassicType 'Chrome_WidgetWin_1' 0)) 'not classic'
   $r = @(Search-Concepts 'agg')
-  Check ($concepts.Count -eq 99) "all 99 concepts load, got $($concepts.Count)"
+  $expected = [regex]::Matches($data, '"term"\s*:').Count
+  Check ($expected -ge 167 -and $concepts.Count -eq $expected) "all $expected concepts load, got $($concepts.Count)"
+  Check (@($concepts.term | Sort-Object -Unique).Count -eq $expected) 'distinct concepts'
   Check ($r.Count -gt 0 -and $r[0].term -eq 'Aggro') ('prefix search: got ' + $r.Count + ' results: ' + (($r | Select-Object -First 3 | ForEach-Object { $_.term }) -join ', ') + ' | concepts loaded: ' + $concepts.Count + ' | type ' + $concepts.GetType().Name)
   $asks = @{ 'limit how many requests one user can make' = 'Rate limiting'; 'keeping a copy of slow results' = 'Cache'
              'two things waiting on each other' = 'Deadlock'; 'enemy wants to attack me' = 'Aggro'
              'wait before I can use the ability again' = 'Cooldown'; 'snapping back because of lag' = 'Rubber banding'
-             'run on a schedule' = 'Cron job'; 'on screen health and ammo' = 'HUD' }
+             'run on a schedule' = 'Cron job'; 'on screen health and ammo' = 'HUD'
+             'how far a hit pushes me' = 'Knockback'; 'time to pick up drops' = 'Loot window'
+             'delay before the attack hits' = 'Startup'; 'what it sells for' = 'Resale value'
+             'when can I roll out of an attack' = 'Cancel window'; 'one organ each from a boss' = 'Loot draft' }
   foreach ($q in $asks.Keys) { Check (@(Search-Concepts $q | Select-Object -First 3 | ForEach-Object { $_.term }) -contains $asks[$q]) "ask: $q" }
   foreach ($k in $roles.Values) { Check ($glossary.PSObject.Properties[$k]) "glossary has $k" }
   'selftest ok'
@@ -254,8 +274,9 @@ $out = New-Label $lookup $hint 12 98 476 370 13 $white
 
 $box.add_TextChanged({
   $q = $box.Text
-  $blocks = @(Search-Concepts $q | Select-Object -First 4 | ForEach-Object { "$($_.term)  ($($_.area))`n$($_.what)`n$lq$($_.say)$rq" })
-  if ($blocks.Count) { $state.Say = @(Search-Concepts $q)[0].say }
+  $matchesForQuery = @(Search-Concepts $q | Select-Object -First 4)
+  $blocks = @($matchesForQuery | ForEach-Object { "$($_.term)  ($($_.area))`n$($_.what)`n$lq$($_.say)$rq" })
+  if ($blocks.Count) { $state.Say = $matchesForQuery[0].say }
   if ($q.Length -gt 1) {
     $blocks += @($glossary.PSObject.Properties | Where-Object { $_.Value[0].ToLower().Contains($q.ToLower()) } | Select-Object -First 2 |
       ForEach-Object { "$($_.Value[0])  (ui)`n$lq$($_.Value[1])$rq" })
