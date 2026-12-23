@@ -1,0 +1,1042 @@
+[
+  {
+    "query": "can't tell who's my player",
+    "term": "Player marker"
+  },
+  {
+    "query": "I keep losing my guy when there are four of us",
+    "term": "Player marker"
+  },
+  {
+    "query": "which of these characters am I",
+    "term": "Player marker"
+  },
+  {
+    "query": "I want to see which character belongs to me",
+    "term": "Player marker"
+  },
+  {
+    "query": "the picture should wobble a little on big hits",
+    "term": "Camera shake"
+  },
+  {
+    "query": "the top of the screen moves before the bottom",
+    "term": "Screen tearing"
+  },
+  {
+    "query": "why does the ground look blurry until I get closer",
+    "term": "Texture streaming"
+  },
+  {
+    "query": "two floors flicker through each other",
+    "term": "Z-fighting"
+  },
+  {
+    "query": "make the cracks catch the light without adding more triangles",
+    "term": "Normal map"
+  },
+  {
+    "query": "put a thin light around the character to separate them from the background",
+    "term": "Rim light"
+  },
+  {
+    "query": "keep the face sharp and soften the background",
+    "term": "Depth of field"
+  },
+  {
+    "query": "give all the scenes the same warm evening look",
+    "term": "Color grading"
+  },
+  {
+    "query": "turn the camera left without moving it",
+    "term": "Camera pan"
+  },
+  {
+    "query": "look up from their shoes to their face",
+    "term": "Camera tilt"
+  },
+  {
+    "query": "move the whole camera closer to the hero",
+    "term": "Dolly shot"
+  },
+  {
+    "query": "bring the view closer without moving the camera",
+    "term": "Camera zoom"
+  },
+  {
+    "query": "follow the character from the side as they run",
+    "term": "Tracking shot"
+  },
+  {
+    "query": "switch focus from my hand to the enemy in the distance",
+    "term": "Rack focus"
+  },
+  {
+    "query": "fill the screen with the character's face",
+    "term": "Close-up"
+  },
+  {
+    "query": "show the entire room and everyone in it",
+    "term": "Wide shot"
+  },
+  {
+    "query": "show the conversation from just behind her shoulder",
+    "term": "Over-the-shoulder shot"
+  },
+  {
+    "query": "turn the footsteps up and the background music down",
+    "term": "Audio mix"
+  },
+  {
+    "query": "lower the music automatically while people talk",
+    "term": "Ducking"
+  },
+  {
+    "query": "let the sounds get quieter as I walk away",
+    "term": "Sound attenuation"
+  },
+  {
+    "query": "muffle the sound when a wall is in the way",
+    "term": "Audio occlusion"
+  },
+  {
+    "query": "make their voice echo like they're in a cave",
+    "term": "Reverb"
+  },
+  {
+    "query": "add the little sounds of boots and clothes moving",
+    "term": "Foley"
+  },
+  {
+    "query": "let me tell the teams apart even if I can't see red or green",
+    "term": "Color independence"
+  },
+  {
+    "query": "the buttons are hard to hit with my thumb",
+    "term": "Target size"
+  },
+  {
+    "query": "let me turn off those bright flashes during fights",
+    "term": "Reduced flashing"
+  },
+  {
+    "query": "show me who is talking in the subtitles",
+    "term": "Speaker identification"
+  },
+  {
+    "query": "describe what's happening when nobody is talking",
+    "term": "Audio description"
+  },
+  {
+    "query": "turn my rambling into a clear technical request",
+    "term": "Prompt rewriting"
+  },
+  {
+    "query": "make it use only the notes I gave it",
+    "term": "Grounding"
+  },
+  {
+    "query": "the assistant keeps inventing features we don't have",
+    "term": "Hallucination"
+  },
+  {
+    "query": "I need the answer to always have the same fields",
+    "term": "Structured output"
+  },
+  {
+    "query": "turn what I say out loud into text",
+    "term": "Speech recognition"
+  },
+  {
+    "query": "read the reply out loud",
+    "term": "Text-to-speech"
+  },
+  {
+    "query": "why did it forget the beginning of the conversation",
+    "term": "Context window"
+  },
+  {
+    "query": "find a phrase with the same meaning even when I say it differently",
+    "term": "Semantic search"
+  },
+  {
+    "query": "send the results a page at a time",
+    "term": "Pagination"
+  },
+  {
+    "query": "send several requests together in one call",
+    "term": "Batch request"
+  },
+  {
+    "query": "show the answer as it arrives instead of waiting for all of it",
+    "term": "Response streaming"
+  },
+  {
+    "query": "how can I tell if the request worked",
+    "term": "HTTP status code"
+  },
+  {
+    "query": "give a retry the same number so I don't get charged twice",
+    "term": "Idempotency key"
+  },
+  {
+    "query": "keep the old mobile app working while we release the new API",
+    "term": "API versioning"
+  },
+  {
+    "query": "clicking buy twice shouldn't make two orders",
+    "term": "Idempotent"
+  },
+  {
+    "query": "if two people grab the same thing at once only one should get it",
+    "term": "Race condition"
+  },
+  {
+    "query": "save both changes together or cancel both",
+    "term": "Transaction"
+  },
+  {
+    "query": "send the email in the background so the screen doesn't hang",
+    "term": "Worker"
+  },
+  {
+    "query": "run this cleanup every night",
+    "term": "Cron job"
+  },
+  {
+    "query": "stop one user from making too many requests at once",
+    "term": "Rate limiting"
+  },
+  {
+    "query": "stop showing the old score after I update it",
+    "term": "Cache invalidation"
+  },
+  {
+    "query": "add more servers when everyone logs in at once",
+    "term": "Autoscaling"
+  },
+  {
+    "query": "turn the servers off when nobody is using them",
+    "term": "Scale to zero"
+  },
+  {
+    "query": "where should I put uploaded pictures and videos",
+    "term": "Object storage"
+  },
+  {
+    "query": "cap how much memory each container can use",
+    "term": "Resource limit"
+  },
+  {
+    "query": "delete recordings automatically after a month",
+    "term": "Storage lifecycle"
+  },
+  {
+    "query": "keep the column names in view when I scroll down",
+    "term": "Sticky positioning"
+  },
+  {
+    "query": "add some space between the cards without changing the outside edge",
+    "term": "Gap"
+  },
+  {
+    "query": "the dropdown menu shows up behind the picture",
+    "term": "Z-index"
+  },
+  {
+    "query": "fill the box with the photo without squashing it",
+    "term": "Object-fit"
+  },
+  {
+    "query": "the page should fit a phone and a laptop",
+    "term": "Responsive design"
+  },
+  {
+    "query": "let the title grow with the screen but don't let it get huge",
+    "term": "CSS clamp"
+  },
+  {
+    "query": "some people are listed twice in this spreadsheet",
+    "term": "Deduplication"
+  },
+  {
+    "query": "save the list as something I can open in a spreadsheet",
+    "term": "CSV"
+  },
+  {
+    "query": "catch bad dates and missing names when I import the file",
+    "term": "Data validation"
+  },
+  {
+    "query": "tell me how old the numbers in this report are",
+    "term": "Data freshness"
+  },
+  {
+    "query": "show the event in each player's local time",
+    "term": "Time zone"
+  },
+  {
+    "query": "where did this number in the dashboard come from",
+    "term": "Data lineage"
+  },
+  {
+    "query": "combine the sales into one total per day",
+    "term": "Data aggregation"
+  },
+  {
+    "query": "two people shouldn't be allowed to pick the same username",
+    "term": "Unique constraint"
+  },
+  {
+    "query": "update the record if it exists or create it if it doesn't",
+    "term": "Upsert"
+  },
+  {
+    "query": "list all players even the ones who haven't played yet",
+    "term": "Left join"
+  },
+  {
+    "query": "don't let an order point to a customer who doesn't exist",
+    "term": "Foreign key"
+  },
+  {
+    "query": "when we both edit a row my changes disappear",
+    "term": "Lost update"
+  },
+  {
+    "query": "bring the database back to the minute before the mistake",
+    "term": "Point-in-time recovery"
+  },
+  {
+    "query": "let me search for words anywhere in the item description",
+    "term": "Full-text search"
+  },
+  {
+    "query": "the menus and the characters look like they came from different games",
+    "term": "Art direction"
+  },
+  {
+    "query": "collect images to agree on the look and feel before we draw anything",
+    "term": "Mood board"
+  },
+  {
+    "query": "sketch a few possible looks for the city before we build it",
+    "term": "Concept art"
+  },
+  {
+    "query": "move the character off center so they're about a third of the way across",
+    "term": "Rule of thirds"
+  },
+  {
+    "query": "I can't tell which button I should look at first",
+    "term": "Visual hierarchy"
+  },
+  {
+    "query": "give the page some breathing room",
+    "term": "White space"
+  },
+  {
+    "query": "use the same color for every warning",
+    "term": "Semantic color"
+  },
+  {
+    "query": "change the main color once and have every screen update",
+    "term": "Design token"
+  },
+  {
+    "query": "which colors should we use together",
+    "term": "Color palette"
+  },
+  {
+    "query": "launch the app when I turn on my computer",
+    "term": "Login item"
+  },
+  {
+    "query": "closing the window should leave it running by the clock",
+    "term": "System tray"
+  },
+  {
+    "query": "opening the app again should bring back the first window",
+    "term": "Single instance"
+  },
+  {
+    "query": "reload the settings when I edit the file",
+    "term": "File watcher"
+  },
+  {
+    "query": "put my window back where I left it on the other monitor",
+    "term": "Window state restoration"
+  },
+  {
+    "query": "I need the thing I copied before this one",
+    "term": "Clipboard history"
+  },
+  {
+    "query": "undo a change that's already been pushed",
+    "term": "Git revert"
+  },
+  {
+    "query": "save this unfinished work while I switch branches",
+    "term": "Git stash"
+  },
+  {
+    "query": "don't add my generated files to the repo",
+    "term": "Git ignore"
+  },
+  {
+    "query": "where is the finished installer that the build made",
+    "term": "Build artifact"
+  },
+  {
+    "query": "let me turn on a new feature without shipping a new build",
+    "term": "Feature flag"
+  },
+  {
+    "query": "let me try this change on its own site before we merge",
+    "term": "Preview environment"
+  },
+  {
+    "query": "stop baking my folder path into the app",
+    "term": "Hardcoding"
+  },
+  {
+    "query": "let me change the settings without rebuilding the app",
+    "term": "Configuration file"
+  },
+  {
+    "query": "old save files still need to work",
+    "term": "Backward compatibility"
+  },
+  {
+    "query": "stop on this line so I can see what's in the variables",
+    "term": "Breakpoint"
+  },
+  {
+    "query": "wait until I stop typing before searching",
+    "term": "Debouncing"
+  },
+  {
+    "query": "while I drag this slider only update the graph ten times a second",
+    "term": "Event throttling"
+  },
+  {
+    "query": "show my change right away and undo it if the save fails",
+    "term": "Optimistic UI"
+  },
+  {
+    "query": "don't draw all ten thousand rows when I can only see twenty",
+    "term": "List virtualization"
+  },
+  {
+    "query": "draw the shots in order before we film them",
+    "term": "Storyboard"
+  },
+  {
+    "query": "play the sketches back with rough timing and sound",
+    "term": "Animatic"
+  },
+  {
+    "query": "write down every angle we need to record",
+    "term": "Shot list"
+  },
+  {
+    "query": "fade one shot into the next",
+    "term": "Crossfade"
+  },
+  {
+    "query": "cut from a circle in one shot to a matching shape in the next",
+    "term": "Match cut"
+  },
+  {
+    "query": "why are there black bars above and below the video",
+    "term": "Letterboxing"
+  },
+  {
+    "query": "keep the whole vertical clip with black bars on the sides",
+    "term": "Pillarboxing"
+  },
+  {
+    "query": "the words don't match the lips",
+    "term": "Audio sync"
+  },
+  {
+    "query": "the voices start in sync but get farther behind over time",
+    "term": "Audio drift"
+  },
+  {
+    "query": "get the fan noise out of my microphone",
+    "term": "Noise suppression"
+  },
+  {
+    "query": "mute my mic automatically when I stop talking",
+    "term": "Noise gate"
+  },
+  {
+    "query": "take some of the harsh high sounds out of the voice",
+    "term": "Equalization"
+  },
+  {
+    "query": "make the clips sound about equally loud",
+    "term": "Loudness normalization"
+  },
+  {
+    "query": "let the music fade away gradually at the end",
+    "term": "Audio fade"
+  },
+  {
+    "query": "let me edit the voice and music separately",
+    "term": "Audio track"
+  },
+  {
+    "query": "why do some updates never reach the other player",
+    "term": "Packet loss"
+  },
+  {
+    "query": "how long does it take to go to the server and back",
+    "term": "Round-trip time"
+  },
+  {
+    "query": "my ping keeps jumping up and down",
+    "term": "Jitter"
+  },
+  {
+    "query": "how much data can get through in a second",
+    "term": "Bandwidth"
+  },
+  {
+    "query": "run the site on just my computer",
+    "term": "Localhost"
+  },
+  {
+    "query": "two local apps are trying to listen on the same number",
+    "term": "Network port"
+  },
+  {
+    "query": "the app uses more memory every time I open and close the same screen",
+    "term": "Memory leak"
+  },
+  {
+    "query": "can we reuse the bullets instead of making thousands of new ones",
+    "term": "Object pooling"
+  },
+  {
+    "query": "the processor is maxed out but my graphics card is barely working",
+    "term": "CPU-bound"
+  },
+  {
+    "query": "it's slower than the last version",
+    "term": "Performance regression"
+  },
+  {
+    "query": "time the same task on both versions and compare",
+    "term": "Benchmark"
+  },
+  {
+    "query": "speed up the code that runs most often",
+    "term": "Hot path"
+  },
+  {
+    "query": "keep the store working when recommendations go down",
+    "term": "Graceful degradation"
+  },
+  {
+    "query": "automatically switch to the backup server if this one goes down",
+    "term": "Failover"
+  },
+  {
+    "query": "we get so many alerts we ignore them",
+    "term": "Alert fatigue"
+  },
+  {
+    "query": "what percentage of requests failed",
+    "term": "Error rate"
+  },
+  {
+    "query": "write up why we went down and how to stop it happening again",
+    "term": "Postmortem"
+  },
+  {
+    "query": "give the app only the permissions it needs",
+    "term": "Least privilege"
+  },
+  {
+    "query": "only editors should be allowed to change these pages",
+    "term": "Role-based access control"
+  },
+  {
+    "query": "log me out if I haven't used the app for a while",
+    "term": "Session timeout"
+  },
+  {
+    "query": "keep a record of who changed each setting",
+    "term": "Audit log"
+  },
+  {
+    "query": "write a test so this bug doesn't come back",
+    "term": "Regression test"
+  },
+  {
+    "query": "the same test sometimes passes and sometimes fails",
+    "term": "Flaky test"
+  },
+  {
+    "query": "tell me if the page looks different after my changes",
+    "term": "Visual regression test"
+  },
+  {
+    "query": "check that the build starts and the important things still work",
+    "term": "Smoke test"
+  },
+  {
+    "query": "leave the game running overnight and see if it slows down",
+    "term": "Soak test"
+  },
+  {
+    "query": "put more space between lines of text",
+    "term": "Line height"
+  },
+  {
+    "query": "spread the letters out a little",
+    "term": "Tracking"
+  },
+  {
+    "query": "these two letters are too close together",
+    "term": "Kerning"
+  },
+  {
+    "query": "keep the numbers in the countdown from shifting sideways",
+    "term": "Tabular figures"
+  },
+  {
+    "query": "cut off the description after two lines",
+    "term": "Line clamp"
+  },
+  {
+    "query": "use another font for the symbols this one can't draw",
+    "term": "Font fallback"
+  },
+  {
+    "query": "I keep mixing up the number one and the letter l",
+    "term": "Legibility"
+  },
+  {
+    "query": "show a little explanation when I hover over this icon",
+    "term": "Tooltip"
+  },
+  {
+    "query": "show more options when I right click",
+    "term": "Context menu"
+  },
+  {
+    "query": "what do we show before they've added anything",
+    "term": "Empty state"
+  },
+  {
+    "query": "let me take back what I just did",
+    "term": "Undo"
+  },
+  {
+    "query": "show the list on the left and details on the right",
+    "term": "Split view"
+  },
+  {
+    "query": "show a little saved message that goes away by itself",
+    "term": "Toast"
+  },
+  {
+    "query": "walk people through the basics the first time they open it",
+    "term": "Onboarding"
+  },
+  {
+    "query": "stop me deleting the wrong thing by accident",
+    "term": "Error prevention"
+  },
+  {
+    "query": "watch someone try the app without helping them",
+    "term": "Usability testing"
+  },
+  {
+    "query": "nobody can find where to change the settings",
+    "term": "Discoverability"
+  },
+  {
+    "query": "where should I put everything in the frame",
+    "term": "Visual composition"
+  },
+  {
+    "query": "show some extra footage over my narration",
+    "term": "B-roll"
+  },
+  {
+    "query": "can we hear the next scene before we see it",
+    "term": "J-cut"
+  },
+  {
+    "query": "let the previous voice keep playing after we cut away",
+    "term": "L-cut"
+  },
+  {
+    "query": "cut back and forth between the two speakers",
+    "term": "Shot reverse shot"
+  },
+  {
+    "query": "how big is the difference between the loudest and quietest parts of the recording",
+    "term": "Audio dynamic range"
+  },
+  {
+    "query": "bring the quiet and loud parts closer together",
+    "term": "Dynamic compression"
+  },
+  {
+    "query": "don't let the loudest sounds go above the ceiling",
+    "term": "Limiter"
+  },
+  {
+    "query": "why does my microphone distort when I shout",
+    "term": "Audio clipping"
+  },
+  {
+    "query": "I should recognize each enemy just by its shape",
+    "term": "Silhouette"
+  },
+  {
+    "query": "all the colors look washed out",
+    "term": "Saturation"
+  },
+  {
+    "query": "the whole picture is too bright",
+    "term": "Exposure"
+  },
+  {
+    "query": "what should draw my eye first in this picture",
+    "term": "Focal point"
+  },
+  {
+    "query": "make the friendly characters rounded and the dangerous ones pointy",
+    "term": "Shape language"
+  },
+  {
+    "query": "the pale text disappears against the white background",
+    "term": "Contrast ratio"
+  },
+  {
+    "query": "let me make the writing bigger",
+    "term": "Text scaling"
+  },
+  {
+    "query": "let me turn the sound effects up without changing the music",
+    "term": "Audio mix"
+  },
+  {
+    "query": "check the server response time for this request",
+    "term": "Latency"
+  },
+  {
+    "query": "move the audio back by 100 milliseconds",
+    "term": "Sync offset"
+  },
+  {
+    "query": "point the camera upward without walking",
+    "term": "Camera tilt"
+  },
+  {
+    "query": "move alongside the car as it drives",
+    "term": "Tracking shot"
+  },
+  {
+    "query": "move the focus from her face to the ring",
+    "term": "Rack focus"
+  },
+  {
+    "query": "I want a tight view of his face",
+    "term": "Close-up"
+  },
+  {
+    "query": "pull out so we see the setting and the whole cast",
+    "term": "Wide shot"
+  },
+  {
+    "query": "keep one shoulder in frame while we're talking",
+    "term": "Over-the-shoulder shot"
+  },
+  {
+    "query": "can we have fewer flashing lights",
+    "term": "Reduced flashing"
+  },
+  {
+    "query": "put the names of the people speaking in the captions",
+    "term": "Speaker identification"
+  },
+  {
+    "query": "group the numbers by month and add them up",
+    "term": "Data aggregation"
+  },
+  {
+    "query": "make all the art look like it belongs together",
+    "term": "Art direction"
+  },
+  {
+    "query": "remember the size and position next time it opens",
+    "term": "Window state restoration"
+  },
+  {
+    "query": "make a checklist of everything we need to shoot",
+    "term": "Shot list"
+  },
+  {
+    "query": "make the moon line up with a ball in the next shot",
+    "term": "Match cut"
+  },
+  {
+    "query": "remove the background hum from my recording",
+    "term": "Noise suppression"
+  },
+  {
+    "query": "cut the microphone when it falls below a certain volume",
+    "term": "Noise gate"
+  },
+  {
+    "query": "make the voice tracks play at the same loudness",
+    "term": "Loudness normalization"
+  },
+  {
+    "query": "slowly turn down the song at the end",
+    "term": "Audio fade"
+  },
+  {
+    "query": "clean up what I typed into a precise prompt",
+    "term": "Prompt rewriting"
+  },
+  {
+    "query": "split my search into pages",
+    "term": "Pagination"
+  },
+  {
+    "query": "put a little icon next to the clock",
+    "term": "System tray"
+  },
+  {
+    "query": "search only after I finish typing",
+    "term": "Debouncing"
+  },
+  {
+    "query": "why does that test fail only sometimes",
+    "term": "Flaky test"
+  },
+  {
+    "query": "give each digit the same width",
+    "term": "Tabular figures"
+  },
+  {
+    "query": "which one is my character on the couch",
+    "term": "Player marker"
+  },
+  {
+    "query": "can my client make three requests in one call",
+    "term": "Batch request"
+  },
+  {
+    "query": "put the settings in a file I can edit",
+    "term": "Configuration file"
+  },
+  {
+    "query": "throttle the updates during scrolling",
+    "term": "Event throttling"
+  },
+  {
+    "query": "ram usage goes up and never comes back down",
+    "term": "Memory leak"
+  },
+  {
+    "query": "send traffic to the backup when the main server stops",
+    "term": "Failover"
+  },
+  {
+    "query": "why is my test passing on one run and failing on the next",
+    "term": "Flaky test"
+  },
+  {
+    "query": "make it more obvious which player I am in a crowded room",
+    "term": "Player marker"
+  },
+  {
+    "query": "pull focus off the book and onto the face behind it",
+    "term": "Rack focus"
+  },
+  {
+    "query": "can I turn off flashes but still see when someone hits me",
+    "term": "Reduced flashing"
+  },
+  {
+    "query": "could the subtitles include speaker names",
+    "term": "Speaker identification"
+  },
+  {
+    "query": "can you make my prompt clearer while keeping the original intent",
+    "term": "Prompt rewriting"
+  },
+  {
+    "query": "speak the answer so I can keep looking at the game",
+    "term": "Text-to-speech"
+  },
+  {
+    "query": "group several requests together so the client sends less traffic",
+    "term": "Batch request"
+  },
+  {
+    "query": "can we start seeing the answer as it arrives",
+    "term": "Response streaming"
+  },
+  {
+    "query": "give each user a request cap",
+    "term": "Rate limiting"
+  },
+  {
+    "query": "run a backup once a day after midnight",
+    "term": "Cron job"
+  },
+  {
+    "query": "expire old files without writing a cleanup script",
+    "term": "Storage lifecycle"
+  },
+  {
+    "query": "no need to leave servers running during idle periods",
+    "term": "Scale to zero"
+  },
+  {
+    "query": "show the entire image in a small square without squashing it",
+    "term": "Object-fit"
+  },
+  {
+    "query": "set a minimum and maximum font size for my heading",
+    "term": "CSS clamp"
+  },
+  {
+    "query": "display the start of the match in local time",
+    "term": "Time zone"
+  },
+  {
+    "query": "track the origin of the numbers shown in a monthly report",
+    "term": "Data lineage"
+  },
+  {
+    "query": "when I save my changes another user's edits vanish",
+    "term": "Lost update"
+  },
+  {
+    "query": "keep customers with no orders in this list too",
+    "term": "Left join"
+  },
+  {
+    "query": "arrange the scene so the tower catches your eye",
+    "term": "Visual composition"
+  },
+  {
+    "query": "draw a few design sketches before I start modeling",
+    "term": "Concept art"
+  },
+  {
+    "query": "opening the app again should switch back to it",
+    "term": "Single instance"
+  },
+  {
+    "query": "I want an icon next to the clock that opens the app",
+    "term": "System tray"
+  },
+  {
+    "query": "exclude this output directory from my git project",
+    "term": "Git ignore"
+  },
+  {
+    "query": "can I undo a pushed change with a new commit",
+    "term": "Git revert"
+  },
+  {
+    "query": "load the path from a settings file when the program starts",
+    "term": "Configuration file"
+  },
+  {
+    "query": "I need to pause execution before that function gets called",
+    "term": "Breakpoint"
+  },
+  {
+    "query": "throttle scroll events so my chart stays responsive",
+    "term": "Event throttling"
+  },
+  {
+    "query": "please wait until people finish typing before checking their name",
+    "term": "Debouncing"
+  },
+  {
+    "query": "can the sound of the train start before the picture switches",
+    "term": "J-cut"
+  },
+  {
+    "query": "mute the recording between sentences while leaving the speech alone",
+    "term": "Noise gate"
+  },
+  {
+    "query": "how long will this take to the server and back",
+    "term": "Round-trip time"
+  },
+  {
+    "query": "some network messages go missing during the round",
+    "term": "Packet loss"
+  },
+  {
+    "query": "after closing and opening the same window the app never frees its memory",
+    "term": "Memory leak"
+  },
+  {
+    "query": "repeat a speed test on two machines and compare the results",
+    "term": "Benchmark"
+  },
+  {
+    "query": "let the standby server take over automatically if our main one dies",
+    "term": "Failover"
+  },
+  {
+    "query": "what fraction of requests came back with errors",
+    "term": "Error rate"
+  },
+  {
+    "query": "let editors publish but keep readers from editing articles",
+    "term": "Role-based access control"
+  },
+  {
+    "query": "sign users out automatically when they leave the app idle",
+    "term": "Session timeout"
+  },
+  {
+    "query": "compare the latest screenshot to the one we approved",
+    "term": "Visual regression test"
+  },
+  {
+    "query": "the test fails sometimes even when our code is identical",
+    "term": "Flaky test"
+  },
+  {
+    "query": "keep the score aligned by using fixed width numbers",
+    "term": "Tabular figures"
+  },
+  {
+    "query": "it's too easy to confuse these characters in the new font",
+    "term": "Legibility"
+  },
+  {
+    "query": "when I hover over the button show what it does",
+    "term": "Tooltip"
+  },
+  {
+    "query": "display details on the right with the list beside them",
+    "term": "Split view"
+  },
+  {
+    "query": "people keep asking where to find a hidden setting",
+    "term": "Discoverability"
+  },
+  {
+    "query": "observe people using the app for the first time",
+    "term": "Usability testing"
+  }
+]

@@ -37,11 +37,13 @@
   "aka": [
    "rate limit",
    "throttling",
-   "throttle"
+   "throttle",
+   "cap requests per user",
+   "request cap"
   ],
   "area": "backend",
   "what": "Capping how many requests one client may make per period.",
-  "say": "Rate limit this endpoint to 60 requests a minute."
+  "say": "Cap requests per minute so one user can't make too many calls at once."
  },
  {
   "term": "Load balancer",
@@ -73,11 +75,13 @@
  {
   "term": "Cache invalidation",
   "aka": [
-   "invalidate"
+   "invalidate",
+   "stale after an update",
+   "clear stale data"
   ],
   "area": "backend",
   "what": "Dropping cached data when the original changes.",
-  "say": "Invalidate the cache when a profile is updated."
+  "say": "When I update a score, remove its old cached value before showing the leaderboard again."
  },
  {
   "term": "Database index",
@@ -127,7 +131,9 @@
  {
   "term": "Transaction",
   "aka": [
-   "transactions"
+   "transactions",
+   "all or nothing",
+   "save both changes"
   ],
   "area": "backend",
   "what": "A group of database changes that all succeed or all roll back.",
@@ -143,7 +149,9 @@
  {
   "term": "Race condition",
   "aka": [
-   "race"
+   "race",
+   "grab the same thing",
+   "claim the same item"
   ],
   "area": "backend",
   "what": "A bug where the result depends on which thing happens first.",
@@ -152,7 +160,10 @@
  {
   "term": "Idempotent",
   "aka": [
-   "idempotency"
+   "idempotency",
+   "clicking buy twice",
+   "prevent double orders",
+   "safe to retry"
   ],
   "area": "backend",
   "what": "Doing it twice has the same effect as once.",
@@ -183,20 +194,25 @@
   "term": "Worker",
   "aka": [
    "background job",
-   "job"
+   "job",
+   "background processing",
+   "job in the background"
   ],
   "area": "backend",
   "what": "A process that takes jobs off a queue and does them.",
-  "say": "Run image resizing in a background worker."
+  "say": "Send the email in the background so the screen stays responsive."
  },
  {
   "term": "Cron job",
   "aka": [
-   "cron"
+   "cron",
+   "scheduled job",
+   "run every night",
+   "nightly cleanup"
   ],
   "area": "backend",
   "what": "A task that runs on a schedule.",
-  "say": "Add a cron job that cleans old sessions nightly."
+  "say": "Schedule a backup for midnight and run the cleanup every night at 2 a.m."
  },
  {
   "term": "Retry with backoff",
@@ -226,7 +242,9 @@
  },
  {
   "term": "Latency",
-  "aka": [],
+  "aka": [
+   "server response time"
+  ],
   "area": "backend",
   "what": "How long one request takes.",
   "say": "Show p95 latency per endpoint."
@@ -394,11 +412,14 @@
   "term": "Pagination",
   "aka": [
    "paginate",
-   "cursor"
+   "cursor",
+   "one page at a time",
+   "split into pages",
+   "a page at a time"
   ],
   "area": "backend",
   "what": "Returning big lists in pages.",
-  "say": "Paginate the list endpoint with a cursor."
+  "say": "Split the search results into pages and fetch the next page when requested."
  },
  {
   "term": "Soft delete",
@@ -1257,11 +1278,13 @@
   "term": "Silhouette",
   "aka": [
    "outline",
-   "shape readability"
+   "shape readability",
+   "recognize by shape",
+   "recognizable outline"
   ],
   "area": "gaming",
   "what": "The outline that lets you recognize a character at a distance.",
-  "say": "Keep my silhouette readable after adding a third arm."
+  "say": "Make each enemy easy to recognize by its shape, even as a dark outline."
  },
  {
   "term": "Adaptive camera",
@@ -1754,11 +1777,14 @@
   "term": "Color palette",
   "aka": [
    "colour palette",
-   "biome colors"
+   "biome colors",
+   "colors that go together",
+   "matching colors",
+   "which colors should we use"
   ],
   "area": "gaming",
   "what": "The set of colors that gives a scene a consistent look.",
-  "say": "Change the palette to match each biome."
+  "say": "Pick a set of matching colors for each region."
  },
  {
   "term": "Establishing shot",
@@ -1783,7 +1809,10 @@
   "term": "Toast",
   "aka": [
    "pickup notification",
-   "temporary message"
+   "temporary message",
+   "little saved message",
+   "goes away by itself",
+   "brief confirmation message"
   ],
   "area": "gaming",
   "what": "A brief message that fades without requiring a response.",
@@ -4929,7 +4958,10 @@
   "term": "Dolly shot",
   "aka": [
    "dolly in",
-   "camera push in"
+   "camera push in",
+   "move the whole camera",
+   "move the camera closer",
+   "pull away from the subject"
   ],
   "area": "gaming",
   "what": "A shot that moves the camera through the scene toward or away from a subject.",
@@ -4938,7 +4970,10 @@
  {
   "term": "Camera pan",
   "aka": [
-   "horizontal camera turn"
+   "horizontal camera turn",
+   "turn the camera left",
+   "turn the camera right",
+   "pan across"
   ],
   "area": "gaming",
   "what": "Rotating the camera horizontally to sweep the view across a scene.",
@@ -5004,11 +5039,13 @@
   "aka": [
    "shape design",
    "boxy shapes",
-   "angular shapes"
+   "angular shapes",
+   "round friendly shapes",
+   "sharp threatening shapes"
   ],
   "area": "gaming",
   "what": "Repeated shapes that suggest a character's personality or an object's role.",
-  "say": "Use broad squares for armored allies and sharp angles for fast enemies."
+  "say": "Give friendly characters rounded features and dangerous ones sharp, pointy armor."
  },
  {
   "term": "Mesh",
@@ -5819,7 +5856,9 @@
   "term": "Crossfade",
   "aka": [
    "animation crossfade",
-   "cross dissolve"
+   "cross dissolve",
+   "fade one shot",
+   "blend two clips"
   ],
   "area": "gaming",
   "what": "One clip gradually loses influence as another takes over.",
@@ -5939,11 +5978,13 @@
   "term": "Normal map",
   "aka": [
    "normal texture",
-   "surface detail map"
+   "surface detail map",
+   "fake bumps",
+   "simulate surface detail"
   ],
   "area": "gaming",
   "what": "A texture that changes how light reacts to fine details without changing the outline.",
-  "say": "Add small dents to the shield with a normal map."
+  "say": "Make the cracks catch the light without adding triangles to the wall."
  },
  {
   "term": "Height map",
@@ -6506,7 +6547,9 @@
   "term": "Exposure",
   "aka": [
    "image exposure",
-   "scene brightness"
+   "scene brightness",
+   "picture is too bright",
+   "overexposed image"
   ],
   "area": "gaming",
   "what": "How bright the scene appears for a given amount of light.",
@@ -6547,7 +6590,10 @@
   "aka": [
    "DOF",
    "focus blur",
-   "blurry background"
+   "blurry background",
+   "face sharp",
+   "soften the background",
+   "subject in focus"
   ],
   "area": "gaming",
   "what": "Keeping a chosen distance in focus while nearer or farther objects look blurred.",
@@ -6668,7 +6714,9 @@
   "term": "Z-fighting",
   "aka": [
    "depth fighting",
-   "flickering surfaces"
+   "flickering surfaces",
+   "flicker through each other",
+   "overlapping surfaces flash"
   ],
   "area": "gaming",
   "what": "Two nearly overlapping surfaces flicker as the renderer alternates which one is in front.",
@@ -6991,7 +7039,10 @@
   "term": "Foley",
   "aka": [
    "movement sounds",
-   "foley effects"
+   "foley effects",
+   "sounds of boots",
+   "clothes moving",
+   "footstep recordings"
   ],
   "area": "gaming",
   "what": "Recorded sounds performed to match movements such as footsteps or clothing rustle.",
@@ -7083,7 +7134,9 @@
   "term": "Reverb",
   "aka": [
    "reverberation",
-   "room reflections"
+   "room reflections",
+   "cave echo",
+   "voice echo"
   ],
   "area": "gaming",
   "what": "Many reflected sounds blending into a lingering sense of space.",
@@ -7112,11 +7165,15 @@
   "term": "Audio mix",
   "aka": [
    "sound balance",
-   "mix levels"
+   "mix levels",
+   "balance game sounds",
+   "separate volume controls",
+   "music and effects levels",
+   "effects up"
   ],
   "area": "gaming",
   "what": "The balance of volume, placement and processing across sounds.",
-  "say": "Bring dialogue forward in the mix during loud fights."
+  "say": "Turn the footsteps up and the background music down while keeping dialogue clear."
  },
  {
   "term": "Audio bus",
@@ -7176,21 +7233,26 @@
   "term": "Audio clipping",
   "aka": [
    "distorted peaks",
-   "clipping sound"
+   "clipping sound",
+   "microphone distorts",
+   "overloaded microphone",
+   "distortion on loud sounds"
   ],
   "area": "gaming",
   "what": "Distortion when a signal exceeds the level a system can reproduce.",
-  "say": "Check the master output for clipping when several explosions overlap."
+  "say": "Lower the microphone gain so my voice doesn't distort when I shout."
  },
  {
   "term": "Limiter",
   "aka": [
    "peak limiter",
-   "audio ceiling"
+   "audio ceiling",
+   "cap audio peaks",
+   "limit maximum volume"
   ],
   "area": "gaming",
   "what": "Audio processing that keeps peaks below a chosen level.",
-  "say": "Catch sudden explosion peaks with a limiter on the effects bus."
+  "say": "Keep the loudest sounds from going above the mix's peak ceiling."
  },
  {
   "term": "Pitch variation",
@@ -8015,7 +8077,9 @@
   "term": "Text scaling",
   "aka": [
    "dialogue text size",
-   "larger text"
+   "larger text",
+   "increase text size",
+   "make the writing bigger"
   ],
   "area": "gaming",
   "what": "Changing the size of displayed text while keeping the content readable.",
@@ -8794,11 +8858,13 @@
   "term": "Screen tearing",
   "aka": [
    "torn frames",
-   "horizontal tear"
+   "horizontal tear",
+   "two halves don't line up",
+   "horizontal split"
   ],
   "area": "gaming",
   "what": "Parts of different frames appear on screen together as a visible split.",
-  "say": "Fix the horizontal tear I see when I pan quickly."
+  "say": "Fix the split where the top of the screen moves before the bottom when I pan."
  },
  {
   "term": "VSync",
@@ -8962,7 +9028,9 @@
   "term": "Texture streaming",
   "aka": [
    "streamed textures",
-   "texture loading"
+   "texture loading",
+   "blurry until I get closer",
+   "textures load late"
   ],
   "area": "gaming",
   "what": "Loading or releasing texture detail during play according to visibility and memory limits.",
@@ -10380,7 +10448,9 @@
   "aka": [
    "right click menu",
    "shortcut menu",
-   "contextual menu"
+   "contextual menu",
+   "when I right click",
+   "right mouse button menu"
   ],
   "area": "ui",
   "what": "A menu of actions for the item you right-click or long-press.",
@@ -10557,7 +10627,8 @@
   "aka": [
    "hover hint",
    "hover text",
-   "help bubble"
+   "help bubble",
+   "when I hover"
   ],
   "area": "ui",
   "what": "A short hint that appears on hover or keyboard focus.",
@@ -10669,11 +10740,13 @@
   "aka": [
    "blank list",
    "no items yet",
-   "zero state"
+   "zero state",
+   "nothing here yet",
+   "no content yet"
   ],
   "area": "ui",
   "what": "What a view shows when it has no content to display.",
-  "say": "Offer Create project in the empty state."
+  "say": "Show people how to create the first item before they've added anything."
  },
  {
   "term": "No results",
@@ -11217,7 +11290,9 @@
   "aka": [
    "side by side",
    "two panes",
-   "split pane"
+   "split pane",
+   "list on the left",
+   "details on the right"
   ],
   "area": "ui",
   "what": "A layout with two or more views visible beside one another.",
@@ -11523,7 +11598,9 @@
   "aka": [
    "user test",
    "task observation",
-   "moderated testing"
+   "moderated testing",
+   "watch someone try",
+   "observe people using the app"
   ],
   "area": "ux",
   "what": "Watching people try real tasks to find what gets in their way.",
@@ -11574,11 +11651,13 @@
   "term": "Discoverability",
   "aka": [
    "easy to find",
-   "hidden feature"
+   "hidden feature",
+   "hard to discover",
+   "hard to find a feature"
   ],
   "area": "ux",
   "what": "How easily someone can find an available action without help.",
-  "say": "Expose the most common command beside the overflow menu."
+  "say": "Find out why nobody can locate the account settings and make the entry point easier to find."
  },
  {
   "term": "Feedback",
@@ -11595,7 +11674,9 @@
   "term": "Error prevention",
   "aka": [
    "prevent mistakes",
-   "safety check"
+   "safety check",
+   "deleting the wrong thing",
+   "avoid accidental deletion"
   ],
   "area": "ux",
   "what": "A design that keeps mistakes from happening in the first place.",
@@ -11650,7 +11731,10 @@
   "aka": [
    "first run",
    "new user setup",
-   "first time experience"
+   "first time experience",
+   "walk people through",
+   "first time they open",
+   "show new users around"
   ],
   "area": "ux",
   "what": "The first steps that help someone start using a product.",
@@ -11671,7 +11755,9 @@
   "term": "Undo",
   "aka": [
    "reverse last action",
-   "undo changes"
+   "undo changes",
+   "reverse my last change",
+   "take back what I just did"
   ],
   "area": "ux",
   "what": "A command to reverse a previous action.",
@@ -12172,7 +12258,9 @@
   "aka": [
    "color alone",
    "colour alone",
-   "color blind friendly"
+   "color blind friendly",
+   "distinguish by shape",
+   "can't see red or green"
   ],
   "area": "accessibility",
   "what": "Keeping meaning clear even when colors cannot be distinguished.",
@@ -12206,7 +12294,10 @@
    "touch target",
    "hit area",
    "tap target",
-   "clickable area"
+   "clickable area",
+   "too small to tap",
+   "bigger touch targets",
+   "buttons are hard to hit"
   ],
   "area": "accessibility",
   "what": "How much space a control offers for clicking or tapping.",
@@ -12249,7 +12340,9 @@
   "term": "Audio description",
   "aka": [
    "descriptive audio",
-   "narrated visuals"
+   "narrated visuals",
+   "describe what's happening",
+   "narrate the action"
   ],
   "area": "accessibility",
   "what": "Narration explaining important action on screen, often between lines of speech.",
@@ -12340,7 +12433,8 @@
   "aka": [
    "style variable",
    "shared style value",
-   "design variable"
+   "design variable",
+   "change the main color once"
   ],
   "area": "design",
   "what": "A named design value, such as the spacing between controls.",
@@ -12404,7 +12498,9 @@
   "aka": [
    "visual priority",
    "attention order",
-   "what stands out"
+   "what stands out",
+   "most important button",
+   "which element to look at first"
   ],
   "area": "design",
   "what": "How size, position and contrast guide the eye to important content.",
@@ -12499,7 +12595,8 @@
   "term": "Focal point",
   "aka": [
    "center of attention",
-   "main visual"
+   "main visual",
+   "draw my eye first"
   ],
   "area": "design",
   "what": "The element intended to draw the eye first.",
@@ -12521,11 +12618,13 @@
   "aka": [
    "status color",
    "meaningful color",
-   "semantic colour"
+   "semantic colour",
+   "consistent warning colors",
+   "color by status"
   ],
   "area": "design",
   "what": "A color assigned to a meaning such as success or warning.",
-  "say": "Use the warning color and a label for overdue invoices."
+  "say": "Use the same warning color for overdue invoices and add a text label."
  },
  {
   "term": "Hue",
@@ -12543,7 +12642,9 @@
   "aka": [
    "color intensity",
    "vividness",
-   "muted color"
+   "muted color",
+   "colors look washed out",
+   "washed out colors"
   ],
   "area": "design",
   "what": "How intense or muted a color appears.",
@@ -12820,7 +12921,8 @@
   "aka": [
    "leading",
    "line spacing",
-   "vertical text spacing"
+   "vertical text spacing",
+   "space between lines"
   ],
   "area": "typography",
   "what": "The vertical distance between successive lines of text.",
@@ -12926,7 +13028,9 @@
   "aka": [
    "limit lines",
    "multiline ellipsis",
-   "clamp text"
+   "clamp text",
+   "show only two lines",
+   "cut off the description"
   ],
   "area": "typography",
   "what": "A limit on how many lines of text a preview shows.",
@@ -12978,7 +13082,10 @@
   "aka": [
    "tabular numbers",
    "equal width digits",
-   "tabular nums"
+   "tabular nums",
+   "digits shifting sideways",
+   "fixed width numbers",
+   "each digit the same width"
   ],
   "area": "typography",
   "what": "Numerals with equal widths so columns of numbers line up.",
@@ -12998,21 +13105,26 @@
   "term": "Font fallback",
   "aka": [
    "fallback font",
-   "substitute typeface"
+   "substitute typeface",
+   "missing symbols",
+   "missing character font"
   ],
   "area": "typography",
   "what": "A replacement font used when the preferred one lacks a glyph or fails.",
-  "say": "Choose a fallback font with similar letter widths."
+  "say": "Use another font for the symbols this typeface can't draw."
  },
  {
   "term": "Legibility",
   "aka": [
    "distinguish letters",
-   "letter clarity"
+   "letter clarity",
+   "tell similar characters apart",
+   "mixing up letters",
+   "distinguish letters and numbers"
   ],
   "area": "typography",
   "what": "How easily individual characters can be told apart.",
-  "say": "Choose a font where the digit one and lowercase L look distinct."
+  "say": "Choose a font where the number one and letter L look distinct so readers don't confuse similar characters."
  },
  {
   "term": "Readability",
@@ -13205,7 +13317,8 @@
   "term": "Gap",
   "aka": [
    "gap property",
-   "space between items"
+   "space between items",
+   "space between the cards"
   ],
   "area": "css",
   "what": "A spacing property for neighboring items or tracks in a layout.",
@@ -13266,18 +13379,24 @@
   "term": "Sticky positioning",
   "aka": [
    "position sticky",
-   "sticks on scroll"
+   "sticks on scroll",
+   "stay in view while scrolling",
+   "pin a column header",
+   "keep the column names visible"
   ],
   "area": "css",
   "what": "A box scrolls normally until it reaches a specified inset and sticks.",
-  "say": "Make each section heading stick below the site header."
+  "say": "Keep the column names in view as I scroll down the table."
  },
  {
   "term": "Z-index",
   "aka": [
    "stack order",
    "layer order",
-   "bring to front"
+   "bring to front",
+   "dropdown behind",
+   "stacking order",
+   "menu behind image"
   ],
   "area": "css",
   "what": "A number that helps decide which overlapping boxes appear in front.",
@@ -13322,7 +13441,10 @@
   "aka": [
    "mobile friendly",
    "adapts to screen size",
-   "responsive layout"
+   "responsive layout",
+   "fit a phone",
+   "phone and a laptop",
+   "works on every screen size"
   ],
   "area": "css",
   "what": "A design that adjusts its layout to fit different screen sizes.",
@@ -13394,7 +13516,9 @@
   "term": "Object-fit",
   "aka": [
    "cover vs contain",
-   "image fitting"
+   "image fitting",
+   "without squashing",
+   "fit the photo"
   ],
   "area": "css",
   "what": "How an image or video fits inside its box when the shapes differ.",
@@ -13457,7 +13581,9 @@
   "term": "CSS clamp",
   "aka": [
    "clamp function",
-   "fluid font size"
+   "fluid font size",
+   "grow with the screen",
+   "minimum and maximum font size"
   ],
   "area": "css",
   "what": "A preferred value kept between a minimum and maximum.",
@@ -13827,7 +13953,8 @@
   "aka": [
    "debounce",
    "wait for typing to stop",
-   "delay repeated input"
+   "delay repeated input",
+   "finish typing"
   ],
   "area": "frontend",
   "what": "Combining rapid calls into one, often after a pause in typing.",
@@ -14169,7 +14296,9 @@
   "aka": [
    "optimistic update",
    "useOptimistic",
-   "show changes before saving"
+   "show changes before saving",
+   "show changes right away",
+   "undo it if the save fails"
   ],
   "area": "frontend",
   "what": "Showing a likely outcome immediately while a request is pending.",
@@ -14180,7 +14309,9 @@
   "aka": [
    "windowing",
    "virtual scrolling",
-   "render visible rows"
+   "render visible rows",
+   "only draw visible rows",
+   "render just what's on screen"
   ],
   "area": "frontend",
   "what": "Rendering a small window of rows as you scroll through a long list.",
@@ -14335,11 +14466,13 @@
   "term": "API versioning",
   "aka": [
    "versioned routes",
-   "older clients still work"
+   "older clients still work",
+   "keep older clients working",
+   "new API version"
   ],
   "area": "api",
   "what": "Keeping track of API changes so old and new clients can coexist.",
-  "say": "Version the API before changing the order format."
+  "say": "Keep the old mobile app working when the new API is released."
  },
  {
   "term": "Breaking change",
@@ -14615,7 +14748,11 @@
   "term": "Batch request",
   "aka": [
    "bulk request",
-   "many operations in one call"
+   "many operations in one call",
+   "several requests together",
+   "multiple requests in one call",
+   "requests in one call",
+   "combine requests"
   ],
   "area": "api",
   "what": "A single request carrying multiple operations to reduce round trips.",
@@ -14625,7 +14762,9 @@
   "term": "Idempotency key",
   "aka": [
    "deduplication key",
-   "avoid charging twice on retry"
+   "avoid charging twice on retry",
+   "retry with the same ID",
+   "avoid getting charged twice"
   ],
   "area": "api",
   "what": "A client-supplied identifier that lets a server recognize a repeated operation.",
@@ -14676,7 +14815,8 @@
   "term": "Response streaming",
   "aka": [
    "streaming response",
-   "send the answer as it arrives"
+   "send the answer as it arrives",
+   "answer as it arrives"
   ],
   "area": "api",
   "what": "Sending parts of a result as they become ready, before the whole reply is done.",
@@ -15247,18 +15387,22 @@
   "aka": [
    "loopback address",
    "127.0.0.1",
-   "this computer only"
+   "this computer only",
+   "run the site locally",
+   "local development server"
   ],
   "area": "network",
   "what": "A name that refers to the computer the program is running on.",
-  "say": "Bind the development server to localhost."
+  "say": "Run the site on my computer and open it locally through localhost."
  },
  {
   "term": "Network port",
   "aka": [
    "port number",
    "address already in use",
-   "port"
+   "port",
+   "listen on the same number",
+   "port already taken"
   ],
   "area": "network",
   "what": "A number that distinguishes network services using the same address and protocol.",
@@ -15428,7 +15572,9 @@
   "term": "Bandwidth",
   "aka": [
    "network capacity",
-   "how much data the connection can carry"
+   "how much data the connection can carry",
+   "how much data can get through",
+   "connection speed"
   ],
   "area": "network",
   "what": "The amount of data a link can carry per unit of time.",
@@ -15439,7 +15585,8 @@
   "aka": [
    "RTT",
    "there and back delay",
-   "network round trip"
+   "network round trip",
+   "to the server and back"
   ],
   "area": "network",
   "what": "How long a signal takes to travel to a peer and for its reply to return.",
@@ -15449,17 +15596,23 @@
   "term": "Jitter",
   "aka": [
    "packet delay variation",
-   "uneven network delay"
+   "uneven network delay",
+   "unstable ping",
+   "ping goes up and down",
+   "variation from packet to packet",
+   "changing network delay"
   ],
   "area": "network",
   "what": "Variation in the time it takes packets to reach their destination.",
-  "say": "Measure jitter when voice calls sound choppy."
+  "say": "Measure jitter when my ping is jumping up and down and calls sound choppy."
  },
  {
   "term": "Packet loss",
   "aka": [
    "dropped packets",
-   "network data goes missing"
+   "network data goes missing",
+   "updates never reach",
+   "messages go missing"
   ],
   "area": "network",
   "what": "The share of packets sent over a network that never arrive.",
@@ -15592,7 +15745,9 @@
   "aka": [
    "FK",
    "link rows between tables",
-   "prevent orphan records"
+   "prevent orphan records",
+   "customer who doesn't exist",
+   "reference an existing record"
   ],
   "area": "database",
   "what": "A rule requiring a reference to match a key in the related table when present.",
@@ -15613,7 +15768,9 @@
   "aka": [
    "no duplicates",
    "prevent duplicate values",
-   "unique field"
+   "unique field",
+   "same username",
+   "no repeated names"
   ],
   "area": "database",
   "what": "A database rule that rejects duplicate key values, with special handling for nulls.",
@@ -15746,11 +15903,13 @@
   "term": "Left join",
   "aka": [
    "left outer join",
-   "keep rows with no match"
+   "keep rows with no match",
+   "include unmatched records",
+   "customers with no orders"
   ],
   "area": "database",
   "what": "A join that keeps every row on the left even if there is no match on the right.",
-  "say": "Use a left join to show customers with no orders too."
+  "say": "List all players with scores where available, even those who haven't played yet."
  },
  {
   "term": "GROUP BY",
@@ -15830,7 +15989,8 @@
   "aka": [
    "insert or update",
    "on conflict",
-   "create if missing otherwise update"
+   "create if missing otherwise update",
+   "update the record if it exists"
   ],
   "area": "database",
   "what": "An operation that inserts a new row or updates an existing match.",
@@ -15882,11 +16042,13 @@
   "aka": [
    "FTS",
    "search inside documents",
-   "search by words"
+   "search by words",
+   "search inside descriptions",
+   "search text within records"
   ],
   "area": "database",
   "what": "Search based on words in documents, often with language rules and ranked matches.",
-  "say": "Add full-text search over article titles and body text."
+  "say": "Let me search for words anywhere in an item description and rank matching items by relevance."
  },
  {
   "term": "Composite index",
@@ -16047,7 +16209,10 @@
   "term": "Lost update",
   "aka": [
    "last save overwrites my changes",
-   "two edits overwrite each other"
+   "two edits overwrite each other",
+   "both edit a row",
+   "my changes disappear",
+   "overwrite someone else's changes"
   ],
   "area": "database",
   "what": "One writer unknowingly replaces another writer's changes with older data.",
@@ -16077,7 +16242,9 @@
   "term": "Point-in-time recovery",
   "aka": [
    "PITR",
-   "restore to just before a mistake"
+   "restore to just before a mistake",
+   "back to the minute",
+   "restore the database to a time"
   ],
   "area": "database",
   "what": "Restoring a backup and replaying logged changes up to a chosen moment.",
@@ -16310,7 +16477,9 @@
   "aka": [
    "dedupe",
    "remove duplicate records",
-   "merge repeated entries"
+   "merge repeated entries",
+   "listed twice",
+   "remove repeated rows"
   ],
   "area": "data",
   "what": "Finding repeated records and retaining or combining the intended copies.",
@@ -16320,21 +16489,26 @@
   "term": "Data lineage",
   "aka": [
    "trace where a number came from",
-   "source of a report field"
+   "source of a report field",
+   "where did this data come from",
+   "origin of report values"
   ],
   "area": "data",
   "what": "The history of data sources, transformations and destinations.",
-  "say": "Show the data lineage for the revenue column."
+  "say": "Trace the sales number in the dashboard back to the file it came from."
  },
  {
   "term": "Data freshness",
   "aka": [
    "how old the data is",
-   "last successful refresh"
+   "last successful refresh",
+   "report last updated",
+   "last dashboard refresh",
+   "how old the numbers are"
   ],
   "area": "data",
   "what": "How current a dataset is relative to its source or expected update frequency.",
-  "say": "Alert when the report has not been refreshed for a day."
+  "say": "Tell me when the dashboard last refreshed and how old the numbers in this report are."
  },
  {
   "term": "Data validation",
@@ -16472,7 +16646,8 @@
   "term": "CSV",
   "aka": [
    "comma separated values",
-   "spreadsheet text file"
+   "spreadsheet text file",
+   "open in a spreadsheet"
   ],
   "area": "data",
   "what": "A plain text table with fields separated by commas and quoting for special values.",
@@ -16689,11 +16864,14 @@
   "term": "Session timeout",
   "aka": [
    "idle logout",
-   "sign out after inactivity"
+   "sign out after inactivity",
+   "inactive for too long",
+   "log me out after inactivity",
+   "sign users out automatically"
   ],
   "area": "security",
   "what": "A limit on how long a login session can last or remain idle.",
-  "say": "Automatically sign users out after the configured period of inactivity."
+  "say": "Log me out if I haven't used the app for the configured period of inactivity."
  },
  {
   "term": "Session revocation",
@@ -16753,21 +16931,24 @@
   "aka": [
    "RBAC",
    "permissions by role",
-   "admins and editors"
+   "admins and editors",
+   "who can change these pages",
+   "editor permissions"
   ],
   "area": "security",
   "what": "A policy model granting permissions to roles and assigning roles to users.",
-  "say": "Use role-based access control for viewers, editors and owners."
+  "say": "Only editors should be allowed to change articles. Let readers view the published pages."
  },
  {
   "term": "Least privilege",
   "aka": [
    "minimum permissions",
-   "only grant what is needed"
+   "only grant what is needed",
+   "only required permissions"
   ],
   "area": "security",
   "what": "Granting only the access required to complete a task.",
-  "say": "Apply least privilege to the reporting service's database account."
+  "say": "Give the app only the permissions it needs to read the selected file."
  },
  {
   "term": "Service account",
@@ -16805,7 +16986,9 @@
   "term": "Audit log",
   "aka": [
    "audit trail",
-   "who changed what and when"
+   "who changed what and when",
+   "who changed each setting",
+   "history of account changes"
   ],
   "area": "security",
   "what": "A record of actions, their actors, affected resources and times.",
@@ -16959,7 +17142,9 @@
   "term": "Autoscaling",
   "aka": [
    "automatic scaling",
-   "add servers when demand rises"
+   "add servers when demand rises",
+   "add more servers",
+   "scale with demand"
   ],
   "area": "cloud",
   "what": "Adjusting resources automatically as demand or measured load changes.",
@@ -16969,7 +17154,8 @@
   "term": "Scale to zero",
   "aka": [
    "shut down idle instances",
-   "no workers when idle"
+   "no workers when idle",
+   "turn the servers off"
   ],
   "area": "cloud",
   "what": "Stopping every instance of a workload while no work is waiting.",
@@ -17010,7 +17196,10 @@
   "term": "Object storage",
   "aka": [
    "blob storage",
-   "store files by key"
+   "store files by key",
+   "uploaded pictures",
+   "store uploaded files",
+   "store images and videos"
   ],
   "area": "cloud",
   "what": "Storage that manages data as named objects with metadata, often in buckets.",
@@ -17060,7 +17249,10 @@
   "term": "Storage lifecycle",
   "aka": [
    "automatic file archival",
-   "move old files to cheaper storage"
+   "move old files to cheaper storage",
+   "delete recordings automatically",
+   "expire old files",
+   "file retention rules"
   ],
   "area": "cloud",
   "what": "Rules that move or expire stored objects based on their age or state.",
@@ -17251,11 +17443,13 @@
   "term": "Resource limit",
   "aka": [
    "container memory cap",
-   "limit CPU usage"
+   "limit CPU usage",
+   "container CPU cap",
+   "container memory ceiling"
   ],
   "area": "cloud",
   "what": "A ceiling on the compute resources available to a workload.",
-  "say": "Set memory limits on preview jobs and monitor failures."
+  "say": "Cap how much memory each container can use and monitor which ones reach that limit."
  },
  {
   "term": "Resource request",
@@ -17358,11 +17552,13 @@
   "aka": [
    "shelve changes",
    "temporarily put aside unfinished work",
-   "stash"
+   "stash",
+   "save unfinished work",
+   "put unfinished changes aside"
   ],
   "area": "devops",
   "what": "A saved set of local changes that can be reapplied later.",
-  "say": "Stash the unfinished edits before switching tasks."
+  "say": "Save my unfinished work while I switch branches, then restore it when I return."
  },
  {
   "term": "Git worktree",
@@ -17483,7 +17679,9 @@
   "aka": [
    "undo a commit without rewriting history",
    "reverse a committed change",
-   "revert"
+   "revert",
+   "already pushed commit",
+   "undo a pushed change"
   ],
   "area": "devops",
   "what": "Creating a new commit that reverses an earlier commit's changes.",
@@ -17539,7 +17737,9 @@
   "aka": [
    "compiled output",
    "downloadable build files",
-   "build output"
+   "build output",
+   "finished installer",
+   "files the build made"
   ],
   "area": "devops",
   "what": "A file or bundle produced by a build, such as an installer or binary.",
@@ -17599,11 +17799,13 @@
   "term": "Preview environment",
   "aka": [
    "review app",
-   "temporary version for each pull request"
+   "temporary version for each pull request",
+   "preview this branch",
+   "preview before merging"
   ],
   "area": "devops",
   "what": "An isolated deployment of a proposed change for review and testing.",
-  "say": "Create a preview environment for each open pull request."
+  "say": "Let us try this change on its own temporary site before we merge."
  },
  {
   "term": "Feature flag",
@@ -17801,7 +18003,9 @@
   "term": "Smoke test",
   "aka": [
    "basic sanity check",
-   "quick check after deployment"
+   "quick check after deployment",
+   "check that the build starts",
+   "basic features work"
   ],
   "area": "testing",
   "what": "A quick check that essential parts of a build or deployment work.",
@@ -17872,7 +18076,9 @@
   "term": "Flaky test",
   "aka": [
    "intermittent test failure",
-   "sometimes passes sometimes fails"
+   "sometimes passes sometimes fails",
+   "passing on one run",
+   "test fails sometimes"
   ],
   "area": "testing",
   "what": "A test whose result varies between runs with no relevant changes.",
@@ -17982,7 +18188,9 @@
   "term": "Visual regression test",
   "aka": [
    "screenshot comparison",
-   "catch unexpected layout changes"
+   "catch unexpected layout changes",
+   "page looks different",
+   "compare before and after screenshots"
   ],
   "area": "testing",
   "what": "A test that compares rendered images to detect unintended visual changes.",
@@ -18063,7 +18271,9 @@
   "aka": [
    "endurance test",
    "run under load for hours",
-   "long running load test"
+   "long running load test",
+   "running overnight",
+   "watch for slowdowns over time"
   ],
   "area": "testing",
   "what": "A sustained workload test that reveals problems which build up over time.",
@@ -18145,11 +18355,13 @@
   "term": "Benchmark",
   "aka": [
    "repeatable speed test",
-   "compare performance before and after"
+   "compare performance before and after",
+   "time the same task",
+   "controlled comparison"
   ],
   "area": "performance",
   "what": "A repeatable workload used to measure and compare performance.",
-  "say": "Benchmark both parsers on the same representative files."
+  "say": "Time the same task in both versions and compare the results on the same machine."
  },
  {
   "term": "Microbenchmark",
@@ -18175,7 +18387,9 @@
   "term": "Performance regression",
   "aka": [
    "slower after an update",
-   "speed got worse"
+   "speed got worse",
+   "slower than the last version",
+   "slower after the update"
   ],
   "area": "performance",
   "what": "A measurable slowdown or increase in resource use compared with a previous version.",
@@ -18195,7 +18409,9 @@
   "term": "Hot path",
   "aka": [
    "frequently executed code",
-   "code running over and over"
+   "code running over and over",
+   "runs most often",
+   "most frequently called code"
   ],
   "area": "performance",
   "what": "A code path used often enough to have a large effect on performance.",
@@ -18215,11 +18431,13 @@
   "term": "CPU-bound",
   "aka": [
    "processor limited",
-   "waiting on computation"
+   "waiting on computation",
+   "processor is maxed out",
+   "processor bottleneck"
   ],
   "area": "performance",
   "what": "Work whose speed is limited mainly by processor time.",
-  "say": "Run the CPU-bound image conversion on a worker pool."
+  "say": "Check whether the processor is maxed out while the graphics card is barely working."
  },
  {
   "term": "I/O-bound",
@@ -18266,7 +18484,11 @@
   "term": "Memory leak",
   "aka": [
    "RAM keeps growing",
-   "memory never released"
+   "memory never released",
+   "more memory every time",
+   "more and more memory",
+   "ram usage goes up",
+   "memory never drops"
   ],
   "area": "performance",
   "what": "Memory that stays allocated after the program no longer needs it.",
@@ -18561,7 +18783,9 @@
   "term": "Error rate",
   "aka": [
    "failure percentage",
-   "fraction of requests that fail"
+   "fraction of requests that fail",
+   "percentage of requests failed",
+   "how many requests fail"
   ],
   "area": "reliability",
   "what": "The share of operations classified as failures over a time period.",
@@ -18661,7 +18885,11 @@
   "term": "Failover",
   "aka": [
    "switch to backup server",
-   "standby takes over"
+   "standby takes over",
+   "spare machine",
+   "primary goes down",
+   "traffic to the backup",
+   "switch to a standby server"
   ],
   "area": "reliability",
   "what": "Switching work from a failed primary component to a healthy backup.",
@@ -18771,11 +18999,13 @@
   "term": "Postmortem",
   "aka": [
    "incident review",
-   "what went wrong and how to prevent it"
+   "what went wrong and how to prevent it",
+   "write up the outage",
+   "outage review"
   ],
   "area": "reliability",
   "what": "A review of an incident's impact, timeline, causes and improvement actions.",
-  "say": "Write a blameless postmortem with owners for follow-up actions."
+  "say": "Write up why we went down, what restored service and how to prevent a repeat."
  },
  {
   "term": "Root cause analysis",
@@ -18833,11 +19063,13 @@
   "term": "Hardcoding",
   "aka": [
    "hardcoded value",
-   "built into the code"
+   "built into the code",
+   "baking values into code",
+   "hardcoded path"
   ],
   "area": "engineering",
   "what": "Putting a fixed value directly in program logic where it might need to vary.",
-  "say": "Replace the hardcoded export folder with a configurable setting."
+  "say": "Read the folder path from settings instead of baking it into the app."
  },
  {
   "term": "Magic number",
@@ -18953,7 +19185,9 @@
   "term": "Backward compatibility",
   "aka": [
    "backwards compatible",
-   "keep old files working"
+   "keep old files working",
+   "old save files",
+   "older versions still work"
   ],
   "area": "engineering",
   "what": "The ability of a newer system to work with older inputs, clients or formats.",
@@ -19500,7 +19734,10 @@
   "term": "Breakpoint",
   "aka": [
    "debugger pause",
-   "stop on a line of code"
+   "stop on a line of code",
+   "stop on this line",
+   "pause execution",
+   "inspect a variable"
   ],
   "area": "engineering",
   "what": "A point where a debugger pauses execution so the program state can be inspected.",
@@ -19936,7 +20173,9 @@
   "term": "Context window",
   "aka": [
    "context length",
-   "how much text the model can see"
+   "how much text the model can see",
+   "forget the beginning",
+   "earlier in the conversation"
   ],
   "area": "ai",
   "what": "The token capacity a model can consider at once under a given configuration.",
@@ -19987,7 +20226,11 @@
   "aka": [
    "prompt refinement",
    "rephrase my request in technical language",
-   "rewrite my prompt"
+   "rewrite my prompt",
+   "technical request",
+   "clarify my wording",
+   "make my prompt clearer",
+   "precise prompt"
   ],
   "area": "ai",
   "what": "Restating a request more clearly while preserving the user's goal and constraints.",
@@ -20047,11 +20290,13 @@
   "term": "Structured output",
   "aka": [
    "schema constrained output",
-   "force a specific JSON format"
+   "force a specific JSON format",
+   "fixed response format",
+   "consistent answer fields"
   ],
   "area": "ai",
   "what": "A model response constrained to follow a defined structure such as a JSON schema.",
-  "say": "Require structured output with a term, meaning and example request."
+  "say": "Return every answer with the same fields so the app can check the response format."
  },
  {
   "term": "Tool calling",
@@ -20089,7 +20334,9 @@
   "aka": [
    "AI makes things up",
    "invented facts",
-   "fake citations"
+   "fake citations",
+   "inventing features",
+   "made up an answer"
   ],
   "area": "ai",
   "what": "A model output that presents unsupported or incorrect information as fact.",
@@ -20099,11 +20346,13 @@
   "term": "Grounding",
   "aka": [
    "anchor answers in sources",
-   "use only the supplied evidence"
+   "use only the supplied evidence",
+   "use only my notes",
+   "base answers on these documents"
   ],
   "area": "ai",
   "what": "Connecting model responses to specific evidence or verified external information.",
-  "say": "Ground the answer in the provided documents and cite supporting passages."
+  "say": "Base the answers on the notes I gave you and say when they don't cover the question."
  },
  {
   "term": "Embedding",
@@ -20264,18 +20513,24 @@
   "aka": [
    "ASR",
    "speech to text",
-   "transcribe spoken words"
+   "transcribe spoken words",
+   "turn my voice into text",
+   "dictate a message",
+   "words I'm saying"
   ],
   "area": "ai",
   "what": "Converting spoken audio into written text.",
-  "say": "Transcribe the recording and mark unclear words for review."
+  "say": "Turn what I say out loud into editable text and flag uncertain words."
  },
  {
   "term": "Text-to-speech",
   "aka": [
    "TTS",
    "speech synthesis",
-   "read text aloud"
+   "read text aloud",
+   "read the reply",
+   "read it out loud",
+   "speak the answer"
   ],
   "area": "ai",
   "what": "Generating spoken audio from written text.",
@@ -20416,11 +20671,13 @@
   "aka": [
    "startup app",
    "launch at login",
-   "open automatically when I sign in"
+   "open automatically when I sign in",
+   "launch at startup",
+   "start when I sign in"
   ],
   "area": "desktop",
   "what": "An app or helper set to start when a user signs in.",
-  "say": "Offer an opt-in login item for the desktop utility."
+  "say": "Offer to launch the app when I turn on my computer and sign in."
  },
  {
   "term": "Task Scheduler",
@@ -20457,7 +20714,10 @@
   "aka": [
    "notification area",
    "tray icon",
-   "small icons by the clock"
+   "small icons by the clock",
+   "minimize to tray",
+   "running by the clock",
+   "next to the clock"
   ],
   "area": "desktop",
   "what": "The area of the Windows taskbar where apps show status icons and actions.",
@@ -20518,11 +20778,13 @@
   "term": "Clipboard history",
   "aka": [
    "previously copied items",
-   "find something I copied earlier"
+   "find something I copied earlier",
+   "previous clipboard contents",
+   "thing I copied before"
   ],
   "area": "desktop",
   "what": "A list of recent items copied to the clipboard that can be pasted again.",
-  "say": "Explain how to paste an earlier item from clipboard history."
+  "say": "Let me paste the thing I copied before this one without going back to the source."
  },
  {
   "term": "DPI scaling",
@@ -20651,11 +20913,13 @@
   "term": "File watcher",
   "aka": [
    "watch a directory",
-   "detect file changes automatically"
+   "detect file changes automatically",
+   "monitor a folder",
+   "watch for file edits"
   ],
   "area": "desktop",
   "what": "A program or service that receives notifications about filesystem changes.",
-  "say": "Watch the project folder and reload files when they change."
+  "say": "Reload the settings automatically when I edit the configuration file."
  },
  {
   "term": "Temporary directory",
@@ -21361,7 +21625,9 @@
   "aka": [
    "alternate audio",
    "audio stream",
-   "sound in a video"
+   "sound in a video",
+   "voice and music separately",
+   "separate sound tracks"
   ],
   "area": "media",
   "what": "A selectable stream of sound stored alongside the picture in a video file.",
@@ -21384,7 +21650,10 @@
    "AV sync",
    "sound out of sync",
    "sound comes late",
-   "audio video synchronization"
+   "audio video synchronization",
+   "lip movements out of sync",
+   "voice doesn't line up",
+   "words don't match the lips"
   ],
   "area": "media",
   "what": "How closely the sound in a recording lines up with the corresponding action in the picture.",
@@ -21406,7 +21675,11 @@
   "aka": [
    "audio offset",
    "audio delay adjustment",
-   "shift the audio"
+   "shift the audio",
+   "delay the sound",
+   "shift audio by milliseconds",
+   "move the audio",
+   "fixed audio delay"
   ],
   "area": "media",
   "what": "A fixed time shift applied to one stream to align it with another.",
@@ -22989,7 +23262,17 @@
    "lose track of my character",
    "who am I on this screen",
    "find myself in a crowd",
-   "which fighter is mine"
+   "which fighter is mine",
+   "who's my player",
+   "which character am I",
+   "character belongs to me",
+   "losing my guy",
+   "which player am I",
+   "lose sight of my own character",
+   "which of these characters",
+   "spot myself",
+   "which one is my character",
+   "which player I am"
   ],
   "area": "gaming",
   "what": "A distinct symbol, number or shape that follows a player so their character is easy to identify beside others.",
@@ -23418,5 +23701,450 @@
   "area": "gaming",
   "what": "A failure that causes a running application to terminate unexpectedly.",
   "say": "If the game closes during a fight and returns me to the desktop, check the crash report for that session."
+ },
+ {
+  "term": "Camera tilt",
+  "aka": [
+   "tilt up",
+   "tilt down",
+   "vertical camera turn",
+   "camera upward",
+   "look up from"
+  ],
+  "area": "gaming",
+  "what": "Rotating the camera up or down while keeping its position fixed.",
+  "say": "Tilt up from the character's shoes to their face without moving the camera."
+ },
+ {
+  "term": "Camera zoom",
+  "aka": [
+   "optical zoom",
+   "closer without moving",
+   "zoom lens",
+   "change focal length"
+  ],
+  "area": "gaming",
+  "what": "Changing the field of view to make a subject appear larger or smaller from the same camera position.",
+  "say": "Use a longer focal length to bring the distant tower nearer without moving the camera."
+ },
+ {
+  "term": "Tracking shot",
+  "aka": [
+   "follow shot",
+   "follow the character",
+   "track from the side",
+   "move alongside",
+   "follow a moving subject"
+  ],
+  "area": "gaming",
+  "what": "A shot where the camera travels with a moving subject.",
+  "say": "Track the runner from the side and keep their head at the same height in the frame."
+ },
+ {
+  "term": "Rack focus",
+  "aka": [
+   "focus pull",
+   "pull focus",
+   "switch focus from",
+   "move the focus"
+  ],
+  "area": "gaming",
+  "what": "Shifting the sharpest part of the image from one distance to another during a shot.",
+  "say": "Pull focus from the hand in the foreground to the figure in the distance."
+ },
+ {
+  "term": "Close-up",
+  "aka": [
+   "tight shot",
+   "fills the frame",
+   "tight view",
+   "face fills the screen"
+  ],
+  "area": "gaming",
+  "what": "A shot that fills most of the frame with a face, an object or a small detail.",
+  "say": "Cut to a close-up of the character's face as the news sinks in."
+ },
+ {
+  "term": "Wide shot",
+  "aka": [
+   "long shot",
+   "show the entire room",
+   "see the whole scene",
+   "whole cast"
+  ],
+  "area": "gaming",
+  "what": "A shot that shows the subjects in their surroundings, often with their full bodies in view.",
+  "say": "Use a wide shot so we can see everyone in the room and both exits."
+ },
+ {
+  "term": "Over-the-shoulder shot",
+  "aka": [
+   "OTS shot",
+   "over their shoulder",
+   "shoulder in frame",
+   "looking past a shoulder",
+   "behind the shoulder"
+  ],
+  "area": "gaming",
+  "what": "Framing a subject past another character's shoulder in the foreground.",
+  "say": "Show the conversation from behind one speaker, with her shoulder at the edge of the frame."
+ },
+ {
+  "term": "Reduced flashing",
+  "aka": [
+   "reduce flashes",
+   "disable flashing effects",
+   "turn off flashes",
+   "flashing lights"
+  ],
+  "area": "accessibility",
+  "what": "An option to reduce or replace rapidly flashing visual effects.",
+  "say": "Offer fewer flashing lights during fights and show hits with steady outlines instead of bright flashes."
+ },
+ {
+  "term": "Speaker identification",
+  "aka": [
+   "speaker labels",
+   "speaker names",
+   "who is talking",
+   "who's speaking"
+  ],
+  "area": "accessibility",
+  "what": "A caption or subtitle cue that identifies the current speaker.",
+  "say": "Put each speaker's name in the subtitles when their first line appears."
+ },
+ {
+  "term": "Time zone",
+  "aka": [
+   "local time",
+   "daylight saving rules",
+   "convert local times",
+   "time conversion"
+  ],
+  "area": "data",
+  "what": "The rules that relate a location's clock to UTC, including changes such as daylight saving.",
+  "say": "Show the event start in each player's local time, even after a clock change."
+ },
+ {
+  "term": "Data aggregation",
+  "aka": [
+   "rollup",
+   "summarize by group",
+   "group totals",
+   "group the numbers",
+   "monthly totals"
+  ],
+  "area": "data",
+  "what": "Combining records into summaries such as a count or a total for each group.",
+  "say": "Group sales by day and show one total per store."
+ },
+ {
+  "term": "Art direction",
+  "aka": [
+   "visual direction",
+   "cohesive art style",
+   "inconsistent art styles",
+   "cohesive look"
+  ],
+  "area": "design",
+  "what": "The choices that tie a project's shapes, colors, materials, lighting and imagery into a recognizable visual style.",
+  "say": "Unify the shapes and colors so the menus and characters feel like they belong to one game."
+ },
+ {
+  "term": "Mood board",
+  "aka": [
+   "reference board",
+   "collect images",
+   "look and feel",
+   "reference images"
+  ],
+  "area": "design",
+  "what": "A collection of images, colors and textures used to agree on a visual direction.",
+  "say": "Build a mood board for the winter market before we choose materials or draw the stalls."
+ },
+ {
+  "term": "Concept art",
+  "aka": [
+   "exploratory sketches",
+   "design sketches",
+   "possible looks",
+   "explore designs"
+  ],
+  "area": "design",
+  "what": "Drawings or paintings that explore how a character, object or setting could look before production.",
+  "say": "Sketch possible designs for the city skyline before we build a model."
+ },
+ {
+  "term": "Rule of thirds",
+  "aka": [
+   "thirds grid",
+   "off center framing",
+   "a third of the way",
+   "bottom third",
+   "upper third"
+  ],
+  "area": "design",
+  "what": "A composition guide that places a subject near the lines or intersections of a three-by-three grid.",
+  "say": "Put the character off center near the left third and leave room in front of their gaze."
+ },
+ {
+  "term": "Single instance",
+  "aka": [
+   "single app instance",
+   "opening the app again",
+   "prevent duplicate launches",
+   "avoid a second copy",
+   "avoid duplicate windows"
+  ],
+  "area": "desktop",
+  "what": "An app policy that routes another launch to an existing process instead of running a second copy.",
+  "say": "Switch back to the first window if I click the app icon twice so I don't run two copies."
+ },
+ {
+  "term": "Window state restoration",
+  "aka": [
+   "remember window position",
+   "restore window size",
+   "window placement",
+   "remember the size",
+   "put my window back"
+  ],
+  "area": "desktop",
+  "what": "Saving a window's position, size or display state and restoring it when the window reopens.",
+  "say": "Reopen the window on the monitor where I left it and keep it visible if that display is gone."
+ },
+ {
+  "term": "Git ignore",
+  "aka": [
+   "ignored files",
+   "ignore generated files",
+   "ignore build output",
+   "exclude from source control"
+  ],
+  "area": "devops",
+  "what": "Patterns in a .gitignore file tell Git which untracked paths to ignore. Already tracked files stay tracked.",
+  "say": "Keep generated build folders out of source control by adding the output directory to the repo's .gitignore file."
+ },
+ {
+  "term": "Configuration file",
+  "aka": [
+   "config file",
+   "settings file",
+   "settings in a text file",
+   "settings in a file",
+   "editable app options"
+  ],
+  "area": "engineering",
+  "what": "A file of settings a program reads so options can change independently of its compiled code.",
+  "say": "Read the export directory from a configuration file so I can change it without rebuilding the app."
+ },
+ {
+  "term": "Event throttling",
+  "aka": [
+   "throttle events",
+   "slider update rate",
+   "throttle scroll events",
+   "throttle the updates",
+   "scroll throttling"
+  ],
+  "area": "frontend",
+  "what": "Limiting how often a handler runs while events keep arriving.",
+  "say": "While the slider moves, update the graph at most ten times a second and apply the final value on release."
+ },
+ {
+  "term": "Storyboard",
+  "aka": [
+   "story panels",
+   "shot sketches",
+   "draw the shots"
+  ],
+  "area": "media",
+  "what": "A sequence of drawings that plans the framing and action of a scene.",
+  "say": "Draw the shots in order before we film the chase, including a panel for each camera change."
+ },
+ {
+  "term": "Animatic",
+  "aka": [
+   "timed storyboard",
+   "story reel",
+   "rough timing",
+   "play the sketches"
+  ],
+  "area": "media",
+  "what": "A timed playback of storyboard panels, often with temporary sound, used to judge pacing.",
+  "say": "Play the storyboard back with rough dialogue to see how long the reaction needs to last."
+ },
+ {
+  "term": "Shot list",
+  "aka": [
+   "shooting checklist",
+   "list of shots",
+   "angles to film"
+  ],
+  "area": "media",
+  "what": "A production checklist of shots to capture, usually with their framing, angle or camera movement.",
+  "say": "Write down the angles we need to record for the trailer and check each one off after capture."
+ },
+ {
+  "term": "Match cut",
+  "aka": [
+   "graphic match",
+   "matching shape",
+   "cut on matching action"
+  ],
+  "area": "media",
+  "what": "An edit that links two shots through a similar shape, movement or sound.",
+  "say": "Cut from the full moon to a ball that lines up with its shape in the next shot."
+ },
+ {
+  "term": "Letterboxing",
+  "aka": [
+   "letterboxed video",
+   "bars above and below",
+   "black bars top and bottom",
+   "horizontal black bars"
+  ],
+  "area": "media",
+  "what": "Fitting a wider image into a narrower frame by leaving bands above and below it.",
+  "say": "Leave empty space at the top and bottom to keep the whole movie visible."
+ },
+ {
+  "term": "Pillarboxing",
+  "aka": [
+   "pillarboxed video",
+   "bars on the sides",
+   "vertical black bars",
+   "bars left and right"
+  ],
+  "area": "media",
+  "what": "Fitting a narrower image into a wider frame by leaving bands on both sides.",
+  "say": "Keep the whole vertical clip in the widescreen export with black bars on either side."
+ },
+ {
+  "term": "Noise suppression",
+  "aka": [
+   "background noise removal",
+   "mic noise reduction",
+   "fan noise",
+   "microphone hiss",
+   "background hum"
+  ],
+  "area": "media",
+  "what": "Processing that reduces unwanted background sound in a recording, including while someone is speaking.",
+  "say": "Reduce the fan noise in my microphone while keeping quiet words clear."
+ },
+ {
+  "term": "Noise gate",
+  "aka": [
+   "mic gate",
+   "microphone threshold",
+   "when I stop talking",
+   "below a certain volume",
+   "mute between sentences"
+  ],
+  "area": "media",
+  "what": "A filter that attenuates or silences a signal below a threshold and lets louder sounds through.",
+  "say": "Mute the mic automatically between sentences while leaving speech clear from the first syllable."
+ },
+ {
+  "term": "Equalization",
+  "aka": [
+   "EQ",
+   "frequency balance",
+   "boost the bass",
+   "harsh highs",
+   "adjust treble"
+  ],
+  "area": "media",
+  "what": "Adjusting the level of selected frequency ranges to change a sound's tone.",
+  "say": "Cut the harsh high frequencies in the voice track without turning down the whole recording."
+ },
+ {
+  "term": "Loudness normalization",
+  "aka": [
+   "loudness matching",
+   "match perceived volume",
+   "equally loud",
+   "same loudness"
+  ],
+  "area": "media",
+  "what": "Adjusting a recording's gain to reach a target measured loudness.",
+  "say": "Match the loudness of the dialogue clips so they sound equally loud when played back to back."
+ },
+ {
+  "term": "Audio fade",
+  "aka": [
+   "music fade",
+   "gradual volume change",
+   "audio fade in",
+   "audio fade out"
+  ],
+  "area": "media",
+  "what": "A gradual increase or decrease in the level of a sound over time.",
+  "say": "Slowly turn down the music at the end of the video so it fades away gradually."
+ },
+ {
+  "term": "Visual composition",
+  "aka": [
+   "image composition",
+   "arrange the scene",
+   "everything in the frame"
+  ],
+  "area": "design",
+  "what": "How subjects, lines and empty space are arranged in an image to guide the viewer's eye.",
+  "say": "Put the doorway on the left and use the path to lead the eye toward it."
+ },
+ {
+  "term": "B-roll",
+  "aka": [
+   "supplementary footage",
+   "extra footage",
+   "cutaway footage"
+  ],
+  "area": "media",
+  "what": "Additional footage used alongside the main recording to illustrate a point or cover an edit.",
+  "say": "Show the controls in action over my narration and cut back to the speaker afterward."
+ },
+ {
+  "term": "J-cut",
+  "aka": [
+   "incoming audio first",
+   "hear the next scene",
+   "sound before the cut"
+  ],
+  "area": "media",
+  "what": "An edit in which the next shot's audio begins before its picture appears.",
+  "say": "Let us hear the arriving train before we see the station."
+ },
+ {
+  "term": "L-cut",
+  "aka": [
+   "outgoing audio continues",
+   "sound carries over",
+   "voice keeps playing"
+  ],
+  "area": "media",
+  "what": "An edit in which sound from the previous shot continues after the picture changes.",
+  "say": "Keep the speaker's voice playing as we cut away to the listener's reaction."
+ },
+ {
+  "term": "Shot reverse shot",
+  "aka": [
+   "alternating dialogue shots",
+   "cut between speakers"
+  ],
+  "area": "media",
+  "what": "A sequence that alternates between opposing views, often to show each side of a conversation.",
+  "say": "Cut back and forth between the two speakers so we see each reaction."
+ },
+ {
+  "term": "Audio dynamic range",
+  "aka": [
+   "sound level range",
+   "loudest and quietest"
+  ],
+  "area": "media",
+  "what": "The difference in level between the quietest and loudest parts of a recording, usually measured in decibels.",
+  "say": "Compare the range from whispers to explosions in the standard and night mixes."
  }
 ]
