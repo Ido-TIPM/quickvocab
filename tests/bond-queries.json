@@ -1,0 +1,326 @@
+[
+  {
+    "query": "give my friend my organs",
+    "term": "Item gifting"
+  },
+  {
+    "query": "let me give my buddy a spare sword",
+    "term": "Item gifting"
+  },
+  {
+    "query": "hand my spare equipment to a teammate",
+    "term": "Item gifting"
+  },
+  {
+    "query": "send a present to my friend",
+    "term": "Item gifting"
+  },
+  {
+    "query": "ask if I want the item before it goes into my bag",
+    "term": "Item gifting"
+  },
+  {
+    "query": "move this from my bag to theirs",
+    "term": "Item transfer"
+  },
+  {
+    "query": "pass ownership of the shield to my partner",
+    "term": "Item transfer"
+  },
+  {
+    "query": "move it out of my inventory and into hers",
+    "term": "Item transfer"
+  },
+  {
+    "query": "don't keep a copy after I give it away",
+    "term": "Item transfer"
+  },
+  {
+    "query": "who gave me this organ",
+    "term": "Donor"
+  },
+  {
+    "query": "show whose heart this was",
+    "term": "Donor"
+  },
+  {
+    "query": "which player donated that part",
+    "term": "Donor"
+  },
+  {
+    "query": "who gets the organ",
+    "term": "Recipient"
+  },
+  {
+    "query": "show which player received it",
+    "term": "Recipient"
+  },
+  {
+    "query": "let me choose who gets my gift",
+    "term": "Recipient"
+  },
+  {
+    "query": "I need to know who I'm giving it to",
+    "term": "Recipient"
+  },
+  {
+    "query": "wear my friend's organ",
+    "term": "Graft"
+  },
+  {
+    "query": "equip an organ someone gave me",
+    "term": "Graft"
+  },
+  {
+    "query": "let me use my friend's heart instead of mine",
+    "term": "Graft"
+  },
+  {
+    "query": "I should be able to install a donated eye",
+    "term": "Graft"
+  },
+  {
+    "query": "trade organs with my friend",
+    "term": "Player trading"
+  },
+  {
+    "query": "can we swap our gear",
+    "term": "Player trading"
+  },
+  {
+    "query": "I should not be allowed to give away gear that's bound to me",
+    "term": "Item binding"
+  },
+  {
+    "query": "let my teammate see what I'm offering",
+    "term": "Trade offer"
+  },
+  {
+    "query": "let me reject the offer",
+    "term": "Trade offer"
+  },
+  {
+    "query": "can I cancel my offer",
+    "term": "Trade offer"
+  },
+  {
+    "query": "both players should agree before trading",
+    "term": "Trade confirmation"
+  },
+  {
+    "query": "don't swap anything until we both say yes",
+    "term": "Trade confirmation"
+  },
+  {
+    "query": "if the offer changes we both have to accept again",
+    "term": "Trade confirmation"
+  },
+  {
+    "query": "don't let someone confirm a trade for me",
+    "term": "Trade confirmation"
+  },
+  {
+    "query": "ask before taking anything from my bag",
+    "term": "Trade confirmation"
+  },
+  {
+    "query": "every player should have their own bag",
+    "term": "Personal inventory"
+  },
+  {
+    "query": "let each player open their own inventory",
+    "term": "Personal inventory"
+  },
+  {
+    "query": "keep our equipment separate",
+    "term": "Personal inventory"
+  },
+  {
+    "query": "I only want to see my own stuff",
+    "term": "Personal inventory"
+  },
+  {
+    "query": "open my bag without opening theirs",
+    "term": "Personal inventory"
+  },
+  {
+    "query": "let both of us store gear in one chest",
+    "term": "Shared stash"
+  },
+  {
+    "query": "player two shouldn't be able to control my menu",
+    "term": "Input routing"
+  },
+  {
+    "query": "pressing confirm on my controller also selects their item",
+    "term": "Input routing"
+  },
+  {
+    "query": "only my controller should move my cursor",
+    "term": "Input routing"
+  },
+  {
+    "query": "we need separate cursors for each player",
+    "term": "Input routing"
+  },
+  {
+    "query": "I should only be able to confirm my own choice",
+    "term": "Input routing"
+  },
+  {
+    "query": "let one player use the keyboard and the other use a gamepad",
+    "term": "Controller assignment"
+  },
+  {
+    "query": "my controller is moving my teammate",
+    "term": "Controller assignment"
+  },
+  {
+    "query": "give player two the second controller",
+    "term": "Controller assignment"
+  },
+  {
+    "query": "one pad is controlling both characters",
+    "term": "Controller assignment"
+  },
+  {
+    "query": "two players on one keyboard",
+    "term": "Shared keyboard"
+  },
+  {
+    "query": "I move with WASD and my friend uses the arrow keys",
+    "term": "Shared keyboard"
+  },
+  {
+    "query": "each player should choose their own buttons",
+    "term": "Control remapping"
+  },
+  {
+    "query": "don't let my confirm button trigger the next menu",
+    "term": "Input consumption"
+  },
+  {
+    "query": "if we both have grafts tell me how strong the bond is",
+    "term": "Bond level"
+  },
+  {
+    "query": "show how strong our link is",
+    "term": "Bond level"
+  },
+  {
+    "query": "how much stronger is our bond",
+    "term": "Bond level"
+  },
+  {
+    "query": "give us a meter that shows our bond",
+    "term": "Bond level"
+  },
+  {
+    "query": "display who I'm linked to",
+    "term": "Tether"
+  },
+  {
+    "query": "let me use my friend's organ powers",
+    "term": "Ability sharing"
+  },
+  {
+    "query": "borrow a teammate's special move",
+    "term": "Ability sharing"
+  },
+  {
+    "query": "share the bonus without giving away the organ",
+    "term": "Buff sharing"
+  },
+  {
+    "query": "give my teammate the same boost but let me keep the item",
+    "term": "Buff sharing"
+  },
+  {
+    "query": "sharing an effect should leave the item in my bag",
+    "term": "Buff sharing"
+  },
+  {
+    "query": "we both get the buff while we're linked",
+    "term": "Buff sharing"
+  },
+  {
+    "query": "give my friend the effect of my organ",
+    "term": "Buff sharing"
+  },
+  {
+    "query": "our bonus should be automatic while connected",
+    "term": "Passive ability"
+  },
+  {
+    "query": "let me press a button to activate the power",
+    "term": "Active ability"
+  },
+  {
+    "query": "make the effect kick in when I parry",
+    "term": "Ability trigger"
+  },
+  {
+    "query": "only activate the skill after a successful block",
+    "term": "Ability trigger"
+  },
+  {
+    "query": "the bonus should trigger every time I land a parry",
+    "term": "Ability trigger"
+  },
+  {
+    "query": "how late can I press block and still parry",
+    "term": "Parry window"
+  },
+  {
+    "query": "give me more time to parry",
+    "term": "Parry window"
+  },
+  {
+    "query": "let me deflect an attack at the last second",
+    "term": "Parry"
+  },
+  {
+    "query": "hit them back right after a perfect block",
+    "term": "Riposte"
+  },
+  {
+    "query": "see hidden buffs with certain eyes",
+    "term": "True sight"
+  },
+  {
+    "query": "I want to see buffs that are normally invisible",
+    "term": "True sight"
+  },
+  {
+    "query": "only players with the right eyes can see secret buffs",
+    "term": "True sight"
+  },
+  {
+    "query": "reveal what bonus is hidden on this item",
+    "term": "Item identification"
+  },
+  {
+    "query": "how do I see unknown bonuses on gear",
+    "term": "Item identification"
+  },
+  {
+    "query": "show the hidden drawback before I equip it",
+    "term": "Hidden cost"
+  },
+  {
+    "query": "what's the hidden price I have to pay",
+    "term": "Hidden cost"
+  },
+  {
+    "query": "a secret reward should only appear when you finish the challenge",
+    "term": "Hidden reward"
+  },
+  {
+    "query": "don't show what I win until I open the chest",
+    "term": "Hidden reward"
+  },
+  {
+    "query": "how much can I sell this organ for",
+    "term": "Resale value"
+  }
+]

@@ -493,7 +493,10 @@
  {
   "term": "Buff",
   "aka": [
-   "buffs"
+   "buffs",
+   "beneficial effect",
+   "positive status",
+   "hidden buffs"
   ],
   "area": "gaming",
   "what": "A temporary or permanent boost.",
@@ -721,11 +724,15 @@
   "term": "Frame rate",
   "aka": [
    "fps",
-   "frames per second"
+   "frames per second",
+   "low fps",
+   "low frame rate",
+   "game runs slowly",
+   "fps stays low"
   ],
   "area": "gaming",
   "what": "How many images are drawn each second.",
-  "say": "Lock the frame rate to 60 fps."
+  "say": "Measure whether FPS stays low for the entire fight while many enemies are on screen."
  },
  {
   "term": "Delta time",
@@ -1094,7 +1101,9 @@
    "timed block",
    "perfect guard",
    "deflect",
-   "when I parry"
+   "when I parry",
+   "deflect an attack",
+   "perfect block"
   ],
   "area": "gaming",
   "what": "A timed defense that turns aside an incoming strike.",
@@ -1591,11 +1600,18 @@
    "replace a body part",
    "swap organs",
    "body parts",
-   "donor organ"
+   "donor organ",
+   "wear an organ",
+   "put on the organ",
+   "equip an organ",
+   "install a donated part",
+   "friend's heart",
+   "player's organ",
+   "replace my eyes"
   ],
   "area": "gaming",
   "what": "A body part installed into a character or living item.",
-  "say": "Preview how a second heart would affect both allies before and after surgery."
+  "say": "Let me wear an organ my friend donated. Preview how a second heart would affect both allies before and after surgery."
  },
  {
   "term": "Stat preview",
@@ -1623,7 +1639,9 @@
    "unrevealed penalty",
    "sealed drawback",
    "hidden downside",
-   "hidden penalty"
+   "hidden penalty",
+   "hidden drawback",
+   "hidden price"
   ],
   "area": "gaming",
   "what": "A price or penalty the player cannot fully see before choosing.",
@@ -2760,7 +2778,8 @@
   "aka": [
    "consume input",
    "handled input",
-   "input bleed"
+   "input bleed",
+   "trigger the next menu"
   ],
   "area": "gaming",
   "what": "A control event is marked handled so another system cannot act on the same press.",
@@ -3177,7 +3196,9 @@
   "term": "Riposte",
   "aka": [
    "parry follow-up",
-   "counterattack after parry"
+   "counterattack after parry",
+   "hit back after a parry",
+   "after a perfect block"
   ],
   "area": "gaming",
   "what": "A return strike following a successful parry.",
@@ -3497,7 +3518,10 @@
   "term": "Active ability",
   "aka": [
    "activated skill",
-   "special ability"
+   "special ability",
+   "activate the power",
+   "press to activate",
+   "manual activation"
   ],
   "area": "gaming",
   "what": "A power the player deliberately triggers.",
@@ -3510,7 +3534,9 @@
    "passive perk",
    "linked passive",
    "automatic bonus",
-   "while linked"
+   "while linked",
+   "while we are linked",
+   "automatic while connected"
   ],
   "area": "gaming",
   "what": "A benefit that works automatically while its conditions are met.",
@@ -8111,11 +8137,13 @@
   "term": "Photo mode",
   "aka": [
    "screenshot mode",
-   "free camera mode"
+   "free camera mode",
+   "in-game photography",
+   "camera for pictures"
   ],
   "area": "gaming",
   "what": "A mode with camera and display controls for composing pictures of the game.",
-  "say": "Hide the HUD in photo mode and let me move the camera freely."
+  "say": "Pause the action so I can move the camera around and hide the HUD for a picture."
  },
  {
   "term": "Co-op",
@@ -8682,21 +8710,27 @@
  {
   "term": "Frame time",
   "aka": [
-   "milliseconds per frame"
+   "milliseconds per frame",
+   "frame duration",
+   "time per frame",
+   "drawing one frame",
+   "how long each frame takes",
+   "ms per frame"
   ],
   "area": "gaming",
-  "what": "The time it takes to produce a frame, usually measured in milliseconds.",
-  "say": "Plot frame time during the busiest fight so spikes are easy to spot."
+  "what": "How long one frame takes to produce, usually measured in milliseconds.",
+  "say": "Plot how many milliseconds each frame takes to render during a busy fight. Check the 99th percentile as well as the average."
  },
  {
   "term": "Frame budget",
   "aka": [
    "frame time budget",
-   "render budget"
+   "render budget",
+   "target frame time"
   ],
   "area": "gaming",
   "what": "The time available for each frame at a target frame rate.",
-  "say": "Keep the total frame time near or below 16.7 milliseconds for 60 FPS."
+  "say": "At a target of 60 FPS, check whether each frame fits in about 16.7 milliseconds."
  },
  {
   "term": "Frame pacing",
@@ -8704,7 +8738,9 @@
    "uneven frames",
    "inconsistent frame delivery",
    "choppy animation",
-   "uneven animation"
+   "uneven animation",
+   "regular intervals",
+   "frames arrive unevenly"
   ],
   "area": "gaming",
   "what": "How evenly successive frames reach the display.",
@@ -8727,22 +8763,32 @@
    "dropped frames",
    "FPS drop",
    "skips frames",
-   "game missing frames"
+   "game missing frames",
+   "lose frames",
+   "fps drops",
+   "frame rate tanks"
   ],
   "area": "gaming",
   "what": "A fall below the intended frame rate or a missed display update.",
-  "say": "Find which effect causes the frame rate to drop when enemies explode."
+  "say": "Measure how far the frame rate drops during a big fight when several enemies attack at once."
  },
  {
   "term": "Hitching",
   "aka": [
    "frame spike",
    "stutter",
-   "microstutter"
+   "microstutter",
+   "game stutters",
+   "screen stutters",
+   "freezes briefly",
+   "stops for a moment",
+   "frame time spike",
+   "catches for a moment",
+   "pauses for a second"
   ],
   "area": "gaming",
   "what": "A noticeably long frame that briefly interrupts otherwise smooth movement.",
-  "say": "Profile the short freeze the first time I enter each room."
+  "say": "Profile a short freeze when enemies spawn or I take a screenshot. Check how quickly the game returns to a smooth frame rate."
  },
  {
   "term": "Screen tearing",
@@ -21231,7 +21277,9 @@
   "aka": [
    "screen grab",
    "capture a still",
-   "still picture"
+   "still picture",
+   "take a screenshot",
+   "save a still"
   ],
   "area": "media",
   "what": "A still image of the contents of a screen, window or selected region at one moment.",
@@ -21880,7 +21928,8 @@
   "aka": [
    "bound gear",
    "soulbound",
-   "trade restriction"
+   "trade restriction",
+   "bound to me"
   ],
   "area": "gaming",
   "what": "A rule tying an item to a character or account and restricting transfers.",
@@ -21954,7 +22003,11 @@
    "trade weapons",
    "trade with my friend",
    "swap items with friends",
-   "pass an item to a teammate"
+   "pass an item to a teammate",
+   "trade organs",
+   "exchange gear",
+   "swap our gear",
+   "in exchange for"
   ],
   "area": "gaming",
   "what": "An exchange of items or currency between players.",
@@ -22295,11 +22348,16 @@
   "aka": [
    "player device pairing",
    "gamepad assignment",
-   "controller slots"
+   "controller slots",
+   "which controller is mine",
+   "second controller",
+   "one pad",
+   "moving my teammate",
+   "controller per player"
   ],
   "area": "gaming",
   "what": "The mapping between each local player and the input devices that control that player.",
-  "say": "After player two reconnects, verify that moving either gamepad controls the correct character."
+  "say": "Assign the first player a keyboard and the second a gamepad. Check that each device controls only its own character after reconnecting."
  },
  {
   "term": "AI companion",
@@ -23022,7 +23080,11 @@
    "borrow powers",
    "use each other's abilities",
    "share abilities",
-   "use my abilities"
+   "use my abilities",
+   "borrow a skill",
+   "use my friend's powers",
+   "organ powers",
+   "buddy's skill"
   ],
   "area": "gaming",
   "what": "Letting one player use an ability that belongs to a teammate.",
@@ -23036,7 +23098,8 @@
    "connect allies",
    "link teammates",
    "player link",
-   "break the link"
+   "break the link",
+   "who I'm linked to"
   ],
   "area": "gaming",
   "what": "A gameplay link between characters that can carry effects or impose restrictions while it lasts.",
@@ -23050,11 +23113,17 @@
    "friendship level",
    "bond strength",
    "stronger connection",
-   "closer friends"
+   "closer friends",
+   "how strong the bond is",
+   "how strong our link is",
+   "strength of our connection",
+   "how close are we",
+   "bond meter",
+   "our bond"
   ],
   "area": "gaming",
   "what": "A measure of how close characters are that can unlock or strengthen benefits.",
-  "say": "Give us a bigger boost in combat as our connection grows stronger. Show the next bonus and how to earn it."
+  "say": "Show how strong our bond is and the next bonus. Give us a bigger boost in combat as our connection grows stronger."
  },
  {
   "term": "True sight",
@@ -23064,11 +23133,16 @@
    "special vision",
    "special eyes",
    "reveal hidden traps",
-   "see hidden effects"
+   "see hidden effects",
+   "certain eyes",
+   "see hidden buffs",
+   "secret buffs",
+   "spot hidden effects",
+   "reveal hidden buffs"
   ],
   "area": "gaming",
   "what": "An ability that reveals otherwise invisible creatures, objects or effects within its scope.",
-  "say": "Let these eyes reveal hidden traps and invisible enemies in range. Hide them again when the effect expires."
+  "say": "Let these eyes reveal invisible enemies, traps and hidden effects in range. Hide them again when the effect expires."
  },
  {
   "term": "Item identification",
@@ -23077,10 +23151,272 @@
    "identify an item",
    "unknown stats",
    "hidden item effects",
-   "reveal item properties"
+   "reveal item properties",
+   "unknown bonuses",
+   "hidden properties",
+   "reveal hidden stats",
+   "mystery bonus"
   ],
   "area": "gaming",
   "what": "Revealing previously unknown properties of an item.",
   "say": "Use a special lens to uncover hidden effects and stats on my sword before I equip it."
+ },
+ {
+  "term": "Buff sharing",
+  "aka": [
+   "share buffs",
+   "share the bonus",
+   "share an effect",
+   "sharing an effect",
+   "same boost",
+   "both get the buff",
+   "effect of my organ",
+   "pass my active buffs"
+  ],
+  "area": "gaming",
+  "what": "Extending a beneficial effect to another character while the source keeps the benefit.",
+  "say": "Give my friend the benefit of my organ while we are linked. Keep the item in my bag and show when the shared effect ends."
+ },
+ {
+  "term": "Item gifting",
+  "aka": [
+   "send a gift",
+   "give an item",
+   "give my friend",
+   "give another player",
+   "give my buddy",
+   "hand my spare",
+   "give away",
+   "send a present",
+   "as a gift",
+   "want the item"
+  ],
+  "area": "gaming",
+  "what": "Giving another player an item without asking for anything in return.",
+  "say": "Let me give my friend a spare organ or sword for free. Show what I am sending and let them accept or decline the gift."
+ },
+ {
+  "term": "Item transfer",
+  "aka": [
+   "transfer an item",
+   "pass ownership",
+   "from my bag to theirs",
+   "change item owner",
+   "give it away"
+  ],
+  "area": "gaming",
+  "what": "Moving an item between inventories. A transfer between players can change who owns the item.",
+  "say": "Move the shield out of my inventory and into my partner’s bag. Only the other player should own that copy now."
+ },
+ {
+  "term": "Donor",
+  "aka": [
+   "item donor",
+   "graft donor",
+   "who gave me",
+   "who donated",
+   "player donated",
+   "who the eye came from",
+   "source of the part"
+  ],
+  "area": "gaming",
+  "what": "The character or item that supplies a part or property for another character or item.",
+  "say": "Remember which ally gave me the organ. Show whose heart it was even after the recipient equips it."
+ },
+ {
+  "term": "Recipient",
+  "aka": [
+   "gift recipient",
+   "graft recipient",
+   "receiving player",
+   "who received it",
+   "who I'm giving it to",
+   "who I gave"
+  ],
+  "area": "gaming",
+  "what": "The player or character who receives a gift, graft or effect.",
+  "say": "Let me choose who gets the organ. Show which teammate received the heart before I send another gift."
+ },
+ {
+  "term": "Trade offer",
+  "aka": [
+   "propose a trade",
+   "trade request",
+   "cancel my offer",
+   "reject the offer",
+   "offer an item",
+   "willing to trade"
+  ],
+  "area": "gaming",
+  "what": "A proposal listing what a player will give and what they ask for in return.",
+  "say": "Show my teammate what I am offering for their shield. Let them reject the offer or propose a different exchange."
+ },
+ {
+  "term": "Trade confirmation",
+  "aka": [
+   "accept a trade",
+   "approve the trade",
+   "trade consent",
+   "confirm a trade",
+   "both say yes",
+   "both players should agree",
+   "say no to a trade",
+   "ask before taking",
+   "confirm again"
+  ],
+  "area": "gaming",
+  "what": "A final check that the players agree to the current terms before the exchange goes through.",
+  "say": "Wait until both players approve the exchange. If the offer changes, ask both to accept again before moving any items."
+ },
+ {
+  "term": "Personal inventory",
+  "aka": [
+   "own inventory",
+   "own bag",
+   "my own stuff",
+   "my stuff",
+   "individual inventories",
+   "separate bags",
+   "equipment separate",
+   "opening theirs",
+   "touch my inventory"
+  ],
+  "area": "gaming",
+  "what": "An inventory belonging to one player or character, separate from shared storage.",
+  "say": "Let me open my own bag without opening theirs. Keep my items separate while my friend browses their own gear."
+ },
+ {
+  "term": "Input routing",
+  "aka": [
+   "per player input",
+   "separate cursors",
+   "control my menu",
+   "move my cursor",
+   "confirm my own choice",
+   "scrolling my bag",
+   "both menus"
+  ],
+  "area": "gaming",
+  "what": "Directing a control event to the player, menu or game system that should handle it.",
+  "say": "Only my controller should move my selection. Pressing confirm on my gamepad must leave the other player’s menu alone."
+ },
+ {
+  "term": "Shared keyboard",
+  "aka": [
+   "split keyboard",
+   "keyboard sharing",
+   "one keyboard",
+   "share the keyboard",
+   "keyboard co-op",
+   "side of the keyboard"
+  ],
+  "area": "gaming",
+  "what": "A local multiplayer setup that assigns different keys on the same keyboard to different players.",
+  "say": "Let me move with WASD while my friend uses the arrow keys. Check that both characters can move at the same time."
+ },
+ {
+  "term": "Ability trigger",
+  "aka": [
+   "activation condition",
+   "what triggers a skill",
+   "effect kick in",
+   "trigger an ability",
+   "after a successful block",
+   "ability to go off",
+   "what activates"
+  ],
+  "area": "gaming",
+  "what": "An event or condition that starts an ability or effect.",
+  "say": "Make the bonus kick in after a successful parry. Check that an ordinary block does not activate it."
+ },
+ {
+  "term": "Parry window",
+  "aka": [
+   "parry timing",
+   "perfect block timing",
+   "more time to parry"
+  ],
+  "area": "gaming",
+  "what": "The interval in which the game accepts a defensive action as a successful parry.",
+  "say": "Show how late I can press block and still parry. Let me widen the window to make perfect blocks easier to time."
+ },
+ {
+  "term": "Hidden reward",
+  "aka": [
+   "secret reward",
+   "mystery prize",
+   "hidden prize",
+   "secret bonus",
+   "prize is hidden"
+  ],
+  "area": "gaming",
+  "what": "A benefit or prize kept secret until the player discovers it or meets a condition.",
+  "say": "Show the prize after we win the challenge and open the chest. Keep it a surprise until then."
+ },
+ {
+  "term": "Hitch rate",
+  "aka": [
+   "hitches per minute",
+   "stutters per minute",
+   "frequency of stutters",
+   "how often the game hitches"
+  ],
+  "area": "gaming",
+  "what": "How often a game has a brief interruption during a measured period, using a consistent threshold for a hitch.",
+  "say": "Count how many times per minute the game stutters in the same fight on both builds."
+ },
+ {
+  "term": "Application hang",
+  "aka": [
+   "game freezes",
+   "game hangs",
+   "not responding",
+   "locks up",
+   "game froze",
+   "unresponsive window"
+  ],
+  "area": "gaming",
+  "what": "A running application stops responding to input or processing expected updates for an extended period.",
+  "say": "If the game freezes with many enemies on screen, record whether it recovers or I have to force quit."
+ },
+ {
+  "term": "Capture overhead",
+  "aka": [
+   "recording overhead",
+   "screenshot cost",
+   "cost of recording",
+   "recording slowdown",
+   "with recording on"
+  ],
+  "area": "gaming",
+  "what": "Extra work and time spent capturing, processing or saving a screenshot or recording.",
+  "say": "Compare frame times in the same fight with recording on and off. Measure how much taking a screenshot slows the game down."
+ },
+ {
+  "term": "GPU readback",
+  "aka": [
+   "pixel readback",
+   "read pixels",
+   "read the screen pixels",
+   "GPU to CPU copy",
+   "asynchronous readback"
+  ],
+  "area": "gaming",
+  "what": "Copying data from graphics memory into a form the CPU can read. Waiting for pending GPU work can stall the caller.",
+  "say": "Check whether the CPU waits on the graphics card to copy screenshot pixels. Compare an asynchronous readback."
+ },
+ {
+  "term": "Application crash",
+  "aka": [
+   "crash to desktop",
+   "CTD",
+   "game crashed",
+   "closes on its own",
+   "dropped me back to desktop",
+   "unexpected exit"
+  ],
+  "area": "gaming",
+  "what": "A failure that causes a running application to terminate unexpectedly.",
+  "say": "If the game closes during a fight and returns me to the desktop, check the crash report for that session."
  }
 ]

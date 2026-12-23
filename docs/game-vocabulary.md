@@ -105,6 +105,41 @@ For several actions in one request, look up each action with its subject and con
 
 The [party and visibility checks](../tests/party-queries.json) include the short commands and longer descriptions.
 
+## What changes hands?
+
+Start with the **Donor** who supplies the part and the **Recipient** who receives it. Track the item, the benefit and the available action separately.
+
+| Request | Terms to check | What to verify |
+| --- | --- | --- |
+| Give my friend an organ. | Item gifting, Item transfer | After acceptance, locate the same copy in the recipient’s bag. Check both bags if the gift is declined. |
+| Wear the organ my friend gave me. | Graft, Equipment slot | Inspect the recipient’s installed part and its effect. Receiving the item and installing it are separate actions. |
+| Give us both the boost while I keep the item. | Buff sharing | Check the effect on both characters and verify the original item stays with its owner. |
+| Let me use a friend’s move. | Ability sharing | Check who can activate the move, then check what happens when the link ends. |
+| Show how strong our connection is. | Bond level, Tether | Compare the bond value with the current link between the two characters. |
+| Trigger the bonus when I parry. | Ability trigger, Parry window | Try an early block, a successful parry and a late press. A follow-up strike is a **Riposte**. |
+
+For a **Trade offer**, show both sides of the exchange. Test **Trade confirmation** by changing the offer after one player agrees. Check whether both players review the new terms, and whether declining leaves both inventories unchanged.
+
+In local co-op, check **Controller assignment** first. For a **Shared keyboard**, try both sets of keys at once. Open each player’s **Personal inventory** and test **Input routing** by moving one cursor and confirming one choice while the other menu stays still.
+
+“See hidden buffs with certain eyes” suggests **True sight**. Check whether the hidden information is a benefit on a character (**Buff**), an unknown property on gear (**Item identification**), a secret prize (**Hidden reward**) or a penalty the player may incur (**Hidden cost**). A merchant’s payment for the item is its **Resale value**. The [bond and inventory checks](../tests/bond-queries.json) exercise these distinctions.
+
+## What happened during the freeze?
+
+For “the game freezes when lots of enemies are on screen,” record whether the game recovers on its own and how long the interruption lasts. Keep the enemy count and camera position comparable between runs.
+
+| Observation | Terms to check |
+| --- | --- |
+| One frame takes much longer, then movement returns to normal. | Hitching, Hitch rate |
+| Movement stays slow throughout the encounter. | Frame rate, Frame drop |
+| Motion looks uneven despite a steady average FPS. | Frame pacing |
+| The game stays open but stops responding. | Application hang |
+| The game exits unexpectedly. | Application crash |
+
+**Frame time** measures how long a frame took. **Frame budget** gives the time available at the target rate, about 16.7 ms at 60 FPS. A 99th percentile frame time describes the slow end of the sample. Keep the worst spikes visible too, since a short hitch can fall beyond that percentile.
+
+If taking a screenshot causes a stutter, compare runs with and without the capture to estimate **Capture overhead**. Check whether copying pixels back from the graphics device (**GPU readback**) stalls the frame. Time image encoding and file writing separately before choosing a fix. The [frame and capture checks](../tests/frame-queries.json) include both symptoms and measurements.
+
 ## Coverage and sources
 
 These references cover the disciplines behind the entries. The definitions and example requests are original. Terms can vary by game and engine. The links are for further reading and lookup works offline.
@@ -132,6 +167,11 @@ These references cover the disciplines behind the entries. The definitions and e
 | Team resources | Transfers between players and shared meters | [Blizzard on sharing resources](https://news.blizzard.com/en-us/article/4552959/game-guide-team-strategies) · [Xbox Wire on spending from a shared pool](https://news.xbox.com/en-us/2026/06/09/star-wars-zero-company-tactics-interview/) |
 | Ally links | Tethers, borrowing abilities and bond progression | [Valve on tethering](https://www.dota2.com/hero/io?l=english) · [Xbox Wire on borrowing abilities](https://news.xbox.com/en-us/2021/06/17/the-design-behind-scarlet-nexus/) · [Bond levels and bonuses](https://news.xbox.com/en-us/2021/06/25/8-tips-scarlet-nexus/) |
 | Revealing hidden information | Invisible targets and unknown item properties | [Valve on true sight](https://www.dota2.com/700/gameplay/) · [Stealth and detection](https://wiki.leagueoflegends.com/en-us/Stealth) · [Identifying an item](https://wiki.guildwars.com/wiki/Identification) |
+| Exchanges | Gifts, item transfers, donors and agreement on an offer | [Epic on accepting or declining gifts](https://www.epicgames.com/help/c-32735058/c-36403860/a14382156) · [PlayFab inventory transfers](https://learn.microsoft.com/en-us/xbox/playfab/economy-monetization/economy-v2/inventory/#transfer-inventory-items) · [Digital Extremes on donor items](https://www.warframe.com/uk/patch-notes/switch/26-0-8) · [Steam trade offers](https://help.steampowered.com/en/faqs/view/1115-91C5-050C-1D60) |
+| Local controls | Device pairing, split keyboards and per-player menus | [Unity player input](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.10/manual/PlayerInput.html) · [Unity multiplayer interfaces](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.10/manual/UISupport.html#multiplayer-uis) · [Epic on input routing](https://dev.epicgames.com/documentation/en-us/unreal-engine/commonui-input-technical-guide-for-unreal-engine) |
+| Combat benefits | Shared buffs, activation conditions, parry timing and hidden prizes | [Riot on buff sharing](https://www.leagueoflegends.com/en-sg/news/game-updates/patch-13-11-notes/) · [Epic on gameplay abilities](https://dev.epicgames.com/documentation/unreal-engine/understanding-the-unreal-engine-gameplay-ability-system) · [Ubisoft on parry windows](https://www.ubisoft.com/en-us/game/for-honor/news-updates/3Z6Zf6NmR8yaEU7h0gY5V9/patch-notes-2501) · [A hidden reward example](https://news.ubisoft.com/en-gb/article/20x1vIjVZwX7f14yN12JaV/the-division-2-broken-rain-incursion-everything-you-need-to-know) |
+| Interruptions | Hitches, hangs and crashes | [Epic on measuring hitch rate](https://dev.epicgames.com/documentation/en-us/fortnite/technical-performance-in-fortnite) · [Apple on responsiveness](https://developer.apple.com/documentation/xcode/understanding-user-interface-responsiveness/) · [Apple on crash reports](https://developer.apple.com/documentation/xcode/analyzing-a-crash-report) |
+| Capture costs | Profiling overhead and pixel transfers | [Microsoft PIX timing captures](https://learn.microsoft.com/en-us/windows/pix/timing-captures/timing-captures-overview) · [Unity on pixel readback](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Texture2D.ReadPixels.html) · [Unity on asynchronous screenshot capture](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/ScreenCapture.CaptureScreenshotIntoRenderTexture.html) |
 | Combat timing | Frame advantage, anti-air, hit confirms, pressure | [Infil on attacking](https://ki.infil.net/basics2.html) · [Riot on move timing](https://2xko.riotgames.com/en-us/news/game-updates/2xko-patch-notes-1-1-5/) |
 | Abilities and shooting | Status effects, hitscan, projectiles, spread | [Epic gameplay effects](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine) · [Epic shooter sample](https://dev.epicgames.com/documentation/en-us/unreal-engine/shooter-game?application_version=4.27) · [Riot on spread](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-6-11/) |
 | Movement and physics | Walkable slopes, impulses, joints, tunneling | [Unity character controller](https://docs.unity3d.com/6000.0/Documentation/Manual/class-CharacterController.html) · [Unity bounding boxes](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Bounds.html) · [Box2D simulation](https://box2d.org/documentation/md_simulation.html) |

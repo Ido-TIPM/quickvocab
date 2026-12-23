@@ -1,0 +1,158 @@
+[
+  {
+    "query": "the game freezes when a lot of enemies are on screen",
+    "term": "Application hang"
+  },
+  {
+    "query": "the game freezes and I have to force quit",
+    "term": "Application hang"
+  },
+  {
+    "query": "the window says not responding",
+    "term": "Application hang"
+  },
+  {
+    "query": "the game froze and never came back",
+    "term": "Application hang"
+  },
+  {
+    "query": "the game stops responding but the music is still playing",
+    "term": "Application hang"
+  },
+  {
+    "query": "the game stutters when taking a screenshot",
+    "term": "Hitching"
+  },
+  {
+    "query": "it freezes for a split second when the enemies spawn",
+    "term": "Hitching"
+  },
+  {
+    "query": "the game suddenly stops for a moment then keeps going",
+    "term": "Hitching"
+  },
+  {
+    "query": "the game stutters every few seconds",
+    "term": "Hitching"
+  },
+  {
+    "query": "one awful frame in an otherwise smooth fight",
+    "term": "Hitching"
+  },
+  {
+    "query": "everything is slow the entire time the enemies are on screen",
+    "term": "Frame rate"
+  },
+  {
+    "query": "the fps stays low the whole time",
+    "term": "Frame rate"
+  },
+  {
+    "query": "the game runs slowly for the entire fight",
+    "term": "Frame rate"
+  },
+  {
+    "query": "I lose frames whenever lots of enemies attack",
+    "term": "Frame drop"
+  },
+  {
+    "query": "my fps drops in large groups",
+    "term": "Frame drop"
+  },
+  {
+    "query": "the frame rate tanks during a big fight",
+    "term": "Frame drop"
+  },
+  {
+    "query": "it says sixty fps but the animation looks uneven",
+    "term": "Frame pacing"
+  },
+  {
+    "query": "frames aren't showing up at regular intervals",
+    "term": "Frame pacing"
+  },
+  {
+    "query": "how long one frame takes",
+    "term": "Frame time"
+  },
+  {
+    "query": "99th percentile frame time",
+    "term": "Frame time"
+  },
+  {
+    "query": "how many milliseconds did that frame take",
+    "term": "Frame time"
+  },
+  {
+    "query": "how much time does the game spend drawing one frame",
+    "term": "Frame time"
+  },
+  {
+    "query": "how long each frame takes to render",
+    "term": "Frame time"
+  },
+  {
+    "query": "how much time do I have per frame to hit 60 fps",
+    "term": "Frame budget"
+  },
+  {
+    "query": "what's the target per frame if I want 120 fps",
+    "term": "Frame budget"
+  },
+  {
+    "query": "how many times per minute does the game stutter",
+    "term": "Hitch rate"
+  },
+  {
+    "query": "how often does the game hitch",
+    "term": "Hitch rate"
+  },
+  {
+    "query": "how much does taking a screenshot slow down the game",
+    "term": "Capture overhead"
+  },
+  {
+    "query": "measure the cost of recording gameplay",
+    "term": "Capture overhead"
+  },
+  {
+    "query": "the game slows down as soon as I start recording",
+    "term": "Capture overhead"
+  },
+  {
+    "query": "compare the frame rate with recording on and off",
+    "term": "Capture overhead"
+  },
+  {
+    "query": "copy the pixels from the GPU to the CPU",
+    "term": "GPU readback"
+  },
+  {
+    "query": "the CPU is waiting on the graphics card to get the screenshot",
+    "term": "GPU readback"
+  },
+  {
+    "query": "can we read the screen pixels without blocking the game",
+    "term": "GPU readback"
+  },
+  {
+    "query": "let me take a screenshot",
+    "term": "Screenshot"
+  },
+  {
+    "query": "pause so I can move the camera around for a picture",
+    "term": "Photo mode"
+  },
+  {
+    "query": "the game just dropped me back to desktop",
+    "term": "Application crash"
+  },
+  {
+    "query": "it closes on its own during a fight",
+    "term": "Application crash"
+  },
+  {
+    "query": "the game crashed and disappeared",
+    "term": "Application crash"
+  }
+]
