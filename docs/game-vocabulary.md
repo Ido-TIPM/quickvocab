@@ -124,6 +124,23 @@ In local co-op, check **Controller assignment** first. For a **Shared keyboard**
 
 “See hidden buffs with certain eyes” suggests **True sight**. Check whether the hidden information is a benefit on a character (**Buff**), an unknown property on gear (**Item identification**), a secret prize (**Hidden reward**) or a penalty the player may incur (**Hidden cost**). A merchant’s payment for the item is its **Resale value**. The [bond and inventory checks](../tests/bond-queries.json) exercise these distinctions.
 
+## When a teammate wears my gear
+
+“Give my friend the chance to parry” can mean granting a move through **Ability sharing** or changing the timing of a **Parry window**. Check whether the friend can use the move at all, then test the earliest and latest successful press. If the friend receives part of my strength while I keep mine, check **Buff sharing**. Record the **Donor**, the **Recipient** and who holds the item. [Epic on ability ownership](https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-the-unreal-engine-gameplay-ability-system) and [granting and revoking abilities](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-gameplay-abilities-in-unreal-engine)
+
+| Player request | What to check |
+| --- | --- |
+| Each part has its own bonus. | An **Item affix** describes an extra property. Check whether its **Stat modifier** adds a fixed amount or scales a stat by a percentage. Try two different starting values. |
+| Taking it off should remove the boost. | Compare the **Equipment bonus** before equipping, while wearing and after removal. Equip it again and check that the benefit applies once. A **Set bonus** may also depend on other pieces. |
+| Keep the same bonus after loading. | Save two copies with different rolls. Reload the save, swap their inventory slots and check each **Item instance** by its own ID. A stored percentage should stay the same even if the wearer’s base stat changes. |
+| My shield still flashes after I reconnect. | Compare the returning player’s **Gameplay cue** with the host’s current parry window. Try a normal block too. Restore the active indicator on the correct player and check that a one-time sound stays silent. |
+
+For a returning player, restore **Player state** before checking the cue. A late arrival needs the current effects through **Late join synchronization**. A display that disagrees with the host may need **Resynchronization**. Try the [effect and reconnect checks](../tests/effects-queries.json).
+
+- [Epic on modifiers, active effects and cues](https://dev.epicgames.com/documentation/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine) and [Xbox guidance on sensory cues](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103)
+- [Unity on inventory instances](https://docs.unity.com/en-us/economy/player-data) and [Epic on saving and loading](https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine)
+- [Unity on reconnecting players](https://mp-docs.dl.it.unity3d.com/netcode/current/advanced-topics/session-management/) and [ongoing state versus one-time events](https://mp-docs.dl.it.unity3d.com/netcode/current/learn/rpcvnetvar/)
+
 ## What happened during the freeze?
 
 For “the game freezes when lots of enemies are on screen,” record whether the game recovers on its own and how long the interruption lasts. Keep the enemy count and camera position comparable between runs.

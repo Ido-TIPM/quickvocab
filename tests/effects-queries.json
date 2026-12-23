@@ -1,0 +1,246 @@
+[
+  {
+    "query": "my friend gets some of my strength when they wear my organs",
+    "term": "Buff sharing"
+  },
+  {
+    "query": "pass some of my strength on to the person wearing my heart",
+    "term": "Buff sharing"
+  },
+  {
+    "query": "let us both get the extra armor from my shield",
+    "term": "Buff sharing"
+  },
+  {
+    "query": "give my friend a share of my bonus while I keep it too",
+    "term": "Buff sharing"
+  },
+  {
+    "query": "give my friend the chance to parry",
+    "term": "Ability sharing"
+  },
+  {
+    "query": "let my teammate use my parry while we're linked",
+    "term": "Ability sharing"
+  },
+  {
+    "query": "give my teammate more time to deflect an incoming hit",
+    "term": "Parry window"
+  },
+  {
+    "query": "how long does my friend have to parry",
+    "term": "Parry window"
+  },
+  {
+    "query": "give my friend a spare pair of boots",
+    "term": "Item gifting"
+  },
+  {
+    "query": "give my teammate some of my stamina and take it out of my bar",
+    "term": "Resource transfer"
+  },
+  {
+    "query": "whose strength am I borrowing",
+    "term": "Donor"
+  },
+  {
+    "query": "show which player the part came from",
+    "term": "Donor"
+  },
+  {
+    "query": "show me which teammate got my bonus",
+    "term": "Recipient"
+  },
+  {
+    "query": "who gets the boost when I give my part away",
+    "term": "Recipient"
+  },
+  {
+    "query": "as we get closer the shared bonus should grow",
+    "term": "Bond level"
+  },
+  {
+    "query": "add five points to my defense",
+    "term": "Stat modifier"
+  },
+  {
+    "query": "increase my strength by ten percent",
+    "term": "Stat modifier"
+  },
+  {
+    "query": "does that give a flat bonus or a percentage",
+    "term": "Stat modifier"
+  },
+  {
+    "query": "different bonuses for each part",
+    "term": "Item affix"
+  },
+  {
+    "query": "every piece should have a different perk",
+    "term": "Item affix"
+  },
+  {
+    "query": "put an extra property on these boots",
+    "term": "Item affix"
+  },
+  {
+    "query": "when I unequip it the buff goes away",
+    "term": "Equipment bonus"
+  },
+  {
+    "query": "I only get the extra strength while wearing the gloves",
+    "term": "Equipment bonus"
+  },
+  {
+    "query": "take away the bonus when I take it off",
+    "term": "Equipment bonus"
+  },
+  {
+    "query": "the effect should stop as soon as I unequip the ring",
+    "term": "Equipment bonus"
+  },
+  {
+    "query": "give me a bonus for wearing the full set",
+    "term": "Set bonus"
+  },
+  {
+    "query": "the passive boost should work without pressing anything",
+    "term": "Passive ability"
+  },
+  {
+    "query": "only give the buff after a successful parry",
+    "term": "Ability trigger"
+  },
+  {
+    "query": "give each copy its own bonus",
+    "term": "Item instance"
+  },
+  {
+    "query": "keep the same bonus after loading my save",
+    "term": "Item instance"
+  },
+  {
+    "query": "save the bonus with the item instead of rolling it again",
+    "term": "Item instance"
+  },
+  {
+    "query": "the same sword should keep its stats when I reload",
+    "term": "Item instance"
+  },
+  {
+    "query": "two identical drops can have different stat rolls",
+    "term": "Item instance"
+  },
+  {
+    "query": "players keep reloading the save until they get a better drop",
+    "term": "Save scumming"
+  },
+  {
+    "query": "save my inventory so I can pick up where I left off",
+    "term": "Save file"
+  },
+  {
+    "query": "start with the same seed to reproduce the same sequence",
+    "term": "Random seed"
+  },
+  {
+    "query": "flash my shield only when I can parry",
+    "term": "Gameplay cue"
+  },
+  {
+    "query": "stop showing the parry icon when I can only block",
+    "term": "Gameplay cue"
+  },
+  {
+    "query": "put the glow on whoever has the buff",
+    "term": "Gameplay cue"
+  },
+  {
+    "query": "don't play the sound again if I reconnect with the buff still active",
+    "term": "Gameplay cue"
+  },
+  {
+    "query": "after I reconnect my screen says I can parry but the host only lets me block",
+    "term": "Resynchronization"
+  },
+  {
+    "query": "after reconnecting my buff icon is wrong until the next hit",
+    "term": "Resynchronization"
+  },
+  {
+    "query": "keep the bonus on the right player when they reconnect",
+    "term": "Player state"
+  },
+  {
+    "query": "when we rejoin don't swap our active effects",
+    "term": "Player state"
+  },
+  {
+    "query": "both players need to see the same shield light up",
+    "term": "Network replication"
+  },
+  {
+    "query": "someone joining late should see which buffs are already active",
+    "term": "Late join synchronization"
+  },
+  {
+    "query": "the host should decide whether my block counts as a parry",
+    "term": "Server authority"
+  },
+  {
+    "query": "let me reconnect to the match I dropped out of",
+    "term": "Rejoin"
+  },
+  {
+    "query": "line up the shape of a wheel with a clock in the next shot",
+    "term": "Match cut"
+  },
+  {
+    "query": "the labels should line up along the left edge",
+    "term": "Alignment"
+  },
+  {
+    "query": "let me lend my deflect move to the other player",
+    "term": "Ability sharing"
+  },
+  {
+    "query": "can I check who got the boost",
+    "term": "Recipient"
+  },
+  {
+    "query": "subtract three points from my armor",
+    "term": "Stat modifier"
+  },
+  {
+    "query": "taking the ring off should remove the buff",
+    "term": "Equipment bonus"
+  },
+  {
+    "query": "I put the gloves back on and my strength should come back",
+    "term": "Equipment bonus"
+  },
+  {
+    "query": "each of my two swords should remember its own stats",
+    "term": "Item instance"
+  },
+  {
+    "query": "don't change the bonus on my gear when I load the game again",
+    "term": "Item instance"
+  },
+  {
+    "query": "can I get a signal when the deflect is ready",
+    "term": "Gameplay cue"
+  },
+  {
+    "query": "after joining again my shield still glows but the host says it shouldn't",
+    "term": "Resynchronization"
+  },
+  {
+    "query": "after reconnecting I should get my buffs back instead of my teammate's",
+    "term": "Player state"
+  },
+  {
+    "query": "if I join halfway through I should see who's already buffed",
+    "term": "Late join synchronization"
+  }
+]

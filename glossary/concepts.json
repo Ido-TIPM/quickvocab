@@ -2273,21 +2273,30 @@
   "aka": [
    "gear modifier",
    "item prefix",
-   "item suffix"
+   "item suffix",
+   "different bonuses",
+   "extra property",
+   "bonus on an item",
+   "item perk",
+   "different perk"
   ],
   "area": "gaming",
   "what": "An extra property on an item, such as faster movement on boots.",
-  "say": "Limit these boots to one movement affix."
+  "say": "List the bonuses for each part. Limit each pair of boots to one movement perk."
  },
  {
   "term": "Set bonus",
   "aka": [
    "gear set bonus",
-   "matching armor"
+   "matching armor",
+   "full set",
+   "whole set",
+   "wearing the set",
+   "complete armor set"
   ],
   "area": "gaming",
   "what": "An extra benefit from equipping several pieces of the same set.",
-  "say": "Display active and missing pieces below each set bonus."
+  "say": "List missing pieces and show the bonus for wearing the full set."
  },
  {
   "term": "Reroll",
@@ -8397,11 +8406,14 @@
   "term": "Server authority",
   "aka": [
    "authoritative server",
-   "server authoritative"
+   "server authoritative",
+   "host decides",
+   "host should decide",
+   "server decides"
   ],
   "area": "gaming",
   "what": "The server makes the final decision about shared game outcomes.",
-  "say": "Have the server decide who picked up a shared item first."
+  "say": "Have the server decide who picked up a shared item first and whether a block counts as a parry."
  },
  {
   "term": "Network ownership",
@@ -8423,11 +8435,12 @@
    "state synchronization",
    "keep both screens updated",
    "sync chest and door states",
-   "every player sees the same door open"
+   "every player sees the same door open",
+   "same on both screens"
   ],
   "area": "gaming",
   "what": "Keeping copies of game objects and their state updated across connected machines.",
-  "say": "Replicate the door state so late joiners see whether it is open."
+  "say": "Keep the shield light in sync on both screens. Replicate door changes so late joiners see whether a door is open."
  },
  {
   "term": "Network relevancy",
@@ -8608,11 +8621,12 @@
    "save data",
    "load a saved game",
    "pick up where I left off",
-   "restore my progress"
+   "restore my progress",
+   "loading my save"
   ],
   "area": "gaming",
   "what": "Stored data used to resume a game or recover progress later.",
-  "say": "Include inventory, quest choices and player position in the save file."
+  "say": "Include inventory, quest choices and player position in the save file. Restore earned bonuses on load."
  },
  {
   "term": "Save slot",
@@ -21329,7 +21343,8 @@
    "remove equipped gear",
    "stop wearing armor",
    "take off my armor",
-   "send it back to my bag"
+   "send it back to my bag",
+   "unequip it"
   ],
   "area": "gaming",
   "what": "Removing gear from use while retaining it in the inventory.",
@@ -22246,11 +22261,18 @@
   "aka": [
    "individual item",
    "unique copy of an item",
-   "inventory instance"
+   "inventory instance",
+   "item instance data",
+   "saved item stats",
+   "each copy",
+   "bonus after loading",
+   "keep its stats",
+   "save the bonus",
+   "stat rolls"
   ],
   "area": "gaming",
   "what": "One copy of an item. Even identical shields can have separate IDs, wear and upgrades.",
-  "say": "Track the durability of each sword separately even when both use the same design."
+  "say": "Keep each sword’s bonus and durability. When I load my equipment again, restore the same stats on that copy of my gear instead of rolling new bonuses."
  },
  {
   "term": "Shared stash",
@@ -22386,11 +22408,13 @@
   "aka": [
    "late join sync",
    "initial state sync",
-   "catch up a new player"
+   "catch up a new player",
+   "joining late",
+   "sync on join"
   ],
   "area": "gaming",
   "what": "Sending the current world state to a player who connects after a match has started.",
-  "say": "Give anyone joining late the current scores, opened doors and map changes before they can move."
+  "say": "If I join halfway through a match, show who is already buffed. Send current scores, opened doors and map changes to late arrivals."
  },
  {
   "term": "Reconnect grace period",
@@ -22418,11 +22442,15 @@
   "term": "Player state",
   "aka": [
    "per player state",
-   "player stats in a match"
+   "player stats in a match",
+   "active effects",
+   "per player bonuses",
+   "right player",
+   "my buffs back"
   ],
   "area": "gaming",
   "what": "Information attached to an individual participant, such as score, team or lives remaining.",
-  "say": "Restore the score and team from player state when a replacement character spawns."
+  "say": "Restore the score and team when a character respawns. Check that each player gets their own active buffs back after reconnecting."
  },
  {
   "term": "Match state",
@@ -22451,11 +22479,15 @@
   "aka": [
    "resync",
    "bring back into sync",
-   "repair a desync"
+   "repair a desync",
+   "state resync",
+   "screen disagrees",
+   "wrong buff icon",
+   "stale player state"
   ],
   "area": "gaming",
   "what": "Restoring agreement between copies of game data after they have drifted apart.",
-  "say": "When the two screens disagree, refresh both players from the server without repeating rewards."
+  "say": "If my shield glows after rejoining but the host reports a normal block, correct the parry icon on my screen. Refresh both players on reconnect without repeating rewards."
  },
  {
   "term": "Seamless travel",
@@ -23367,11 +23399,18 @@
    "borrow a skill",
    "use my friend's powers",
    "organ powers",
-   "buddy's skill"
+   "buddy's skill",
+   "lend a skill",
+   "use my parry",
+   "shared parry",
+   "share my parry",
+   "chance to parry",
+   "borrow my moves",
+   "use my special move"
   ],
   "area": "gaming",
   "what": "Letting one player use an ability that belongs to a teammate.",
-  "say": "Let me borrow my partner’s moves while we are linked. Show which powers I can use and when access ends."
+  "say": "Let my friend parry attacks too while we are connected. Show which moves I can borrow from my teammate and when access ends."
  },
  {
   "term": "Tether",
@@ -23454,11 +23493,20 @@
    "same boost",
    "both get the buff",
    "effect of my organ",
-   "pass my active buffs"
+   "pass my active buffs",
+   "share a buff",
+   "share a boost",
+   "share my strength",
+   "share of my strength",
+   "some of my strength",
+   "share of my bonus",
+   "both get the bonus",
+   "same defense boost",
+   "share armor"
   ],
   "area": "gaming",
   "what": "Extending a beneficial effect to another character while the source keeps the benefit.",
-  "say": "Give my friend the benefit of my organ while we are linked. Keep the item in my bag and show when the shared effect ends."
+  "say": "Give my partner half my speed boost while I keep mine. Show how much extra strength a friend gains when they wear my organ."
  },
  {
   "term": "Item gifting",
@@ -23500,11 +23548,15 @@
    "who donated",
    "player donated",
    "who the eye came from",
-   "source of the part"
+   "source of the part",
+   "who the part came from",
+   "whose heart",
+   "whose strength",
+   "whose power"
   ],
   "area": "gaming",
   "what": "The character or item that supplies a part or property for another character or item.",
-  "say": "Remember which ally gave me the organ. Show whose heart it was even after the recipient equips it."
+  "say": "Show whose strength I am borrowing. Show which ally the donated heart originally belonged to, even after the recipient equips it."
  },
  {
   "term": "Recipient",
@@ -23514,11 +23566,16 @@
    "receiving player",
    "who received it",
    "who I'm giving it to",
-   "who I gave"
+   "who I gave",
+   "who got the boost",
+   "who gets the boost",
+   "who gets the bonus",
+   "who got my gift",
+   "who received the effect"
   ],
   "area": "gaming",
   "what": "The player or character who receives a gift, graft or effect.",
-  "say": "Let me choose who gets the organ. Show which teammate received the heart before I send another gift."
+  "say": "Let me choose who gets the organ. Show which teammate got my bonus and which player received the gift."
  },
  {
   "term": "Trade offer",
@@ -23606,7 +23663,8 @@
    "trigger an ability",
    "after a successful block",
    "ability to go off",
-   "what activates"
+   "what activates",
+   "after a successful parry"
   ],
   "area": "gaming",
   "what": "An event or condition that starts an ability or effect.",
@@ -23617,11 +23675,14 @@
   "aka": [
    "parry timing",
    "perfect block timing",
-   "more time to parry"
+   "more time to parry",
+   "time to deflect",
+   "time to parry",
+   "parry opportunity"
   ],
   "area": "gaming",
   "what": "The interval in which the game accepts a defensive action as a successful parry.",
-  "say": "Show how late I can press block and still parry. Let me widen the window to make perfect blocks easier to time."
+  "say": "Give my friend a brief chance to parry a hit. Show how long the window lasts and how late I can press block and still deflect."
  },
  {
   "term": "Hidden reward",
@@ -23990,7 +24051,9 @@
   "aka": [
    "graphic match",
    "matching shape",
-   "cut on matching action"
+   "cut on matching action",
+   "graphic match cut",
+   "in the next shot"
   ],
   "area": "media",
   "what": "An edit that links two shots through a similar shape, movement or sound.",
@@ -24146,5 +24209,51 @@
   "area": "media",
   "what": "The difference in level between the quietest and loudest parts of a recording, usually measured in decibels.",
   "say": "Compare the range from whispers to explosions in the standard and night mixes."
+ },
+ {
+  "term": "Stat modifier",
+  "aka": [
+   "attribute modifier",
+   "flat bonus",
+   "percentage bonus",
+   "stat boost",
+   "stat penalty"
+  ],
+  "area": "gaming",
+  "what": "A value that changes a character stat, such as a fixed number of points or a percentage.",
+  "say": "Add five points to defense, subtract three from armor and increase strength by ten percent. Show bonuses from different parts separately."
+ },
+ {
+  "term": "Equipment bonus",
+  "aka": [
+   "gear bonus",
+   "while equipped",
+   "while wearing",
+   "only when worn",
+   "take away the bonus",
+   "after I take it off",
+   "buff goes away",
+   "remove the buff",
+   "bonus while equipped"
+  ],
+  "area": "gaming",
+  "what": "A benefit an item grants its wearer while equipped.",
+  "say": "Stop the speed boost as soon as my boots come off. If I unequip my gloves, restore their extra strength effect only when I put them back on."
+ },
+ {
+  "term": "Gameplay cue",
+  "aka": [
+   "effect cue",
+   "buff icon",
+   "parry icon",
+   "parry cue",
+   "deflect signal",
+   "shield flash",
+   "flashing shield",
+   "active effect indicator"
+  ],
+  "area": "gaming",
+  "what": "A visual signal, sound or vibration that tells a player an action happened or an effect is active.",
+  "say": "Flash my character’s shield when a parry is possible. Stop flashing for a normal block. On reconnect, restore the glow on whoever has the buff without playing the sound again."
  }
 ]
