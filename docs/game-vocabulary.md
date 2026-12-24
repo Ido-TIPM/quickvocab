@@ -64,6 +64,22 @@ The [stamina guide](https://en.bandainamcoent.eu/code-vein/news/join-the-revenan
 
 For timing, see [ability cooldowns](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/UGameplayAbility), [input buffering and attack chains](https://www.ubisoft.com/en-us/game/for-honor/news-updates/3Dg7fbwHqvHF7oXpKLhBD8), [anticipation](https://www.animationmentor.com/blog/anticipation-the-12-basic-principles-of-animation/) and [animation transitions](https://dev.epicgames.com/documentation/en-us/unreal-engine/transition-rules-in-unreal-engine). Trace [input events and missed keys](https://docs.godotengine.org/en/stable/tutorials/inputs/input_examples.html), [presses](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UInputTriggerPressed) and [releases](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UInputTriggerReleased) before checking [display latency](https://dev.epicgames.com/documentation/unreal-engine/lowlatency-frame-syncing-in-unreal-engine?lang=en-US).
 
+### One button, two defenses
+
+For “tap to parry, hold to guard”, ask when the [input](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.14/manual/Interactions.html) takes effect. **Tap versus hold** distinguishes actions by press length. A **Parry window** can also start on the initial press and turn into **Blocking** while the button stays down. Try a short tap, a sustained hold and an incoming hit just outside the window. Check any **Proc chance** only on eligible hits.
+
+When both attacks land, record a **Trade**. Check each fighter for **Stagger**. Watch each player’s [attack tell](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/) before impact and whether either swing continues through damage during **Armor frames**.
+
+### A limp, a slow or a lost limb
+
+Check [limb damage](https://bethesda.net/en-US/news/fallout-76-gone-fission-release-notes) on the affected arm or leg. A [limp animation](https://research.nvidia.com/labs/sil/projects/ardy/) changes the walk. Time a fixed distance to test **Movement slow**. Check [dismemberment](https://blog.playstation.com/2026/08/25/onimusha-way-of-the-sword-interview-demo-update-detailed-new-trailer-revealed/) only if the limb is removed. For a temporary injury, time the [effect duration](https://dev.epicgames.com/documentation/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine?lang=en-US), repeat the hit to check **Duration refresh** and watch the [blend back to a normal walk](https://dev.epicgames.com/documentation/en-us/unreal-engine/locomotion-based-blending-in-unreal-engine).
+
+### Walking through town together
+
+Try leaving a shop and finding the next one. Signs and landmarks support [wayfinding](https://book.leveldesignbook.com/process/blockout/wayfinding). A trail offers **Navigation assistance** and a **Quest marker** identifies a destination. Check whether a roof fades or [the camera moves](voice-vocabulary.md) when a player walks behind it.
+
+When the party separates, [group framing](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineGroupFraming.html) adjusts one shared shot. [Dynamic split screen](https://baldursgate3.game/news/community-update-28-closed-beta_119) separates the views and can merge them again when the players regroup. Try spreading out and regrouping. The [combat and exploration questions](../tests/field-queries.json) cover both cases.
+
 ## Spear attacks and image quality
 
 For “stabbing with a spear,” check **Thrust**. Test an enemy straight ahead and one beside the player at the same distance. For a sideways **Sweeping attack**, check the **Attack arc**. Use **Cleave** to specify whether one swing can damage several targets.

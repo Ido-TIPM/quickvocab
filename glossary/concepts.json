@@ -1200,7 +1200,12 @@
    "poise break",
    "interrupt attack",
    "enemy reels back",
-   "briefly interrupt the enemy attack"
+   "briefly interrupt the enemy attack",
+   "knock them off balance",
+   "interrupt their swing",
+   "stop them mid swing",
+   "staggered",
+   "stumble briefly"
   ],
   "area": "gaming",
   "what": "An impact that interrupts a move or briefly throws someone off balance.",
@@ -1282,7 +1287,10 @@
    "double hit",
    "both hit",
    "hit each other",
-   "both took damage"
+   "both took damage",
+   "both get hit",
+   "both attacks land",
+   "trade blows"
   ],
   "area": "gaming",
   "what": "Both fighters land an attack at nearly the same time.",
@@ -1293,7 +1301,9 @@
   "aka": [
    "hyper armor",
    "super armor",
-   "interruption resistance"
+   "interruption resistance",
+   "finish their attack through a hit",
+   "a hit cannot cancel my attack"
   ],
   "area": "gaming",
   "what": "A window when a hit can deal damage without interrupting a move.",
@@ -1310,7 +1320,12 @@
    "perfect block",
    "time my block",
    "block at the right moment",
-   "timed parry"
+   "timed parry",
+   "quick parry",
+   "tap to parry",
+   "tap block",
+   "knock a hit away",
+   "knock the attack aside"
   ],
   "area": "gaming",
   "what": "A timed defense that turns aside an incoming strike.",
@@ -1325,10 +1340,14 @@
    "attack preview",
    "clear warning",
    "warn me before an attack",
-   "warning before a strike"
+   "warning before a strike",
+   "player tells",
+   "attack tells",
+   "about to attack",
+   "see a friend wind up"
   ],
   "area": "gaming",
-  "what": "A cue that shows what an enemy is about to do.",
+  "what": "A cue that shows a player or enemy is about to attack.",
   "say": "Hide ground warnings on Standard and keep the body tell."
  },
  {
@@ -1498,7 +1517,13 @@
   "aka": [
    "dynamic camera",
    "camera framing",
-   "zoom out"
+   "zoom out",
+   "group framing",
+   "frame everyone",
+   "players move apart",
+   "whole group framed",
+   "party in the shot",
+   "pull back when we split up"
   ],
   "area": "gaming",
   "what": "A view that adjusts to player spread or action.",
@@ -2842,7 +2867,11 @@
    "tap and hold",
    "tap or hold",
    "tap for a light attack",
-   "hold for a heavy attack"
+   "hold for a heavy attack",
+   "tap to parry and hold to guard",
+   "one button for parry and guard",
+   "press once to parry and hold to guard",
+   "quick press and a long press"
   ],
   "area": "gaming",
   "what": "One button performs different actions depending on how long you press it.",
@@ -3460,7 +3489,8 @@
    "guard stamina",
    "guard cost",
    "stamina cost to block",
-   "stamina to block"
+   "stamina to block",
+   "blocking drains stamina"
   ],
   "area": "gaming",
   "what": "A resource spent or depleted by blocking incoming attacks.",
@@ -4016,7 +4046,11 @@
    "chance of a stun",
    "roll for a stun",
    "half the time",
-   "fifty fifty shot"
+   "fifty fifty shot",
+   "odds of parrying",
+   "chance of parrying",
+   "percent of the time",
+   "times out of ten"
   ],
   "area": "gaming",
   "what": "The probability of a special effect triggering when its conditions are met.",
@@ -4108,7 +4142,10 @@
   "term": "Movement slow",
   "aka": [
    "slow effect",
-   "movement speed debuff"
+   "movement speed debuff",
+   "walk more slowly",
+   "slows my walk",
+   "reduce my walking speed"
   ],
   "area": "gaming",
   "what": "A temporary reduction in movement speed.",
@@ -5974,7 +6011,9 @@
    "pre-motion",
    "pull back before a swing",
    "draw back before striking",
-   "arm back"
+   "arm back",
+   "wind up before",
+   "winds up for a swing"
   ],
   "area": "gaming",
   "what": "A preparatory movement that helps the viewer read what comes next.",
@@ -7918,7 +7957,12 @@
   "term": "Wayfinding",
   "aka": [
    "player guidance",
-   "navigation cues"
+   "navigation cues",
+   "which way to go",
+   "find my way",
+   "which street leads",
+   "signs along the road",
+   "where do I go"
   ],
   "area": "gaming",
   "what": "How players orient themselves and find routes through a level.",
@@ -8203,7 +8247,10 @@
   "term": "Quest marker",
   "aka": [
    "objective marker",
-   "waypoint"
+   "waypoint",
+   "marker over the shop",
+   "destination marker",
+   "symbol above the quest giver"
   ],
   "area": "gaming",
   "what": "A symbol showing where to go for a task or destination.",
@@ -8648,7 +8695,10 @@
   "term": "Navigation assistance",
   "aka": [
    "route guidance",
-   "guided navigation"
+   "guided navigation",
+   "trail to follow",
+   "route on the ground",
+   "line on the ground"
   ],
   "area": "gaming",
   "what": "Help finding or following a path toward a goal.",
@@ -22268,7 +22318,12 @@
    "town with different merchants",
    "walk between the stalls",
    "roam around town",
-   "blacksmith and healer"
+   "blacksmith and healer",
+   "walkable district",
+   "walkable town",
+   "town I can explore",
+   "walk around town",
+   "walk from one shop to the next"
   ],
   "area": "gaming",
   "what": "A gathering place with several characters, services or routes into other activities.",
@@ -24616,10 +24671,15 @@
    "more time to parry",
    "time to deflect",
    "time to parry",
-   "parry opportunity"
+   "parry opportunity",
+   "first few frames of blocking",
+   "first frames of a block",
+   "window to parry",
+   "time to knock a hit away",
+   "time to turn aside a blow"
   ],
   "area": "gaming",
-  "what": "The interval in which the game accepts a defensive action as a successful parry.",
+  "what": "The interval in which a defensive input can qualify for a parry.",
   "say": "Give my friend a brief chance to parry a hit. Show how long the window lasts and how late I can press block and still deflect."
  },
  {
@@ -25213,11 +25273,18 @@
    "block a hit",
    "blocking a hit",
    "block the swing",
-   "guard against"
+   "guard against",
+   "held guard",
+   "held guards",
+   "keep holding to block",
+   "hold to guard",
+   "hold to block",
+   "hold it to guard",
+   "keep blocking"
   ],
   "area": "gaming",
   "what": "A defensive action that stops or reduces an incoming hit while the character is guarding.",
-  "say": "Let me raise my shield against a larger enemy. Check whether blocking a heavy blow costs more stamina than usual."
+  "say": "Let me raise my shield against a larger enemy. Check whether blocking a heavy blow costs extra stamina."
  },
  {
   "term": "On-block effect",
@@ -25239,7 +25306,9 @@
    "stun me",
    "stuns me",
    "stun when blocking",
-   "leave me stunned"
+   "leave me stunned",
+   "stumble on a failed parry",
+   "stunned if my parry fails"
   ],
   "area": "gaming",
   "what": "A temporary loss of control that a character's own move can inflict on them.",
@@ -29116,7 +29185,9 @@
    "approach a merchant",
    "walk up to a stall",
    "browse a stall",
-   "near a trader"
+   "near a trader",
+   "walk to each merchant",
+   "walk up to a shopkeeper"
   ],
   "area": "gaming",
   "what": "An action available when a character is near a target. Approaching can enable a choice while a separate input confirms it.",
@@ -29567,7 +29638,10 @@
    "buffs I have",
    "how long my buffs last",
    "buffs are still on",
-   "effects still running"
+   "effects still running",
+   "countdown on my buffs",
+   "time left on a debuff",
+   "how much time is left on a buff"
   ],
   "area": "gaming",
   "what": "A HUD area showing the active effects on a character, often with icons, remaining time or stack counts.",
@@ -29810,7 +29884,13 @@
    "fade out the wall",
    "see through foreground objects",
    "transparent foreground",
-   "turn scenery transparent"
+   "turn scenery transparent",
+   "fade the walls",
+   "fade buildings",
+   "see through buildings",
+   "roof should disappear",
+   "make the roof transparent",
+   "fade the roof"
   ],
   "area": "gaming",
   "what": "Making an obstacle more transparent when it hides the target character from the camera. Its appearance returns to normal when the view clears.",
@@ -30386,5 +30466,82 @@
   "area": "gaming",
   "what": "A display of the base amount, individual adjustments and final cost of a transaction.",
   "say": "Explain why this merchant charges me more by listing the base price, town shortage and my personal discount side by side."
+ },
+ {
+  "term": "Limb damage",
+  "aka": [
+   "limb health",
+   "health per limb",
+   "injure my leg",
+   "injured leg",
+   "wounded leg",
+   "damage each limb"
+  ],
+  "area": "gaming",
+  "what": "Damage tracked on a specific arm or leg. An injury can affect actions that depend on that limb.",
+  "say": "Give each arm its own health bar. Let an injured arm heal so I can raise my shield again."
+ },
+ {
+  "term": "Limp animation",
+  "aka": [
+   "limp",
+   "limping",
+   "hobble",
+   "walk with a limp",
+   "make me limp",
+   "favor one leg",
+   "temporary limp"
+  ],
+  "area": "gaming",
+  "what": "A walking animation in which a character favors one leg. The uneven gait can show an injury without changing movement speed.",
+  "say": "Have the hero limp for a few seconds after a leg hit. Blend back to the regular walk as they heal."
+ },
+ {
+  "term": "Dismemberment",
+  "aka": [
+   "limb loss",
+   "lose an arm",
+   "losing an arm",
+   "lose a leg",
+   "losing a leg",
+   "leg gets cut off",
+   "sever a limb",
+   "arm comes off"
+  ],
+  "area": "gaming",
+  "what": "The removal of a body part from a character. The game may also change which actions the character can perform.",
+  "say": "After the fighter loses an arm, show the missing limb and disable moves that need both hands."
+ },
+ {
+  "term": "Effect duration",
+  "aka": [
+   "status duration",
+   "status effect duration",
+   "buff duration",
+   "debuff duration",
+   "effect wears off",
+   "poison lasts",
+   "how long the effect lasts",
+   "how long does a status effect last",
+   "how long a limp lasts"
+  ],
+  "area": "gaming",
+  "what": "How long an applied effect stays active. It may expire after a set time or persist until removed.",
+  "say": "Let the buff last a minute. Keep the stun active for only three seconds."
+ },
+ {
+  "term": "Dynamic split screen",
+  "aka": [
+   "adaptive split screen",
+   "split and merge",
+   "split the screen when we separate",
+   "merge the screens",
+   "views merge",
+   "bring the view back together",
+   "split when we move apart"
+  ],
+  "area": "gaming",
+  "what": "A local multiplayer camera that splits a shared view as players spread out and merges their views when they regroup.",
+  "say": "Split the screen when we get too far apart and merge both views when we are close again."
  }
 ]
