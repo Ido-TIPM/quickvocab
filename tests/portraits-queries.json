@@ -1,0 +1,350 @@
+[
+ {
+  "query": "character selection gallery",
+  "term": "Character select screen"
+ },
+ {
+  "query": "can I choose who to play before each run",
+  "term": "Character select screen"
+ },
+ {
+  "query": "can we compare the starters in the character select screen",
+  "term": "Character select screen"
+ },
+ {
+  "query": "show me which hero to play",
+  "term": "Character select screen"
+ },
+ {
+  "query": "can my friend pick a fighter too",
+  "term": "Character select screen"
+ },
+ {
+  "query": "I want to choose a different starter",
+  "term": "Character select screen"
+ },
+ {
+  "query": "why are there only three playable characters",
+  "term": "Playable roster"
+ },
+ {
+  "query": "can I see the whole roster after I unlock everyone",
+  "term": "Playable roster"
+ },
+ {
+  "query": "which ones can I play",
+  "term": "Playable roster"
+ },
+ {
+  "query": "I want to see all the characters I can unlock",
+  "term": "Playable roster"
+ },
+ {
+  "query": "show me all of the characters available in the game",
+  "term": "Playable roster"
+ },
+ {
+  "query": "let me pick my background",
+  "term": "Character creator"
+ },
+ {
+  "query": "I want to customize my character before I start",
+  "term": "Character creator"
+ },
+ {
+  "query": "can we make my own character",
+  "term": "Character creator"
+ },
+ {
+  "query": "I want to change my character's appearance",
+  "term": "Character creator"
+ },
+ {
+  "query": "I want different starting scars in character creation",
+  "term": "Character creator"
+ },
+ {
+  "query": "let me change my hair and skin color",
+  "term": "Character creator"
+ },
+ {
+  "query": "can you show the models in a character gallery",
+  "term": "Model viewer"
+ },
+ {
+  "query": "I want to rotate the preview in the market",
+  "term": "Model viewer"
+ },
+ {
+  "query": "can we have a companion gallery",
+  "term": "Model viewer"
+ },
+ {
+  "query": "let me see the models up close",
+  "term": "Model viewer"
+ },
+ {
+  "query": "let me rotate the model",
+  "term": "Model viewer"
+ },
+ {
+  "query": "can I spin them to see how they look from behind",
+  "term": "Model viewer"
+ },
+ {
+  "query": "see the poses of my companion",
+  "term": "Pose sheet"
+ },
+ {
+  "query": "I want the same character in different poses",
+  "term": "Pose sheet"
+ },
+ {
+  "query": "can you give me walk and attack poses",
+  "term": "Pose sheet"
+ },
+ {
+  "query": "show me all the shots on one page",
+  "term": "Contact sheet"
+ },
+ {
+  "query": "place the screenshots side by side",
+  "term": "Contact sheet"
+ },
+ {
+  "query": "give me a grid of screenshots for comparison",
+  "term": "Contact sheet"
+ },
+ {
+  "query": "my name above the player keeps switching sides",
+  "term": "Hysteresis"
+ },
+ {
+  "query": "labels keep jumping back and forth",
+  "term": "Hysteresis"
+ },
+ {
+  "query": "the icon flickers at the boundary",
+  "term": "Hysteresis"
+ },
+ {
+  "query": "can we use different enter and exit thresholds",
+  "term": "Hysteresis"
+ },
+ {
+  "query": "we need a steeper camera angle",
+  "term": "Camera pitch"
+ },
+ {
+  "query": "can we angle the camera down a bit",
+  "term": "Camera pitch"
+ },
+ {
+  "query": "I want more of a downward camera angle",
+  "term": "Camera pitch"
+ },
+ {
+  "query": "try a different pitch angle for four players",
+  "term": "Camera pitch"
+ },
+ {
+  "query": "see the front and back of a character",
+  "term": "Character turnaround"
+ },
+ {
+  "query": "draw the front side and back views for this creature",
+  "term": "Character turnaround"
+ },
+ {
+  "query": "player number over my head",
+  "term": "Nameplate"
+ },
+ {
+  "query": "let me see the name above my character",
+  "term": "Nameplate"
+ },
+ {
+  "query": "use a number above each player",
+  "term": "Nameplate"
+ },
+ {
+  "query": "crowded player labels",
+  "term": "Label collision"
+ },
+ {
+  "query": "those player tags overlap",
+  "term": "Label collision"
+ },
+ {
+  "query": "the labels cover each other on the right",
+  "term": "Label collision"
+ },
+ {
+  "query": "gameplay screenshot",
+  "term": "Screenshot"
+ },
+ {
+  "query": "send me a still from the game",
+  "term": "Screenshot"
+ },
+ {
+  "query": "grab a picture of gameplay",
+  "term": "Screenshot"
+ },
+ {
+  "query": "can I see a screenshot of the game",
+  "term": "Screenshot"
+ },
+ {
+  "query": "record the test run",
+  "term": "Gameplay capture"
+ },
+ {
+  "query": "can you show me a complete run with sound",
+  "term": "Gameplay capture"
+ },
+ {
+  "query": "I need a gameplay video",
+  "term": "Gameplay capture"
+ },
+ {
+  "query": "keep all four players in view during a fight",
+  "term": "Shared camera"
+ },
+ {
+  "query": "we want one camera for all of us",
+  "term": "Shared camera"
+ },
+ {
+  "query": "try the shared screen camera",
+  "term": "Shared camera"
+ },
+ {
+  "query": "restart from my last checkpoint",
+  "term": "Checkpoint"
+ },
+ {
+  "query": "resume at the last checkpoint",
+  "term": "Checkpoint"
+ },
+ {
+  "query": "I need to choose before joining",
+  "term": "Lobby"
+ },
+ {
+  "query": "let me pick the campaign in the room before the match",
+  "term": "Lobby"
+ },
+ {
+  "query": "can the mask be just for looks",
+  "term": "Cosmetic item"
+ },
+ {
+  "query": "I only want cosmetic skins",
+  "term": "Cosmetic item"
+ },
+ {
+  "query": "make an outfit without stats",
+  "term": "Cosmetic item"
+ },
+ {
+  "query": "where do I go for changing weapon skins",
+  "term": "Cosmetic item"
+ },
+ {
+  "query": "give me different outfits for my character",
+  "term": "Wardrobe"
+ },
+ {
+  "query": "let me change my clothes in town",
+  "term": "Wardrobe"
+ },
+ {
+  "query": "open the outfit menu",
+  "term": "Wardrobe"
+ },
+ {
+  "query": "I want to keep my stats but change the look",
+  "term": "Transmogrification"
+ },
+ {
+  "query": "can I transmog my weapon",
+  "term": "Transmogrification"
+ },
+ {
+  "query": "use the look of another item for my sword",
+  "term": "Transmogrification"
+ },
+ {
+  "query": "how to transmog",
+  "term": "Transmogrification"
+ },
+ {
+  "query": "use transmog on my helmet",
+  "term": "Transmogrification"
+ },
+ {
+  "query": "can I transmog an offhand weapon",
+  "term": "Transmogrification"
+ },
+ {
+  "query": "make shop prices fluctuate between towns",
+  "term": "Dynamic pricing"
+ },
+ {
+  "query": "I want different prices for each player",
+  "term": "Dynamic pricing"
+ },
+ {
+  "query": "can they be cheaper if they like me",
+  "term": "Dynamic pricing"
+ },
+ {
+  "query": "make prices depend on reputation",
+  "term": "Dynamic pricing"
+ },
+ {
+  "query": "I lost my standing with a faction",
+  "term": "Faction reputation"
+ },
+ {
+  "query": "can we track personal reputation for each player",
+  "term": "Faction reputation"
+ },
+ {
+  "query": "I need a way to see how much the shopkeepers trust me",
+  "term": "Faction reputation"
+ },
+ {
+  "query": "how the price is calculated at a shop",
+  "term": "Price breakdown"
+ },
+ {
+  "query": "explain the price when I buy an item",
+  "term": "Price breakdown"
+ },
+ {
+  "query": "show the discount when the town is happy",
+  "term": "Price breakdown"
+ },
+ {
+  "query": "show the base price and fees first",
+  "term": "Price breakdown"
+ },
+ {
+  "query": "If we both buy swords, each of us should see our own price",
+  "term": "Purchase price"
+ },
+ {
+  "query": "how much will it cost and what it costs me at the shop",
+  "term": "Purchase price"
+ },
+ {
+  "query": "can I have a ring at my feet",
+  "term": "Player marker"
+ },
+ {
+  "query": "the numbers over our heads make it easier to follow",
+  "term": "Player marker"
+ }
+]

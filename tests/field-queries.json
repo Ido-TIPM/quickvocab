@@ -1,0 +1,314 @@
+[
+  {
+    "query": "tap the block button to parry and hold it to guard",
+    "term": "Tap versus hold"
+  },
+  {
+    "query": "press once to parry and keep holding to block",
+    "term": "Tap versus hold"
+  },
+  {
+    "query": "use the same button for a quick parry and a held block",
+    "term": "Parry"
+  },
+  {
+    "query": "a quick tap should parry",
+    "term": "Parry"
+  },
+  {
+    "query": "hold the button to keep blocking",
+    "term": "Blocking"
+  },
+  {
+    "query": "the first few frames of blocking should count as a parry",
+    "term": "Parry window"
+  },
+  {
+    "query": "have a very short window to parry on a held block",
+    "term": "Parry window"
+  },
+  {
+    "query": "the parry should only work sixty percent of the time",
+    "term": "Proc chance"
+  },
+  {
+    "query": "if the parry fails I should stumble for a moment",
+    "term": "Self-stun"
+  },
+  {
+    "query": "the longer I hold block the more stamina it drains",
+    "term": "Guard meter"
+  },
+  {
+    "query": "their attack and mine both land at the same time",
+    "term": "Trade"
+  },
+  {
+    "query": "we both get hit when we swing together",
+    "term": "Trade"
+  },
+  {
+    "query": "both attacks land but only one person gets staggered",
+    "term": "Stagger"
+  },
+  {
+    "query": "one hit should knock the other guy off balance",
+    "term": "Stagger"
+  },
+  {
+    "query": "my attack should stop them mid swing",
+    "term": "Stagger"
+  },
+  {
+    "query": "don't cancel my attack just because the other guy hit me",
+    "term": "Armor frames"
+  },
+  {
+    "query": "getting hit in the leg should make me limp for a few seconds",
+    "term": "Limp animation"
+  },
+  {
+    "query": "make my hero hobble until they heal",
+    "term": "Limp animation"
+  },
+  {
+    "query": "a wounded leg slows me down for a little while",
+    "term": "Limb damage"
+  },
+  {
+    "query": "temporarily injure my leg without losing it",
+    "term": "Limb damage"
+  },
+  {
+    "query": "give each arm its own health bar",
+    "term": "Limb damage"
+  },
+  {
+    "query": "walk more slowly for a few seconds",
+    "term": "Movement slow"
+  },
+  {
+    "query": "losing an arm should stop me using that sword",
+    "term": "Dismemberment"
+  },
+  {
+    "query": "the character's leg gets cut off for the rest of the fight",
+    "term": "Dismemberment"
+  },
+  {
+    "query": "how long does the limp last",
+    "term": "Effect duration"
+  },
+  {
+    "query": "how long should the poison last",
+    "term": "Effect duration"
+  },
+  {
+    "query": "keep the stun for three seconds",
+    "term": "Effect duration"
+  },
+  {
+    "query": "the buff should only last a minute",
+    "term": "Effect duration"
+  },
+  {
+    "query": "another hit should restart the poison timer",
+    "term": "Duration refresh"
+  },
+  {
+    "query": "put a countdown on my buffs",
+    "term": "Status effect display"
+  },
+  {
+    "query": "walk around town instead of buying through a menu",
+    "term": "Quest hub"
+  },
+  {
+    "query": "walk to each merchant to talk to them",
+    "term": "Proximity interaction"
+  },
+  {
+    "query": "I want a town I can explore on foot",
+    "term": "Quest hub"
+  },
+  {
+    "query": "fade the walls when my character walks behind them",
+    "term": "Occluder fading"
+  },
+  {
+    "query": "make the buildings see through when they block a player",
+    "term": "Occluder fading"
+  },
+  {
+    "query": "the roof should disappear when I walk inside",
+    "term": "Occluder fading"
+  },
+  {
+    "query": "make the camera swing around the wall so I stay in view",
+    "term": "Camera deocclusion"
+  },
+  {
+    "query": "when we split up pull the camera back so we can see each other",
+    "term": "Adaptive camera"
+  },
+  {
+    "query": "frame everyone when we go in opposite directions",
+    "term": "Adaptive camera"
+  },
+  {
+    "query": "keep all the players on screen even when we're far apart",
+    "term": "Shared camera"
+  },
+  {
+    "query": "split the screen when we get too far apart",
+    "term": "Dynamic split screen"
+  },
+  {
+    "query": "bring the view back together when we're close again",
+    "term": "Dynamic split screen"
+  },
+  {
+    "query": "show me which street leads to the shops",
+    "term": "Wayfinding"
+  },
+  {
+    "query": "it is hard to tell which way to go",
+    "term": "Wayfinding"
+  },
+  {
+    "query": "leave signs along the road to guide me",
+    "term": "Wayfinding"
+  },
+  {
+    "query": "give me a trail to follow to the next shop",
+    "term": "Navigation assistance"
+  },
+  {
+    "query": "place a marker over the shop I am going to",
+    "term": "Quest marker"
+  },
+  {
+    "query": "show me the route on the ground",
+    "term": "Navigation assistance"
+  },
+  {
+    "query": "give enemies a clear tell before they swing",
+    "term": "Attack telegraph"
+  },
+  {
+    "query": "I need to see when the other player is about to attack",
+    "term": "Attack telegraph"
+  },
+  {
+    "query": "players should have tells too",
+    "term": "Attack telegraph"
+  },
+  {
+    "query": "have my character wind up before a heavy strike",
+    "term": "Anticipation"
+  },
+  {
+    "query": "knock an incoming attack aside",
+    "term": "Parry"
+  },
+  {
+    "query": "I want to knock a hit away",
+    "term": "Parry"
+  },
+  {
+    "query": "how much time do I have to knock a hit away",
+    "term": "Parry window"
+  },
+  {
+    "query": "how long to turn aside a blow",
+    "term": "Parry window"
+  },
+  {
+    "query": "my boot goes missing when I get hit",
+    "term": "Component visibility"
+  },
+  {
+    "query": "the whole leg disappears even though it is only injured",
+    "term": "Component visibility"
+  },
+  {
+    "query": "my shin vanished because its hurt",
+    "term": "Component visibility"
+  },
+  {
+    "query": "keep both legs visible when I limp",
+    "term": "Component visibility"
+  },
+  {
+    "query": "the model turns off a part when the armor changes",
+    "term": "Component visibility"
+  },
+  {
+    "query": "why does my leg go invisible when I get hurt",
+    "term": "Component visibility"
+  },
+  {
+    "query": "two seconds before I can control my character",
+    "term": "Hitstun"
+  },
+  {
+    "query": "can I tell how long a hit stops me moving",
+    "term": "Hitstun"
+  },
+  {
+    "query": "how long are we stunned",
+    "term": "Hitstun"
+  },
+  {
+    "query": "vibrate when i can move again",
+    "term": "Haptic feedback"
+  },
+  {
+    "query": "let me feel the stun in the controller",
+    "term": "Haptic feedback"
+  },
+  {
+    "query": "the pad buzzes when I get hurt",
+    "term": "Haptic feedback"
+  },
+  {
+    "query": "the stun countdown should stay visible until I can act",
+    "term": "Status effect display"
+  },
+  {
+    "query": "when a player gets stunned you can barely see the stun",
+    "term": "Status effect display"
+  },
+  {
+    "query": "show me the recovery countdown",
+    "term": "Status effect display"
+  },
+  {
+    "query": "make the stun obvious even with the sound off",
+    "term": "Status effect display"
+  },
+  {
+    "query": "show when a leg gets injured but I still have lots of health",
+    "term": "Limb damage"
+  },
+  {
+    "query": "show when I hurt my leg",
+    "term": "Limb damage"
+  },
+  {
+    "query": "put the status icon above my head",
+    "term": "World-space UI"
+  },
+  {
+    "query": "put stun stars over my head while I cannot move",
+    "term": "World-space UI"
+  },
+  {
+    "query": "make me favor the good leg",
+    "term": "Limp animation"
+  },
+  {
+    "query": "make my character walk unevenly after a hit",
+    "term": "Limp animation"
+  }
+]

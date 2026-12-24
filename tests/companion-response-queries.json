@@ -1,0 +1,138 @@
+[
+ {
+  "query": "make a pet that steps in when the player gets surrounded",
+  "term": "Peel"
+ },
+ {
+  "query": "peel for me",
+  "term": "Peel"
+ },
+ {
+  "query": "keep attackers off a teammate while she retreats",
+  "term": "Peel"
+ },
+ {
+  "query": "save an ally by knocking enemies away",
+  "term": "Peel"
+ },
+ {
+  "query": "give my friend room to escape",
+  "term": "Peel"
+ },
+ {
+  "query": "can my pet get enemies off me",
+  "term": "Peel"
+ },
+ {
+  "query": "the beetle lights up for a second to scare off nearby enemies",
+  "term": "Fear effect"
+ },
+ {
+  "query": "cause enemies to flee",
+  "term": "Fear effect"
+ },
+ {
+  "query": "make monsters flee from the torch",
+  "term": "Fear effect"
+ },
+ {
+  "query": "terrify enemies for two seconds",
+  "term": "Fear effect"
+ },
+ {
+  "query": "enemies panic and flee",
+  "term": "Fear effect"
+ },
+ {
+  "query": "is a fear debuff crowd control",
+  "term": "Fear effect"
+ },
+ {
+  "query": "avoid rapid flashing",
+  "term": "Reduced flashing"
+ },
+ {
+  "query": "tone down the flashes",
+  "term": "Reduced flashing"
+ },
+ {
+  "query": "no full screen flashes",
+  "term": "Reduced flashing"
+ },
+ {
+  "query": "reduce flickering effects but leave the light on",
+  "term": "Reduced flashing"
+ },
+ {
+  "query": "you earn its trust by freeing it in town",
+  "term": "Companion recruitment"
+ },
+ {
+  "query": "how do i get a pet to join me",
+  "term": "Companion recruitment"
+ },
+ {
+  "query": "earn a companion's trust",
+  "term": "Companion recruitment"
+ },
+ {
+  "query": "my pet fights beside me",
+  "term": "Combat pet"
+ },
+ {
+  "query": "pet that joins the fight",
+  "term": "Combat pet"
+ },
+ {
+  "query": "an animal that protects me",
+  "term": "Combat pet"
+ },
+ {
+  "query": "befriend a wild monster",
+  "term": "Taming"
+ },
+ {
+  "query": "taming a wild animal",
+  "term": "Taming"
+ },
+ {
+  "query": "how long between two uses of a pet ability",
+  "term": "Cooldown"
+ },
+ {
+  "query": "how long do I have to wait before I can use it again",
+  "term": "Cooldown"
+ },
+ {
+  "query": "what sets off the ability",
+  "term": "Ability trigger"
+ },
+ {
+  "query": "decide when my pet helps",
+  "term": "Ability trigger"
+ },
+ {
+  "query": "push nearby enemies back",
+  "term": "Knockback"
+ },
+ {
+  "query": "knock foes away from the player",
+  "term": "Knockback"
+ },
+ {
+  "query": "enemy reels back",
+  "term": "Stagger"
+ },
+ {
+  "query": "briefly interrupt the enemy attack",
+  "term": "Stagger"
+ },
+ {
+  "query": "disable nearby attackers",
+  "term": "Crowd control"
+ },
+ {
+  "query": "stop a group of enemies moving",
+  "term": "Crowd control"
+ }
+]

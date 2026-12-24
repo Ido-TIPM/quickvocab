@@ -31,6 +31,14 @@ Start with the action the player wants to test. “Hold a weapon” usually mean
 
 The [companion and combat checks](../tests/companion-queries.json) include short commands and longer descriptions. For a request that mentions both a time limit and movement, check the **Loot window** separately from what happens when it ends.
 
+### When a companion gives you room to breathe
+
+“Get those enemies off me” describes **peel**. Decide how the companion protects its ally. **Knockback** pushes attackers. A **fear effect** makes them flee under their own movement. A **stagger** can interrupt a strike while leaving the enemy within reach. Compare [how teams describe peel](https://dignitas.gg/articles/blogs/league-of-legends/2028/the-art-of-peeling-an-unappreciated-technique) with [the movement caused by fear](https://wiki.guildwars2.com/wiki/Fear).
+
+For “the pet should help when I get surrounded,” specify how many pursuers count, how close they have to be and which attacks can still land. Try it once near a wall. Check the **ability trigger** and **cooldown** independently. Keep the response readable with **reduced flashing** enabled. [Xbox accessibility guidance](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/118) covers testing visual effects.
+
+Recruitment, taming and issuing orders describe different choices. A player might free a captive to earn its trust, [tame a wild creature](https://wiki.guildwars2.com/wiki/Pet) or tell a companion already in the party to stand guard. Try the [companion response queries](../tests/companion-response-queries.json) to compare them.
+
 ## Blocking, attack timing and extra swings
 
 “Blocking a larger enemy can stun me” involves several checks. Keep the person who gets stunned explicit. **Blocking** stops or reduces a hit. **Blockstun** is the defender’s brief loss of control after a block. An **On-block effect** can target either fighter. **Self-stun** is a consequence of the acting character’s own move.
@@ -55,6 +63,28 @@ Use the [guard and timing questions](../tests/guard-queries.json) to try each sy
 The [stamina guide](https://en.bandainamcoent.eu/code-vein/news/join-the-revenants-code-vein-available-now-on-ps4-x1-and-pc-digital) covers guard costs. Compare [an effect on the attacker after a block](https://us.diablo3.blizzard.com/en-us/item/shield/) with [a self-stun on the acting character](https://www.leagueoflegends.com/en-gb/news/game-updates/patch-11-22-notes/). Epic documents [scaled capsule measurements](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Engine/UCapsuleComponent/GetScaledCapsuleSize) and [effect probability](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine). The size threshold and percentages in these examples are design choices.
 
 For timing, see [ability cooldowns](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/UGameplayAbility), [input buffering and attack chains](https://www.ubisoft.com/en-us/game/for-honor/news-updates/3Dg7fbwHqvHF7oXpKLhBD8), [anticipation](https://www.animationmentor.com/blog/anticipation-the-12-basic-principles-of-animation/) and [animation transitions](https://dev.epicgames.com/documentation/en-us/unreal-engine/transition-rules-in-unreal-engine). Trace [input events and missed keys](https://docs.godotengine.org/en/stable/tutorials/inputs/input_examples.html), [presses](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UInputTriggerPressed) and [releases](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/EnhancedInput/UInputTriggerReleased) before checking [display latency](https://dev.epicgames.com/documentation/unreal-engine/lowlatency-frame-syncing-in-unreal-engine?lang=en-US).
+
+### One button, two defenses
+
+For “tap to parry, hold to guard”, ask when the [input](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.14/manual/Interactions.html) takes effect. **Tap versus hold** distinguishes actions by press length. A **Parry window** can also start on the initial press and turn into **Blocking** while the button stays down. Try a short tap, a sustained hold and an incoming hit just outside the window. Check any **Proc chance** only on eligible hits.
+
+When both attacks land, record a **Trade**. Check each fighter for **Stagger**. Watch each player’s [attack tell](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/) before impact and whether either swing continues through damage during **Armor frames**.
+
+### A limp, a slow or a lost limb
+
+Check [limb damage](https://bethesda.net/en-US/news/fallout-76-gone-fission-release-notes) on the affected arm or leg. A [limp animation](https://research.nvidia.com/labs/sil/projects/ardy/) changes the walk. Time a fixed distance to test **Movement slow**. Check [dismemberment](https://blog.playstation.com/2026/08/25/onimusha-way-of-the-sword-interview-demo-update-detailed-new-trailer-revealed/) only if the limb is removed. For a temporary injury, time the [effect duration](https://dev.epicgames.com/documentation/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine?lang=en-US), repeat the hit to check **Duration refresh** and watch the [blend back to a normal walk](https://dev.epicgames.com/documentation/en-us/unreal-engine/locomotion-based-blending-in-unreal-engine).
+
+If an injured leg disappears while both legs are still equipped, check [component visibility](https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Rendering/SetVisibility). Inspect the thigh, boot and attached armor in the frame before impact, the first injured frame and the first step after recovery.
+
+### Recognizing a stun
+
+For “I can barely tell when I’m stunned,” check **Status effect display** and **Haptic feedback**. Combine a shape and text with an optional vibration so players can recognize the effect [through more than one channel](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103). For “I can move while the timer still says I’m stunned,” compare the last blocked input, the first accepted one and the [remaining effect duration](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine). Check the same timing after a pause and at reduced game speed.
+
+### Walking through town together
+
+Try leaving a shop and finding the next one. Signs and landmarks support [wayfinding](https://book.leveldesignbook.com/process/blockout/wayfinding). A trail offers **Navigation assistance** and a **Quest marker** identifies a destination. Check whether a roof fades or [the camera moves](voice-vocabulary.md) when a player walks behind it.
+
+When the party separates, [group framing](https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineGroupFraming.html) adjusts one shared shot. [Dynamic split screen](https://baldursgate3.game/news/community-update-28-closed-beta_119) separates the views and can merge them again when the players regroup. Try spreading out and regrouping. The [combat and exploration questions](../tests/field-queries.json) cover both cases.
 
 ## Spear attacks and image quality
 

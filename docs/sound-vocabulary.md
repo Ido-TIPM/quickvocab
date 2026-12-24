@@ -2,6 +2,8 @@
 
 Look up one action at a time. For “combat feels clunky and all the swords sound alike,” start with **combat responsiveness** and **sound variation**. The [game guide](game-vocabulary.md) covers other combat and equipment terms. The [example questions](../tests/sound-queries.json) include informal descriptions and longer requests.
 
+For a hit that sounds late, gets cut off or disappears under music, compare [sound timing, visibility and multiplayer equipment](voice-vocabulary.md).
+
 ## Find the moment that feels wrong
 
 | What the player means | Term to try | What to check |
@@ -22,6 +24,8 @@ Try a miss, a strike against a wooden shield and a clash between blades. Use the
 3. Try **sound layering** for a short crack, a heavier body and a fading ring. Listen to the initial **audio transient** and the **sound tail** separately.
 4. Repeat the strike quickly. **Round robin** cycles recordings in order. **Shuffle playback** uses a shuffled set before starting over. **Repeat avoidance** excludes recent clips, including across a shuffle boundary if needed. **Pitch variation** changes pitch and can be combined with these approaches.
 5. Trigger several nearby effects. Check **sound concurrency** for a limit on simultaneous voices and **audio masking** if a playing sound is hard to hear. Check **audio priority** if a critical warning loses its place in the mix.
+
+Two clanks sounding together call for a **sound concurrency** check. To reject duplicate starts within 30 milliseconds, check **retrigger time**. In [Unreal Engine's concurrency settings](https://dev.epicgames.com/documentation/unreal-engine/sound-concurrency-reference-guide), compare Max Count with a Retrigger Time of 0.030 seconds. Try the same impact twice, first 20 ms apart and then 40 ms apart. Test a second player too, since a shared rule can suppress their sound.
 
 An **audio cue** communicates something, such as a successful parry. In Unreal Engine a **Sound Cue graph** is an asset that controls playback. For important warnings, check that players can also recognize the event when sound is off.
 

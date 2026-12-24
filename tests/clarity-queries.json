@@ -1,0 +1,182 @@
+[
+ {
+  "query": "two metal clanks play over each other",
+  "term": "Sound concurrency"
+ },
+ {
+  "query": "shop dialogue hidden by the menu cursor",
+  "term": "UI overlap"
+ },
+ {
+  "query": "the second line of dialogue is cut off",
+  "term": "Text clipping"
+ },
+ {
+  "query": "how much room to leave between title and menu choices",
+  "term": "Vertical spacing"
+ },
+ {
+  "query": "four players need to see their own organ charges",
+  "term": "Per-player HUD"
+ },
+ {
+  "query": "the other players buffs are covering the fight",
+  "term": "HUD occlusion"
+ },
+ {
+  "query": "make it obvious which player gets the shield",
+  "term": "Recipient"
+ },
+ {
+  "query": "what caused my speed boost",
+  "term": "Effect source"
+ },
+ {
+  "query": "show which equipment activated when a bunch triggered at once",
+  "term": "Activation alert"
+ },
+ {
+  "query": "limit duplicate fight sounds within 30 milliseconds",
+  "term": "Retrigger time"
+ },
+ {
+  "query": "Too many copies of the clang can ring out together",
+  "term": "Sound concurrency"
+ },
+ {
+  "query": "Ignore a second impact sound if it starts less than 25 ms later",
+  "term": "Retrigger time"
+ },
+ {
+  "query": "Change the sample so I never hear the same recording twice in a row",
+  "term": "Repeat avoidance"
+ },
+ {
+  "query": "Set a cap on the loudest audio peaks",
+  "term": "Limiter"
+ },
+ {
+  "query": "Combine the thud and the metallic ring into one impact",
+  "term": "Sound layering"
+ },
+ {
+  "query": "Moving the highlight covers the price of the next item",
+  "term": "UI overlap"
+ },
+ {
+  "query": "The arrow is sitting on top of the words",
+  "term": "UI overlap"
+ },
+ {
+  "query": "The bottoms of the letters disappear at the edge of the box",
+  "term": "Text clipping"
+ },
+ {
+  "query": "Why are there three dots after the title?",
+  "term": "Truncation"
+ },
+ {
+  "query": "Limit the preview to two lines of text",
+  "term": "Line clamp"
+ },
+ {
+  "query": "Leave a bit more space below the heading before the buttons",
+  "term": "Vertical spacing"
+ },
+ {
+  "query": "Give the lines of this paragraph more room",
+  "term": "Line height"
+ },
+ {
+  "query": "Add room inside the button around its text",
+  "term": "Padding"
+ },
+ {
+  "query": "The two shop names overlap when I rotate the camera",
+  "term": "Label collision"
+ },
+ {
+  "query": "Give each teammate a separate panel for health and ammo",
+  "term": "Per-player HUD"
+ },
+ {
+  "query": "How many times can I dash before it needs to recharge?",
+  "term": "Ability charge"
+ },
+ {
+  "query": "Show a countdown for when my dash comes back",
+  "term": "Cooldown indicator"
+ },
+ {
+  "query": "My friend's buff icons block the enemies",
+  "term": "HUD occlusion"
+ },
+ {
+  "query": "Who got the heal from my spell?",
+  "term": "Recipient"
+ },
+ {
+  "query": "Which item made me run faster?",
+  "term": "Effect source"
+ },
+ {
+  "query": "Flash every item that went off together",
+  "term": "Activation alert"
+ },
+ {
+  "query": "Where can I review which buffs triggered in the last fight?",
+  "term": "Combat log"
+ },
+ {
+  "query": "Keep a row of icons showing which boosts are still running",
+  "term": "Status effect display"
+ },
+ {
+  "query": "Let me check which buffs are still on my character",
+  "term": "Status effect display"
+ },
+ {
+  "query": "Play a metal clank when my weapon hits armor",
+  "term": "Impact sound"
+ },
+ {
+  "query": "Show the whole team's health and who is down",
+  "term": "Party list"
+ },
+ {
+  "query": "The selection arrow hides the first word in longer replies",
+  "term": "UI overlap"
+ },
+ {
+  "query": "Put some distance between the header and the buttons below it",
+  "term": "Vertical spacing"
+ },
+ {
+  "query": "Show remaining uses separately for every player",
+  "term": "Per-player HUD"
+ },
+ {
+  "query": "Which of my skills went off during that last hit?",
+  "term": "Activation alert"
+ },
+ {
+  "query": "Where did this speed boost come from?",
+  "term": "Effect source"
+ },
+ {
+  "query": "The same sounds keep playing on top of one another",
+  "term": "Sound concurrency"
+ },
+ {
+  "query": "Block duplicate hit sounds for 30 ms",
+  "term": "Retrigger time"
+ },
+ {
+  "query": "Those buff icons get in the way of the fight",
+  "term": "HUD occlusion"
+ },
+ {
+  "query": "Increase the gap between the header and the first button",
+  "term": "Vertical spacing"
+ }
+]

@@ -4,6 +4,8 @@ Start with one observable behavior. Mention where it happens and what should cha
 
 These are search terms in the [local glossary](../glossary/concepts.json). Looking up a term does not send a request, run a model, or change an app. Try the [sample questions](../tests/stack-queries.json) or describe the same behavior in your own words.
 
+For tab visibility, stale form values, busy workers and slow model responses, see [state, contention and model timing](voice-vocabulary.md#web-visibility-and-state).
+
 ## When two terms sound alike
 
 | What you see | Term to try | What to check |

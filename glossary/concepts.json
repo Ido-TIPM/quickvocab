@@ -64,7 +64,8 @@
  {
   "term": "Load balancer",
   "aka": [
-   "load balancing"
+   "load balancing",
+   "balance requests"
   ],
   "area": "backend",
   "what": "Spreads incoming traffic across several servers.",
@@ -239,7 +240,8 @@
    "job in the background",
    "background worker",
    "program that runs queued jobs",
-   "pick jobs off the queue"
+   "pick jobs off the queue",
+   "start a worker"
   ],
   "area": "backend",
   "what": "A process that takes jobs off a queue and does them.",
@@ -625,7 +627,9 @@
    "heavy attack cooldown",
    "on cooldown",
    "own cooldown",
-   "time between uses"
+   "time between uses",
+   "between two uses of a pet ability",
+   "wait before I can use it again"
   ],
   "area": "gaming",
   "what": "The wait before an ability can be used again.",
@@ -815,7 +819,12 @@
  },
  {
   "term": "Lobby",
-  "aka": [],
+  "aka": [
+   "room before the match",
+   "where friends join",
+   "choose before joining",
+   "invite screen before playing"
+  ],
   "area": "gaming",
   "what": "Waiting room before a match starts.",
   "say": "Show who is ready in the lobby."
@@ -1014,7 +1023,10 @@
  {
   "term": "Checkpoint",
   "aka": [
-   "save point"
+   "save point",
+   "last save point",
+   "restart from my last checkpoint",
+   "resume at the last checkpoint"
   ],
   "area": "gaming",
   "what": "A place that saves progress.",
@@ -1177,7 +1189,11 @@
    "cannot act after a hit",
    "how long the target is stunned",
    "target cannot act",
-   "unable to move after getting hit"
+   "unable to move after getting hit",
+   "how long are we stunned",
+   "before I can control my character",
+   "how long a hit stops me moving",
+   "stunned for two seconds"
   ],
   "area": "gaming",
   "what": "Time after a hit when the victim cannot act.",
@@ -1188,7 +1204,14 @@
   "aka": [
    "flinch",
    "poise break",
-   "interrupt attack"
+   "interrupt attack",
+   "enemy reels back",
+   "briefly interrupt the enemy attack",
+   "knock them off balance",
+   "interrupt their swing",
+   "stop them mid swing",
+   "staggered",
+   "stumble briefly"
   ],
   "area": "gaming",
   "what": "An impact that interrupts a move or briefly throws someone off balance.",
@@ -1203,7 +1226,13 @@
    "knocks me back",
    "push the enemy away",
    "push back on hit",
-   "send them flying backwards"
+   "send them flying backwards",
+   "push nearby enemies back",
+   "send monsters skidding backwards",
+   "knock foes away from the player",
+   "send the opponent flying",
+   "sends them flying backward",
+   "pet shoves enemies away to make space"
   ],
   "area": "gaming",
   "what": "How far and in what direction a hit pushes a character.",
@@ -1264,7 +1293,10 @@
    "double hit",
    "both hit",
    "hit each other",
-   "both took damage"
+   "both took damage",
+   "both get hit",
+   "both attacks land",
+   "trade blows"
   ],
   "area": "gaming",
   "what": "Both fighters land an attack at nearly the same time.",
@@ -1275,7 +1307,9 @@
   "aka": [
    "hyper armor",
    "super armor",
-   "interruption resistance"
+   "interruption resistance",
+   "finish their attack through a hit",
+   "a hit cannot cancel my attack"
   ],
   "area": "gaming",
   "what": "A window when a hit can deal damage without interrupting a move.",
@@ -1292,7 +1326,13 @@
    "perfect block",
    "time my block",
    "block at the right moment",
-   "timed parry"
+   "timed parry",
+   "quick parry",
+   "tap to parry",
+   "tap block",
+   "knock a hit away",
+   "knock the attack aside",
+   "enemy parry"
   ],
   "area": "gaming",
   "what": "A timed defense that turns aside an incoming strike.",
@@ -1307,10 +1347,14 @@
    "attack preview",
    "clear warning",
    "warn me before an attack",
-   "warning before a strike"
+   "warning before a strike",
+   "player tells",
+   "attack tells",
+   "about to attack",
+   "see a friend wind up"
   ],
   "area": "gaming",
-  "what": "A cue that shows what an enemy is about to do.",
+  "what": "A cue that shows a player or enemy is about to attack.",
   "say": "Hide ground warnings on Standard and keep the body tell."
  },
  {
@@ -1480,7 +1524,13 @@
   "aka": [
    "dynamic camera",
    "camera framing",
-   "zoom out"
+   "zoom out",
+   "group framing",
+   "frame everyone",
+   "players move apart",
+   "whole group framed",
+   "party in the shot",
+   "pull back when we split up"
   ],
   "area": "gaming",
   "what": "A view that adjusts to player spread or action.",
@@ -1500,7 +1550,11 @@
    "body covers",
    "standing right on",
    "hide the loot",
-   "underneath my character"
+   "underneath my character",
+   "scenery blocks",
+   "tree blocks my view",
+   "wall hides",
+   "blocking my view"
   ],
   "area": "gaming",
   "what": "Something nearer the camera hides an important object.",
@@ -2820,7 +2874,11 @@
    "tap and hold",
    "tap or hold",
    "tap for a light attack",
-   "hold for a heavy attack"
+   "hold for a heavy attack",
+   "tap to parry and hold to guard",
+   "one button for parry and guard",
+   "press once to parry and hold to guard",
+   "quick press and a long press"
   ],
   "area": "gaming",
   "what": "One button performs different actions depending on how long you press it.",
@@ -2875,7 +2933,13 @@
   "aka": [
    "rumble",
    "controller vibration",
-   "gamepad vibration"
+   "gamepad vibration",
+   "vibrate when I can move again",
+   "feel the stun in the controller",
+   "pad buzzes when I get hurt",
+   "pulse on recovery",
+   "controller buzz",
+   "rumble on recovery"
   ],
   "area": "gaming",
   "what": "Physical sensations from the controller that convey an event in the game.",
@@ -3438,7 +3502,8 @@
    "guard stamina",
    "guard cost",
    "stamina cost to block",
-   "stamina to block"
+   "stamina to block",
+   "blocking drains stamina"
   ],
   "area": "gaming",
   "what": "A resource spent or depleted by blocking incoming attacks.",
@@ -3831,7 +3896,11 @@
   "term": "Ability charge",
   "aka": [
    "stored uses",
-   "skill charges"
+   "skill charges",
+   "uses remaining",
+   "charges left",
+   "how many charges",
+   "uses before a recharge"
   ],
   "area": "gaming",
   "what": "One use of an ability that can hold several uses at once.",
@@ -3990,7 +4059,11 @@
    "chance of a stun",
    "roll for a stun",
    "half the time",
-   "fifty fifty shot"
+   "fifty fifty shot",
+   "odds of parrying",
+   "chance of parrying",
+   "percent of the time",
+   "times out of ten"
   ],
   "area": "gaming",
   "what": "The probability of a special effect triggering when its conditions are met.",
@@ -4070,7 +4143,9 @@
   "term": "Crowd control",
   "aka": [
    "CC",
-   "control effect"
+   "control effect",
+   "stop a group of enemies moving",
+   "disable nearby attackers"
   ],
   "area": "gaming",
   "what": "Effects that restrict what targets can do, such as moving or casting.",
@@ -4080,7 +4155,10 @@
   "term": "Movement slow",
   "aka": [
    "slow effect",
-   "movement speed debuff"
+   "movement speed debuff",
+   "walk more slowly",
+   "slows my walk",
+   "reduce my walking speed"
   ],
   "area": "gaming",
   "what": "A temporary reduction in movement speed.",
@@ -5143,7 +5221,9 @@
   "term": "Camera collision",
   "aka": [
    "camera clipping",
-   "camera through walls"
+   "camera through walls",
+   "camera clips into",
+   "camera inside a wall"
   ],
   "area": "gaming",
   "what": "Stopping the camera from going through walls and other solid scenery.",
@@ -5273,7 +5353,11 @@
    "fit everyone on screen",
    "both in the shot",
    "we all fit",
-   "players on one screen"
+   "players on one screen",
+   "four player view",
+   "shared screen camera",
+   "keep all four players in view",
+   "camera for all of us"
   ],
   "area": "gaming",
   "what": "Several players stay visible in one view during local play.",
@@ -5283,7 +5367,11 @@
   "term": "Character turnaround",
   "aka": [
    "model sheet",
-   "character reference sheet"
+   "character reference sheet",
+   "front side and back views",
+   "views from every angle",
+   "see the front and back of a character",
+   "character turn around"
   ],
   "area": "gaming",
   "what": "Matching views of a character from several angles for consistent modeling.",
@@ -5604,7 +5692,10 @@
    "character customization",
    "replacement part",
    "swap pieces on the character model",
-   "visible body parts"
+   "visible body parts",
+   "pick how my character looks",
+   "swap helmets",
+   "swap the arms and legs"
   ],
   "area": "gaming",
   "what": "A character assembled from interchangeable pieces such as heads, armor and clothing.",
@@ -5933,7 +6024,9 @@
    "pre-motion",
    "pull back before a swing",
    "draw back before striking",
-   "arm back"
+   "arm back",
+   "wind up before",
+   "winds up for a swing"
   ],
   "area": "gaming",
   "what": "A preparatory movement that helps the viewer read what comes next.",
@@ -7418,7 +7511,11 @@
    "distant enemies quieter",
    "quieter with distance",
    "quieter as I move away",
-   "far away enemies"
+   "far away enemies",
+   "sound disappears as I move away",
+   "sound fades with distance",
+   "quieter far away",
+   "sound fades as I back away"
   ],
   "area": "gaming",
   "what": "How sound level decreases as the listener moves farther from its source.",
@@ -7479,7 +7576,13 @@
    "effects up",
    "music is too loud",
    "balance music and effects",
-   "relative volume"
+   "relative volume",
+   "sounds are too loud",
+   "balance voices and effects",
+   "footsteps louder",
+   "music quieter",
+   "louder in the mix",
+   "hits over music"
   ],
   "area": "gaming",
   "what": "The balance of volume, placement and processing across sounds.",
@@ -7506,7 +7609,11 @@
   "term": "Ducking",
   "aka": [
    "audio ducking",
-   "sidechain ducking"
+   "sidechain ducking",
+   "dip the music as the narrator speaks",
+   "music dips when a character talks",
+   "lower sounds for a warning",
+   "dip the music to hear the hit"
   ],
   "area": "gaming",
   "what": "Lowering one sound automatically to let another sound through.",
@@ -7608,7 +7715,20 @@
    "polyphony limit",
    "simultaneous sound limit",
    "overlapping sound effects",
-   "copies of the same sound"
+   "copies of the same sound",
+   "overlapping metal clanks",
+   "sounds on top of each other",
+   "clashing sounds",
+   "playing on top of one another",
+   "simultaneous clangs",
+   "how many sounds at once",
+   "sounds overlap",
+   "sounds playing at once",
+   "per owner sound limit",
+   "sound effects from overlapping",
+   "blade and shield sounds at once",
+   "audible at the same time",
+   "overlap the previous attack sound"
   ],
   "area": "gaming",
   "what": "How many sound instances can play at the same time and which ones get priority.",
@@ -7618,7 +7738,19 @@
   "term": "Voice stealing",
   "aka": [
    "voice priority",
-   "replace quiet sounds"
+   "replace quiet sounds",
+   "sound cuts off",
+   "cuts off the previous sound",
+   "cuts off the last sound",
+   "cuts off the sound",
+   "first sound stops",
+   "cuts a clang short",
+   "replace the oldest sound",
+   "kill the old sound",
+   "sounds keep getting cut off",
+   "sounds get cut off",
+   "clang gets cut off",
+   "new sound interrupts the old one"
   ],
   "area": "gaming",
   "what": "Stopping or replacing an active sound to make room when playback slots run out.",
@@ -7838,7 +7970,12 @@
   "term": "Wayfinding",
   "aka": [
    "player guidance",
-   "navigation cues"
+   "navigation cues",
+   "which way to go",
+   "find my way",
+   "which street leads",
+   "signs along the road",
+   "where do I go"
   ],
   "area": "gaming",
   "what": "How players orient themselves and find routes through a level.",
@@ -8023,7 +8160,8 @@
   "term": "Boss phase",
   "aka": [
    "phase transition",
-   "boss stage"
+   "boss stage",
+   "boss gets another phase"
   ],
   "area": "gaming",
   "what": "A distinct part of a boss fight with its own actions or rules.",
@@ -8123,7 +8261,10 @@
   "term": "Quest marker",
   "aka": [
    "objective marker",
-   "waypoint"
+   "waypoint",
+   "marker over the shop",
+   "destination marker",
+   "symbol above the quest giver"
   ],
   "area": "gaming",
   "what": "A symbol showing where to go for a task or destination.",
@@ -8183,7 +8324,10 @@
    "floating price tags",
    "prompt over the merchant",
    "anchor the price",
-   "3D shop signs"
+   "3D shop signs",
+   "status icon above my head",
+   "stun stars over my head",
+   "stars above the character"
   ],
   "area": "gaming",
   "what": "An interface element positioned in the 3D scene, such as a label over a character.",
@@ -8245,7 +8389,12 @@
    "seconds until I can use",
    "skill recharges",
    "recharge ring",
-   "attacks are ready"
+   "attacks are ready",
+   "countdown on the ability",
+   "dash comes back",
+   "skill countdown",
+   "time left on my skill",
+   "when I can trigger it again"
   ],
   "area": "gaming",
   "what": "A visual cue showing when an ability will be available again.",
@@ -8295,7 +8444,14 @@
    "player tag",
    "name tag",
    "names above",
-   "name over my head"
+   "name over my head",
+   "player labels",
+   "player number over my head",
+   "name above my character",
+   "label above each player",
+   "number above each player",
+   "names above our heads",
+   "floating player names"
   ],
   "area": "gaming",
   "what": "A label attached to a character that identifies them during play.",
@@ -8543,7 +8699,10 @@
    "visual audio cues",
    "visible warning",
    "attack I can't hear",
-   "see where sounds come from"
+   "see where sounds come from",
+   "visual cue for sounds",
+   "show sounds on screen",
+   "even if sound is off"
   ],
   "area": "gaming",
   "what": "Visual indicators that convey important events normally heard in the game.",
@@ -8553,7 +8712,10 @@
   "term": "Navigation assistance",
   "aka": [
    "route guidance",
-   "guided navigation"
+   "guided navigation",
+   "trail to follow",
+   "route on the ground",
+   "line on the ground"
   ],
   "area": "gaming",
   "what": "Help finding or following a path toward a goal.",
@@ -8813,7 +8975,8 @@
    "keep both screens updated",
    "sync chest and door states",
    "every player sees the same door open",
-   "same on both screens"
+   "same on both screens",
+   "sync outfits across screens"
   ],
   "area": "gaming",
   "what": "Keeping copies of game objects and their state updated across connected machines.",
@@ -8823,7 +8986,10 @@
   "term": "Network relevancy",
   "aka": [
    "interest management",
-   "area of interest"
+   "area of interest",
+   "updates for nearby players",
+   "skip distant players",
+   "nearby players get updates"
   ],
   "area": "gaming",
   "what": "Rules deciding which updates matter enough to send to each player.",
@@ -9372,7 +9538,9 @@
  {
   "term": "Occlusion culling",
   "aka": [
-   "hidden object culling"
+   "hidden object culling",
+   "objects hidden behind walls",
+   "skip drawing hidden objects"
   ],
   "area": "gaming",
   "what": "Skipping objects hidden from view by other geometry.",
@@ -12715,7 +12883,8 @@
   "aka": [
    "sr only",
    "screen reader only",
-   "hidden label"
+   "hidden label",
+   "for screen readers only"
   ],
   "area": "accessibility",
   "what": "Content hidden from sight while still available to assistive tools.",
@@ -13441,7 +13610,10 @@
    "leading",
    "line spacing",
    "vertical text spacing",
-   "space between lines"
+   "space between lines",
+   "room between lines",
+   "paragraph line spacing",
+   "space between the lines"
   ],
   "area": "typography",
   "what": "The vertical distance between successive lines of text.",
@@ -13717,7 +13889,8 @@
   "aka": [
    "inner space",
    "inside spacing",
-   "space inside"
+   "space inside",
+   "room inside the button"
   ],
   "area": "css",
   "what": "The space between content and its own border.",
@@ -14555,7 +14728,13 @@
   "aka": [
    "intersection observer API",
    "element in view",
-   "viewport intersection"
+   "viewport intersection",
+   "scrolls into view",
+   "enter the viewport",
+   "comes into view",
+   "enters the screen",
+   "element enters the viewport",
+   "inside the viewport"
   ],
   "area": "frontend",
   "what": "An API that reports how much an element overlaps a viewport or root.",
@@ -14736,7 +14915,8 @@
   "term": "Hydration mismatch",
   "aka": [
    "server client mismatch",
-   "HTML does not match"
+   "HTML does not match",
+   "hydration error"
   ],
   "area": "frontend",
   "what": "A difference between existing HTML and the first client render.",
@@ -14772,7 +14952,9 @@
    "React hooks",
    "shared hook",
    "reuse stateful logic",
-   "share React logic"
+   "share React logic",
+   "hook runs again",
+   "hook fires"
   ],
   "area": "frontend",
   "what": "A function that lets a component use a React feature such as state.",
@@ -14818,7 +15000,10 @@
   "term": "Lifting state",
   "aka": [
    "lift state up",
-   "shared parent state"
+   "shared parent state",
+   "share the same selection",
+   "two sibling components",
+   "move state to the parent"
   ],
   "area": "frontend",
   "what": "Putting shared data in a parent to keep sibling components in sync.",
@@ -15421,7 +15606,13 @@
   "aka": [
    "streaming response",
    "send the answer as it arrives",
-   "answer as it arrives"
+   "answer as it arrives",
+   "display the answer as it arrives",
+   "show an answer as it is written",
+   "stream the answer",
+   "partial answer",
+   "stream as it is generated",
+   "response piece by piece"
   ],
   "area": "api",
   "what": "Sending parts of a result as they become ready, before the whole reply is done.",
@@ -16746,7 +16937,8 @@
   "term": "Connection pool",
   "aka": [
    "connection pooling",
-   "reuse database connections"
+   "reuse database connections",
+   "reuse the same database connections"
   ],
   "area": "database",
   "what": "A managed set of connections shared across operations to avoid opening new ones.",
@@ -19224,7 +19416,11 @@
   "term": "Lock contention",
   "aka": [
    "threads waiting for the same lock",
-   "blocked by another worker"
+   "blocked by another worker",
+   "waiting on a lock",
+   "same database row",
+   "competing for a lock",
+   "waiting on a single lock"
   ],
   "area": "performance",
   "what": "A slowdown when several threads compete for access to the same locked resource.",
@@ -20328,7 +20524,8 @@
   "term": "Starvation",
   "aka": [
    "task starvation",
-   "worker never gets a turn"
+   "worker never gets a turn",
+   "low priority job never gets to run"
   ],
   "area": "engineering",
   "what": "A task waits indefinitely because other work keeps getting priority or resources.",
@@ -20497,7 +20694,8 @@
   "term": "Training data",
   "aka": [
    "training set",
-   "examples the model learns from"
+   "examples the model learns from",
+   "data the model trained on"
   ],
   "area": "ai",
   "what": "The examples a model actually learns from when its parameters are adjusted.",
@@ -20530,7 +20728,12 @@
    "model sees answers during training",
    "test data affects training",
    "answer hidden in the inputs",
-   "future data in training"
+   "future data in training",
+   "scaled all the rows before",
+   "preprocessing before the split",
+   "test data used to fit",
+   "fit the scaler on test data",
+   "test set influences feature selection"
   ],
   "area": "ai",
   "what": "Information unavailable at prediction time improperly influences training or evaluation.",
@@ -21017,7 +21220,8 @@
    "invented facts",
    "fake citations",
    "inventing features",
-   "made up an answer"
+   "made up an answer",
+   "hallucinating"
   ],
   "area": "ai",
   "what": "A model output that presents unsupported or incorrect information as fact.",
@@ -21162,7 +21366,10 @@
    "eval set",
    "reference examples for judging model quality",
    "test prompts and expected answers",
-   "fixed set for comparing models"
+   "fixed set for comparing models",
+   "same set of questions",
+   "fixed test prompts",
+   "questions for comparing models"
   ],
   "area": "ai",
   "what": "A collection of representative cases used to measure a system's performance.",
@@ -21175,7 +21382,10 @@
    "measure AI answer quality",
    "test the model's answers",
    "compare model quality",
-   "check AI responses"
+   "check AI responses",
+   "model got better",
+   "model improved",
+   "evaluate answer quality"
   ],
   "area": "ai",
   "what": "Testing model outputs against selected tasks, metrics and human judgments.",
@@ -21809,7 +22019,11 @@
    "film yourself playing",
    "video with sound",
    "record a run",
-   "screen recording of gameplay"
+   "screen recording of gameplay",
+   "show me a complete run",
+   "gameplay video",
+   "record the test run",
+   "record a playthrough"
   ],
   "area": "gaming",
   "what": "Recording the picture and audio produced while someone plays a game.",
@@ -21918,7 +22132,8 @@
    "merchant in town",
    "market vendor",
    "market shopkeepers",
-   "merchants at different stores"
+   "merchants at different stores",
+   "shop owner"
   ],
   "area": "gaming",
   "what": "A character or service that buys or sells items for money or other resources.",
@@ -21941,7 +22156,8 @@
    "spend my coins",
    "shop in town",
    "different stores at the market",
-   "spend gold on weapons"
+   "spend gold on weapons",
+   "walk into a shop"
   ],
   "area": "gaming",
   "what": "A place where the player inspects stock and spends resources on items.",
@@ -22126,7 +22342,14 @@
    "town with different merchants",
    "walk between the stalls",
    "roam around town",
-   "blacksmith and healer"
+   "blacksmith and healer",
+   "walkable district",
+   "walkable town",
+   "town I can explore",
+   "walk around town",
+   "walk from one shop to the next",
+   "walk through town",
+   "walk from shop to shop"
   ],
   "area": "gaming",
   "what": "A gathering place with several characters, services or routes into other activities.",
@@ -22140,7 +22363,11 @@
    "who dealt damage",
    "damage history",
    "list of hits",
-   "when damage happened"
+   "when damage happened",
+   "buff history",
+   "review combat events",
+   "look back at the fight",
+   "activation history"
   ],
   "area": "gaming",
   "what": "A record of combat events that can explain damage, healing and status changes.",
@@ -22290,7 +22517,16 @@
    "capture a still",
    "still picture",
    "take a screenshot",
-   "save a still"
+   "save a still",
+   "gameplay screenshot",
+   "in-game screenshot",
+   "a still from the game",
+   "screenshot of the game",
+   "picture of gameplay",
+   "screen shot",
+   "stills from the game",
+   "stills from the actual gameplay",
+   "gameplay stills"
   ],
   "area": "media",
   "what": "A still image of the contents of a screen, window or selected region at one moment.",
@@ -22400,7 +22636,11 @@
    "audio video synchronization",
    "lip movements out of sync",
    "voice doesn't line up",
-   "words don't match the lips"
+   "words don't match the lips",
+   "picture and sound",
+   "sound and video don't line up",
+   "match sound to picture",
+   "match the sound to the hit"
   ],
   "area": "media",
   "what": "How closely the sound in a recording lines up with the corresponding action in the picture.",
@@ -23178,7 +23418,9 @@
    "active effects",
    "per player bonuses",
    "right player",
-   "my buffs back"
+   "my buffs back",
+   "teammate's score",
+   "individual player scores"
   ],
   "area": "gaming",
   "what": "Information attached to an individual participant, such as score, team or lives remaining.",
@@ -23417,7 +23659,11 @@
    "battle pet",
    "fighting pet",
    "animal companion",
-   "pet that fights"
+   "pet that fights",
+   "pet that helps me fight",
+   "animal that protects me",
+   "my pet fights beside me",
+   "pet that joins the fight"
   ],
   "area": "gaming",
   "what": "A creature that helps its owner in combat by attacking enemies or supporting allies.",
@@ -23441,7 +23687,10 @@
    "tame a pet",
    "tame an animal",
    "befriend a creature",
-   "make a wild animal friendly"
+   "make a wild animal friendly",
+   "taming a wild animal",
+   "befriend a wild monster",
+   "gain a wild creature's trust"
   ],
   "area": "gaming",
   "what": "Turning a wild creature into a friendly animal the player can keep or direct.",
@@ -23453,7 +23702,13 @@
    "hire a companion",
    "recruit an ally",
    "hire a follower",
-   "add a helper to my party"
+   "add a helper to my party",
+   "earning a companion's trust",
+   "earn its trust",
+   "freeing it in town",
+   "get a pet to join me",
+   "a new sidekick for my party",
+   "earn a companion's trust"
   ],
   "area": "gaming",
   "what": "Adding an NPC to the player's available allies, sometimes for a fee or after a quest.",
@@ -23571,7 +23826,9 @@
    "preview outfit",
    "how this looks on my character",
    "appearance preview",
-   "try it before buying"
+   "try it before buying",
+   "preview an arm",
+   "see it before equipping"
   ],
   "area": "gaming",
   "what": "A view of how gear looks on a character before buying or equipping it.",
@@ -23914,7 +24171,10 @@
    "buy price",
    "shop price",
    "how much it costs",
-   "cost to buy"
+   "cost to buy",
+   "own price",
+   "price I will pay",
+   "what it costs me"
   ],
   "area": "gaming",
   "what": "The amount a player pays a shop to acquire an item.",
@@ -24045,7 +24305,9 @@
    "which of these characters",
    "spot myself",
    "which one is my character",
-   "which player I am"
+   "which player I am",
+   "numbers over our heads",
+   "ring at my feet"
   ],
   "area": "gaming",
   "what": "A distinct symbol, number or shape that follows a player so their character is easy to identify beside others.",
@@ -24312,7 +24574,13 @@
    "who gets the boost",
    "who gets the bonus",
    "who got my gift",
-   "who received the effect"
+   "who received the effect",
+   "effect recipient",
+   "gets the shield",
+   "received the shield",
+   "who did I just heal",
+   "who got the heal",
+   "who got the buff"
   ],
   "area": "gaming",
   "what": "The player or character who receives a gift, graft or effect.",
@@ -24360,7 +24628,13 @@
    "separate bags",
    "equipment separate",
    "opening theirs",
-   "touch my inventory"
+   "touch my inventory",
+   "separate inventory",
+   "own bags",
+   "separate inventories",
+   "player's bag",
+   "keep bags separate",
+   "own backpack"
   ],
   "area": "gaming",
   "what": "An inventory belonging to one player or character, separate from shared storage.",
@@ -24405,7 +24679,11 @@
    "after a successful block",
    "ability to go off",
    "what activates",
-   "after a successful parry"
+   "after a successful parry",
+   "when an ability kicks in",
+   "what sets off the ability",
+   "when my pet helps",
+   "when the skill goes off"
   ],
   "area": "gaming",
   "what": "An event or condition that starts an ability or effect.",
@@ -24419,10 +24697,15 @@
    "more time to parry",
    "time to deflect",
    "time to parry",
-   "parry opportunity"
+   "parry opportunity",
+   "first few frames of blocking",
+   "first frames of a block",
+   "window to parry",
+   "time to knock a hit away",
+   "time to turn aside a blow"
   ],
   "area": "gaming",
-  "what": "The interval in which the game accepts a defensive action as a successful parry.",
+  "what": "The interval in which a defensive input can qualify for a parry.",
   "say": "Give my friend a brief chance to parry a hit. Show how long the window lasts and how late I can press block and still deflect."
  },
  {
@@ -24597,7 +24880,13 @@
    "reduce flashes",
    "disable flashing effects",
    "turn off flashes",
-   "flashing lights"
+   "flashing lights",
+   "avoid rapid flashing",
+   "avoid rapid flashes",
+   "less flashing",
+   "reduce flickering effects",
+   "no full screen flashes",
+   "tone down the flashes"
   ],
   "area": "accessibility",
   "what": "An option to reduce or replace rapidly flashing visual effects.",
@@ -25010,11 +25299,18 @@
    "block a hit",
    "blocking a hit",
    "block the swing",
-   "guard against"
+   "guard against",
+   "held guard",
+   "held guards",
+   "keep holding to block",
+   "hold to guard",
+   "hold to block",
+   "hold it to guard",
+   "keep blocking"
   ],
   "area": "gaming",
   "what": "A defensive action that stops or reduces an incoming hit while the character is guarding.",
-  "say": "Let me raise my shield against a larger enemy. Check whether blocking a heavy blow costs more stamina than usual."
+  "say": "Let me raise my shield against a larger enemy. Check whether blocking a heavy blow costs extra stamina."
  },
  {
   "term": "On-block effect",
@@ -25036,7 +25332,9 @@
    "stun me",
    "stuns me",
    "stun when blocking",
-   "leave me stunned"
+   "leave me stunned",
+   "stumble on a failed parry",
+   "stunned if my parry fails"
   ],
   "area": "gaming",
   "what": "A temporary loss of control that a character's own move can inflict on them.",
@@ -25491,7 +25789,11 @@
    "tab is in the background",
    "switch to another tab",
    "tab is hidden",
-   "page is hidden"
+   "page is hidden",
+   "switch tabs",
+   "different browser tab",
+   "stop polling in the background",
+   "tab goes into the background"
   ],
   "area": "frontend",
   "what": "A way for a page to tell when it becomes hidden or visible, such as when someone switches tabs.",
@@ -25772,7 +26074,10 @@
    "jobs to run at the same time",
    "parallel job limit",
    "operations in flight",
-   "how many jobs can run together"
+   "how many jobs can run together",
+   "process requests in parallel",
+   "maximum simultaneous requests",
+   "requests in progress"
   ],
   "area": "backend",
   "what": "A cap on the amount of work in progress at once. A slot becomes free when one operation finishes.",
@@ -26450,7 +26755,12 @@
    "grouped cross validation",
    "group k fold",
    "split by customer",
-   "records from one person"
+   "records from one person",
+   "same user in both",
+   "split records by user",
+   "keep a customer's rows in one partition",
+   "keep related rows together",
+   "group records when splitting the data"
   ],
   "area": "ai",
   "what": "A split that keeps related observations in the same partition so the same group cannot appear in training and evaluation.",
@@ -26946,7 +27256,14 @@
    "wait for the first word",
    "starts answering",
    "first word of a reply",
-   "AI sends its first word"
+   "AI sends its first word",
+   "model starts writing",
+   "start replying",
+   "starts generating",
+   "before the first word appears",
+   "AI begins replying",
+   "start of a reply",
+   "time until the reply starts"
   ],
   "area": "ai",
   "what": "The elapsed time from sending a generation request to receiving the first output token at the chosen measurement point.",
@@ -28577,7 +28894,9 @@
    "swords clang",
    "metal on metal",
    "weapon lands",
-   "metal clang"
+   "metal clang",
+   "metal clank",
+   "blades touch"
   ],
   "area": "gaming",
   "what": "The sound of contact between objects, such as a blade striking another blade or a hammer hitting a shield.",
@@ -28812,7 +29131,14 @@
    "lost in the mix",
    "disappear in the music",
    "music drowns out",
-   "music overpowers"
+   "music overpowers",
+   "drowned out",
+   "hear the warning over",
+   "buried in the mix",
+   "hard to hear over",
+   "warning hard to hear",
+   "over the music",
+   "music is covering up"
   ],
   "area": "media",
   "what": "One sound makes another harder to hear, often because their energy overlaps in frequency and time.",
@@ -28824,7 +29150,16 @@
    "sound cooldown",
    "prevent rapid retriggers",
    "time between sound triggers",
-   "sound firing several times"
+   "sound firing several times",
+   "minimum delay between sounds",
+   "sound repeat interval in milliseconds",
+   "duplicate impact sounds",
+   "second impact sound",
+   "duplicate hit sounds",
+   "sound triggers too quickly",
+   "sound twice in a few milliseconds",
+   "sound triggers milliseconds apart",
+   "a few milliseconds apart"
   ],
   "area": "gaming",
   "what": "The minimum delay before a repeated sound is allowed to start again under a playback rule.",
@@ -28836,7 +29171,13 @@
    "sound priority",
    "prioritize important sounds",
    "playback priority",
-   "sounds compete"
+   "sounds compete",
+   "keep the important sounds",
+   "less important sounds",
+   "run out of voices",
+   "which sounds play first",
+   "keep dialogue audible",
+   "voices run out"
   ],
   "area": "gaming",
   "what": "The relative importance of a sound when the engine must choose which voices to play or keep audible.",
@@ -28848,7 +29189,13 @@
    "virtual voice",
    "virtualized sound",
    "inaudible looping sound",
-   "keep playing silently"
+   "keep playing silently",
+   "inaudible loop",
+   "continue silently",
+   "inaudible but still in sync",
+   "keep silent sounds in sync",
+   "silent playback",
+   "loop runs silently"
   ],
   "area": "gaming",
   "what": "A playback state in which a voice can be represented without being actively mixed. The engine's policy determines how it resumes.",
@@ -28864,7 +29211,9 @@
    "approach a merchant",
    "walk up to a stall",
    "browse a stall",
-   "near a trader"
+   "near a trader",
+   "walk to each merchant",
+   "walk up to a shopkeeper"
   ],
   "area": "gaming",
   "what": "An action available when a character is near a target. Approaching can enable a choice while a separate input confirms it.",
@@ -29240,7 +29589,8 @@
    "remembers training examples",
    "copies training data",
    "word for word",
-   "exact sentences from training"
+   "exact sentences from training",
+   "memorized the training set"
   ],
   "area": "ai",
   "what": "A model retaining details of specific training examples. A language model may reproduce a passage word for word.",
@@ -29262,7 +29612,12 @@
    "which piece of gear",
    "who's giving me",
    "where the boost came from",
-   "what gave me this buff"
+   "what gave me this buff",
+   "what caused this buff",
+   "where my extra speed came from",
+   "where did this speed boost come from",
+   "made me run faster",
+   "gave me the shield"
   ],
   "area": "gaming",
   "what": "The item, ability or character responsible for applying an effect. The source can differ from the character receiving it.",
@@ -29282,7 +29637,12 @@
    "skill has activated",
    "passive kicks in",
    "bonus goes off",
-   "just went off"
+   "just went off",
+   "equipment activated",
+   "items triggered",
+   "skills went off",
+   "went off together",
+   "multiple procs"
   ],
   "area": "gaming",
   "what": "A brief signal that identifies an ability or effect as it triggers.",
@@ -29303,7 +29663,20 @@
    "buffs are still active",
    "row of buff icons",
    "buffs I have",
-   "how long my buffs last"
+   "how long my buffs last",
+   "buffs are still on",
+   "effects still running",
+   "countdown on my buffs",
+   "time left on a debuff",
+   "how much time is left on a buff",
+   "stun indicator",
+   "show when I get stunned",
+   "stun countdown",
+   "show the recovery countdown",
+   "show how long I am stunned",
+   "can barely see the stun",
+   "make the stun obvious",
+   "tell me when I am stunned"
   ],
   "area": "gaming",
   "what": "A HUD area showing the active effects on a character, often with icons, remaining time or stack counts.",
@@ -29320,7 +29693,12 @@
    "health bars over enemies",
    "name tags get in the way",
    "icons block the view",
-   "bar blocks my view"
+   "bar blocks my view",
+   "buffs are covering",
+   "buff icons block",
+   "icons cover the action",
+   "icons block the fight",
+   "status icons hide"
   ],
   "area": "gaming",
   "what": "An interface element covering part of the scene the player needs to see.",
@@ -29334,7 +29712,12 @@
    "labels on top of each other",
    "names on top of each other",
    "space out the labels",
-   "prices covering each other"
+   "prices covering each other",
+   "crowded player labels",
+   "labels cover each other",
+   "overlapping player names",
+   "numbers overlap",
+   "player tags overlap"
   ],
   "area": "gaming",
   "what": "Two labels or markers overlap on screen, making one or both hard to read.",
@@ -29388,5 +29771,841 @@
   "area": "ux",
   "what": "Keeping the same item selected when a view reopens or a list changes.",
   "say": "Open the shop with my last item selected when I come back. If stock changes, use the item ID to find it and clear the selection if it is gone."
+ },
+ {
+  "term": "UI overlap",
+  "aka": [
+   "overlapping controls",
+   "overlapping UI elements",
+   "hidden by the cursor",
+   "highlight covers",
+   "on top of the words",
+   "cursor hides the text",
+   "selection arrow hides",
+   "pointer covers"
+  ],
+  "area": "ui",
+  "what": "Two interface elements occupy some of the same space. One can obscure part of a sentence or control.",
+  "say": "Leave room for the shop menu cursor so the dialogue stays readable as I move between choices."
+ },
+ {
+  "term": "Text clipping",
+  "aka": [
+   "clipped text",
+   "text gets cut off",
+   "bottoms of the letters",
+   "last line is cut off",
+   "half a line of text"
+  ],
+  "area": "ui",
+  "what": "A drawing boundary hides part of the text. It can cut through letters or hide a whole line.",
+  "say": "Let the dialogue box grow when the text wraps. Check that the bottom of the second line is visible at larger sizes."
+ },
+ {
+  "term": "Vertical spacing",
+  "aka": [
+   "vertical gap",
+   "space below the heading",
+   "gap below the title",
+   "distance below the header",
+   "room above the menu choices",
+   "space above the first button"
+  ],
+  "area": "design",
+  "what": "The gap between interface elements arranged one above another. A larger gap can separate a heading from a group of related controls.",
+  "say": "Leave more room between the title and the list of menu choices. Keep the choices closer together."
+ },
+ {
+  "term": "Per-player HUD",
+  "aka": [
+   "individual HUD",
+   "player-specific HUD",
+   "separate panel for each player",
+   "own health meter"
+  ],
+  "area": "gaming",
+  "what": "A display tied to one player's actions and resources, such as health, ammo and remaining ability uses.",
+  "say": "Give all four players separate labeled panels on the shared screen. Show each player's remaining item charges."
+ },
+ {
+  "term": "Peel",
+  "aka": [
+   "peeling enemies",
+   "peel for an ally",
+   "peel for me",
+   "keep attackers off a teammate",
+   "get enemies off me",
+   "step in when I get surrounded",
+   "pet that steps in",
+   "protect a teammate from attackers",
+   "give my friend room to escape",
+   "save an ally by knocking enemies away",
+   "enemies surround me",
+   "pet makes space",
+   "push attackers away",
+   "pet pushes enemies away",
+   "get them off me",
+   "space when enemies crowd me"
+  ],
+  "area": "gaming",
+  "what": "Protecting a teammate by interfering with the enemies pursuing them. A companion can do this for the player by knocking attackers back or slowing them.",
+  "say": "Have my companion push the two nearest pursuers off me when I am surrounded. Check that I can roll away before they close in again."
+ },
+ {
+  "term": "Fear effect",
+  "aka": [
+   "fear crowd control",
+   "fear CC",
+   "fear debuff",
+   "cause enemies to flee",
+   "scare enemies away",
+   "scare off nearby enemies",
+   "terrify enemies",
+   "enemies run away from me",
+   "enemies panic and flee",
+   "make monsters flee",
+   "turn and flee"
+  ],
+  "area": "gaming",
+  "what": "A temporary effect that makes a character flee from a threat. Their own movement carries them away. Knockback uses an external force.",
+  "say": "Make the nearest monsters turn and run away from the lamp for two seconds. Keep bosses immune and check that a fleeing creature stops at the edge."
+ },
+ {
+  "term": "Audibility",
+  "aka": [
+   "effective sound level",
+   "can't hear the attack",
+   "can't hear the cue",
+   "barely audible",
+   "sound is too quiet",
+   "warning is inaudible"
+  ],
+  "area": "gaming",
+  "what": "Whether a sound reaches a level a listener can hear in context. An audio profiler may estimate this from the effective level after distance and mixer adjustments.",
+  "say": "Check the attack warning at the player's position. Listen in isolation and again with all effects playing."
+ },
+ {
+  "term": "Voice steal release time",
+  "aka": [
+   "voice stealing fade",
+   "stolen voice fade",
+   "fade out the old sound",
+   "replaced voice fade"
+  ],
+  "area": "gaming",
+  "what": "The fade duration used when a new sound displaces an active voice at a playback limit.",
+  "say": "Fade the previous attack sound when a new hit cuts it short. Listen for clicks at the handoff."
+ },
+ {
+  "term": "Camera deocclusion",
+  "aka": [
+   "camera deoccluder",
+   "reposition the camera",
+   "camera moves to avoid obstacles",
+   "keep the player in sight",
+   "move around scenery"
+  ],
+  "area": "gaming",
+  "what": "Adjusting a camera's position to restore a clear view of a target when an obstacle comes between them.",
+  "say": "If the camera gets stuck behind a wall, move it to keep the hero in view. Return to the original angle once the trees clear."
+ },
+ {
+  "term": "Occluder fading",
+  "aka": [
+   "fade obstructing objects",
+   "occlusion fade",
+   "make walls transparent",
+   "fade trees",
+   "fade out the wall",
+   "see through foreground objects",
+   "transparent foreground",
+   "turn scenery transparent",
+   "fade the walls",
+   "fade buildings",
+   "see through buildings",
+   "roof should disappear",
+   "make the roof transparent",
+   "fade the roof"
+  ],
+  "area": "gaming",
+  "what": "Making an obstacle more transparent when it hides the target character from the camera. Its appearance returns to normal when the view clears.",
+  "say": "Fade trees or a pillar between the camera and the player. Verify the obstacle still blocks movement."
+ },
+ {
+  "term": "Equipment visualization",
+  "aka": [
+   "visible equipment",
+   "visible gear",
+   "show the armor",
+   "show up on my body",
+   "fitted on the body",
+   "on the actual character",
+   "armor on the model"
+  ],
+  "area": "gaming",
+  "what": "Showing equipped gear on the character in the game world, such as a helmet on the head or a weapon in the hand.",
+  "say": "Show the armor I equip on the character during combat. Remove its model as soon as I take it off."
+ },
+ {
+  "term": "Equipment replication",
+  "aka": [
+   "replicated equipment",
+   "sync outfit changes",
+   "sync appearance",
+   "see my new armor",
+   "see what I'm wearing",
+   "see my equipped organs",
+   "see my outfit change",
+   "sync equipment across screens"
+  ],
+  "area": "gaming",
+  "what": "Keeping a character's equipped items or visible attachments in sync for other players. Everyone can see what the character is wearing without seeing the full inventory.",
+  "say": "When I change outfits, teammates and late joiners should see my new armor. Check for old helmets or missing parts."
+ },
+ {
+  "term": "Owner-only replication",
+  "aka": [
+   "COND_OwnerOnly",
+   "private inventory",
+   "keep my inventory private",
+   "bag contents stay private",
+   "copy of my inventory",
+   "to the owning client",
+   "spare parts private",
+   "not everything in my bag",
+   "friends can't see my inventory"
+  ],
+  "area": "gaming",
+  "what": "Sending selected properties of a networked object from the server only to its owning client.",
+  "say": "Send the bag contents, spare parts and coins only to their owner. Verify that other players receive only the public outfit."
+ },
+ {
+  "term": "CSS visibility",
+  "aka": [
+   "visibility hidden",
+   "keep the space",
+   "invisible but still takes up space",
+   "hide without changing the layout"
+  ],
+  "area": "css",
+  "what": "A CSS property that shows or hides a box. In ordinary layout, visibility: hidden keeps its space. Descendants can override the inherited setting.",
+  "say": "Hide the button without shifting its neighbors. Check that it leaves the tab order."
+ },
+ {
+  "term": "display: none",
+  "aka": [
+   "CSS display none",
+   "remove from layout",
+   "hide and collapse",
+   "without leaving a gap"
+  ],
+  "area": "css",
+  "what": "A CSS declaration that removes an element and its descendants from layout. The nodes can remain in the document.",
+  "say": "Hide the banner and verify that the next section moves up to fill the space."
+ },
+ {
+  "term": "Conditional rendering",
+  "aka": [
+   "render conditionally",
+   "only show the button",
+   "show when signed in",
+   "hide if empty",
+   "only render"
+  ],
+  "area": "frontend",
+  "what": "Choosing which interface elements to render based on data such as sign-in status, permissions or the contents of a list.",
+  "say": "Show a different message if the cart is empty. Only show the checkout button when there are items to buy."
+ },
+ {
+  "term": "State preservation",
+  "aka": [
+   "preserve state",
+   "retain form state",
+   "keep what I typed",
+   "remember the draft",
+   "keep unsaved edits",
+   "keep my draft",
+   "remember unsent text"
+  ],
+  "area": "frontend",
+  "what": "Keeping a component's existing data when its interface changes. In React this depends on the component's identity and position in the rendered tree.",
+  "say": "Keep what I typed when I switch tabs in a form. Restore my unfinished reply if I reopen the panel."
+ },
+ {
+  "term": "State reset",
+  "aka": [
+   "reset component state",
+   "reset the form",
+   "clear the draft",
+   "wipe the form",
+   "clear a form for a different user"
+  ],
+  "area": "frontend",
+  "what": "Returning a component's data to initial values. A new React key can start a fresh instance.",
+  "say": "Clear the draft when I change recipients to avoid sending a message to the wrong person."
+ },
+ {
+  "term": "Stale closure",
+  "aka": [
+   "outdated callback",
+   "callback still sees",
+   "old value of the counter",
+   "stale state in a callback"
+  ],
+  "area": "frontend",
+  "what": "A function keeps reading a value captured from an earlier render after newer data arrives.",
+  "say": "My timer repeats the old count. Check what value its callback captured."
+ },
+ {
+  "term": "Updater function",
+  "aka": [
+   "functional state update",
+   "state updater",
+   "update from previous state",
+   "increment multiple times"
+  ],
+  "area": "frontend",
+  "what": "A function passed to a state setter that computes the next value from the pending state. Queued updates can then build on each other.",
+  "say": "When I increment a counter three times in one click it only increases by one. Use the previous value for each update."
+ },
+ {
+  "term": "Resource contention",
+  "aka": [
+   "compete for the same resources",
+   "competing for disk access",
+   "shared resource bottleneck",
+   "hogging the disk"
+  ],
+  "area": "backend",
+  "what": "A slowdown when several operations compete for a limited shared resource such as CPU time, disk access or memory bandwidth.",
+  "say": "Profile the jobs separately and together. Is one process hogging the disk and slowing down the other?"
+ },
+ {
+  "term": "Noisy neighbor",
+  "aka": [
+   "noisy neighbour",
+   "one customer slows",
+   "one tenant slows",
+   "customer hogging resources"
+  ],
+  "area": "backend",
+  "what": "A workload using enough shared capacity to degrade service for other tenants on the same system.",
+  "say": "Check whether one customer's large import slows the app down for everyone else. Compare response times by tenant."
+ },
+ {
+  "term": "Connection pool exhaustion",
+  "aka": [
+   "database pool exhausted",
+   "out of database connections",
+   "waiting for a free connection",
+   "no free connections left",
+   "all connections are busy"
+  ],
+  "area": "backend",
+  "what": "A pool has no free connections and cannot open more within its limit. A request for one may wait, fail or time out.",
+  "say": "Check how long requests spend waiting for a free database connection and whether every borrower returns its connection."
+ },
+ {
+  "term": "Thread pool starvation",
+  "aka": [
+   "out of worker threads",
+   "all worker threads are blocked",
+   "no free worker threads"
+  ],
+  "area": "backend",
+  "what": "Work cannot start promptly because no worker threads in the pool are available. Blocking calls can keep the workers busy even with low CPU use.",
+  "say": "Compare queue length and blocked threads when requests stall despite spare CPU capacity."
+ },
+ {
+  "term": "Head-of-line blocking",
+  "aka": [
+   "HOL blocking",
+   "slow job holds up",
+   "holds up the whole queue",
+   "first request blocks the rest",
+   "stuck behind a slow job",
+   "slow request delays"
+  ],
+  "area": "backend",
+  "what": "A slow or blocked item at the front of an ordered queue delays later items that could otherwise proceed.",
+  "say": "Put a slow request ahead of two fast ones. Check whether either fast request can finish before the first one."
+ },
+ {
+  "term": "Inter-token latency",
+  "aka": [
+   "ITL",
+   "time per output token",
+   "TPOT",
+   "model pauses between words",
+   "delay between tokens",
+   "gaps between generated tokens"
+  ],
+  "area": "ai",
+  "what": "Time between successive output tokens in a generated response. A mean over a single reply excludes the initial wait for its first token.",
+  "say": "Measure long pauses after the model begins answering. Report gaps between tokens separately from the delay before the reply starts."
+ },
+ {
+  "term": "End-to-end latency",
+  "aka": [
+   "end to end request latency",
+   "e2e latency",
+   "wait for the whole answer",
+   "time for the full response",
+   "time to last token"
+  ],
+  "area": "ai",
+  "what": "Elapsed time from sending a request to receiving the complete result. For a generated answer, specify whether the endpoint is the last token or a later completion event.",
+  "say": "Measure the full wait for the whole answer, including the queue and network, for short and long replies."
+ },
+ {
+  "term": "Output token throughput",
+  "aka": [
+   "generation throughput",
+   "token generation rate",
+   "tokens per second",
+   "output tokens per second",
+   "output tokens each second"
+  ],
+  "area": "ai",
+  "what": "The number of generated tokens a system delivers per unit of time. Specify the measurement window and whether it covers one user or all concurrent requests.",
+  "say": "Report how many tokens the model generates per second across all requests, excluding the input tokens."
+ },
+ {
+  "term": "Evaluation rubric",
+  "aka": [
+   "grading rubric",
+   "scoring guide",
+   "grading criteria",
+   "rules for scoring",
+   "assign points",
+   "points for each answer"
+  ],
+  "area": "ai",
+  "what": "A set of scoring criteria describing what counts as a good, partial or unacceptable answer. A human or a model can apply it.",
+  "say": "Give graders rules for scoring model answers. Show what earns full credit for accuracy and what earns partial credit."
+ },
+ {
+  "term": "Benchmark contamination",
+  "aka": [
+   "test set contamination",
+   "evaluation data contamination",
+   "benchmark leakage",
+   "test questions in training",
+   "questions were in the training set",
+   "benchmark questions during training",
+   "training data overlaps the benchmark",
+   "benchmark examples in training",
+   "appear in the training data"
+  ],
+  "area": "ai",
+  "what": "Evaluation questions, answers or close variants appeared in a model's training material. This can inflate scores on a supposedly unseen benchmark.",
+  "say": "Check whether test questions were included in training. Compare scores on fresh, independently written questions."
+ },
+ {
+  "term": "Audio latency",
+  "aka": [
+   "audio output latency",
+   "sound delay",
+   "hit and its sound",
+   "sound plays late",
+   "sounds are delayed",
+   "delay before I hear",
+   "sound lag",
+   "delay after hitting an object",
+   "delay before hearing the sound"
+  ],
+  "area": "gaming",
+  "what": "Delay along an audio path. For playback, output latency is the time from producing a sample to hearing it. A game event can add delay before the sample is ready.",
+  "say": "Measure the delay from a sword impact to its sound at the speakers. Log when playback was scheduled to locate the delay."
+ },
+ {
+  "term": "Pluralization",
+  "area": "ui",
+  "what": "Choosing the right word form for a count in each language. Some languages use more than two forms.",
+  "say": "Show 1 coin, 0 coins and 2 coins using the player’s language.",
+  "aka": [
+   "plural rules",
+   "singular and plural",
+   "1 coins should say 1 coin",
+   "one coin not one coins",
+   "plural forms",
+   "singular form",
+   "count based wording",
+   "quantity dependent text",
+   "says 1 coins"
+  ]
+ },
+ {
+  "term": "Improvised weapon",
+  "aka": [
+   "makeshift weapon",
+   "weapon of opportunity",
+   "fight with a broken spar",
+   "broken spar",
+   "using a table leg",
+   "using a chair as a weapon",
+   "makeshift club",
+   "turn junk into a weapon"
+  ],
+  "area": "gaming",
+  "what": "An ordinary object or broken part used as a weapon. Its reach and durability can differ from purpose-built gear.",
+  "say": "Let the player pick up a table leg in the pit. Use a short swing that breaks the wood on impact."
+ },
+ {
+  "term": "Character select screen",
+  "aka": [
+   "character select",
+   "character selection",
+   "choose my character",
+   "pick a fighter",
+   "choose who to play",
+   "pick who I play",
+   "roster screen",
+   "character selection gallery",
+   "which hero to play",
+   "choose a playable character",
+   "pick a starter",
+   "choose a different starter",
+   "pick who we start as",
+   "starting character selection"
+  ],
+  "area": "gaming",
+  "what": "The menu where a player chooses a character for a match or a run. It can show available choices, locked slots and a preview of each character’s abilities.",
+  "say": "Let me compare two characters on the character select screen before I commit to one."
+ },
+ {
+  "term": "Playable roster",
+  "aka": [
+   "playable characters",
+   "all the fighters",
+   "playable cast",
+   "which ones can I play",
+   "entire roster",
+   "all the characters I can unlock",
+   "selectable characters",
+   "whole roster",
+   "entire cast of playable characters",
+   "characters available",
+   "cast of characters",
+   "characters in a lineup",
+   "which characters are playable"
+  ],
+  "area": "gaming",
+  "what": "The set of characters a player can control. Some can be available immediately while others unlock through play.",
+  "say": "Show the whole playable roster with separate counts for discovered and unlocked characters."
+ },
+ {
+  "term": "Character creator",
+  "aka": [
+   "character creation",
+   "make my own character",
+   "build my own hero",
+   "customize my character",
+   "change my character's appearance",
+   "customise my character",
+   "pick my background",
+   "change my hair",
+   "choose a skin color",
+   "face and hair",
+   "choose my hairstyle",
+   "customize my face",
+   "edit my appearance"
+  ],
+  "area": "gaming",
+  "what": "A tool for choosing a character’s appearance, identity or starting traits. It can show which choices change gameplay.",
+  "say": "Show the benefit and cost of each background in the character creator, and let me undo a choice before play."
+ },
+ {
+  "term": "Model viewer",
+  "aka": [
+   "3D viewer",
+   "character gallery",
+   "model gallery",
+   "see the models up close",
+   "rotate the model",
+   "turn the character around",
+   "inspect the 3D model",
+   "model preview",
+   "creature gallery",
+   "companion gallery",
+   "rotate the preview",
+   "spin the model",
+   "spin them to see",
+   "look at the model from behind",
+   "zoom in on a model"
+  ],
+  "area": "gaming",
+  "what": "An interactive view of a 3D asset. A player or artist can rotate the camera, change poses or examine parts without affecting a match.",
+  "say": "Open a model viewer from each unlocked entry. Let me rotate the model with the right stick and reset the view."
+ },
+ {
+  "term": "Pose sheet",
+  "aka": [
+   "pose reference sheet",
+   "different poses",
+   "pose gallery",
+   "same character in different poses",
+   "walk and attack poses",
+   "sheet of poses",
+   "poses of my companion"
+  ],
+  "area": "gaming",
+  "what": "A set of views of one character in different poses. It helps an artist compare silhouette, weight and gesture from one action to the next.",
+  "say": "Make a six-view pose sheet showing how the shield bearer stands, runs and braces."
+ },
+ {
+  "term": "Contact sheet",
+  "aka": [
+   "thumbnail grid of frames",
+   "contact print",
+   "frame thumbnails",
+   "screenshots side by side",
+   "all the shots on one page",
+   "grid of screenshots"
+  ],
+  "area": "gaming",
+  "what": "A grid of smaller images that makes it easy to compare many shots or frames at once.",
+  "say": "Put the same moment from all four camera tests on a contact sheet and label the angles."
+ },
+ {
+  "term": "Hysteresis",
+  "aka": [
+   "different enter and exit thresholds",
+   "different on and off thresholds",
+   "flickers at the boundary",
+   "keeps switching sides",
+   "labels keep jumping back and forth",
+   "oscillates around a threshold",
+   "labels move back and forth",
+   "labels don't stay put",
+   "keeps flipping sides"
+  ],
+  "area": "gaming",
+  "what": "A rule that uses different thresholds to enter and leave a state. Small changes around one boundary then cause fewer rapid switches.",
+  "say": "Use hysteresis to keep a name tag on its current side until the other position has meaningfully more room."
+ },
+ {
+  "term": "Camera pitch",
+  "aka": [
+   "pitch angle",
+   "downward camera angle",
+   "steeper camera angle",
+   "camera angle from above",
+   "look down more",
+   "angle the camera down",
+   "how high the camera looks down"
+  ],
+  "area": "gaming",
+  "what": "The vertical angle of a camera relative to the horizon. A steeper downward view can separate rows of players while making faces harder to see.",
+  "say": "Compare two camera pitch angles at the same zoom. Check whether players can still read a fast jab in the back row."
+ },
+ {
+  "term": "Cosmetic item",
+  "aka": [
+   "cosmetic gear",
+   "cosmetic skins",
+   "appearance only",
+   "character skins",
+   "looks only",
+   "outfit without stats",
+   "clothing without stats",
+   "just for looks",
+   "weapon skins",
+   "armor skins",
+   "unlock a weapon appearance"
+  ],
+  "area": "gaming",
+  "what": "An item that changes appearance or presentation without a gameplay benefit. A costume that changes movement or defense also acts as equipment.",
+  "say": "Keep cosmetic items separate from armor so applying a new look leaves my movement and defense alone."
+ },
+ {
+  "term": "Wardrobe",
+  "aka": [
+   "outfit menu",
+   "different outfits",
+   "change my clothes",
+   "switch costumes",
+   "choose an outfit",
+   "change outfits",
+   "outfit collection",
+   "change how I'm dressed"
+  ],
+  "area": "gaming",
+  "what": "A screen or location for browsing, previewing and choosing a character’s clothing. It can distinguish permanent unlocks from outfits available for one run.",
+  "say": "In the wardrobe, tell me which coats I keep on death and what I have to do to unlock the next one."
+ },
+ {
+  "term": "Transmogrification",
+  "aka": [
+   "transmog",
+   "transfer an appearance",
+   "use the look of another item",
+   "keep my stats but change the look",
+   "armor skin swap",
+   "keep the stats of my armor",
+   "change appearance without changing stats",
+   "transmog weapon",
+   "armor transmog",
+   "transmog my gear",
+   "transmog a sword",
+   "weapon transmog"
+  ],
+  "area": "gaming",
+  "what": "Giving a weapon or piece of armor another item's appearance while retaining the original equipment’s gameplay properties.",
+  "say": "Let me use the bronze mask’s appearance on my helmet without giving up the helmet’s protection."
+ },
+ {
+  "term": "Dynamic pricing",
+  "aka": [
+   "prices change",
+   "variable shop prices",
+   "price changes with supply",
+   "scarcity pricing",
+   "prices fluctuate",
+   "cheaper if they like me",
+   "reputation discounts",
+   "prices depend on reputation",
+   "different prices for each player"
+  ],
+  "area": "gaming",
+  "what": "A rule that adjusts a price using conditions such as supply, time or the buyer’s standing. A shop can explain these adjustments before purchase.",
+  "say": "Show the base price, shortage surcharge and my reputation discount before I accept a trade."
+ },
+ {
+  "term": "Faction reputation",
+  "aka": [
+   "standing with a faction",
+   "reputation with the guards",
+   "my reputation",
+   "faction standing",
+   "how much a faction likes me",
+   "how much the shopkeepers trust me",
+   "personal reputation"
+  ],
+  "area": "gaming",
+  "what": "A measure of how a group regards a character. It can affect shop access, prices, quests or who comes to help in a fight.",
+  "say": "When I steal, lower my own reputation with the guards and leave my teammates’ standing unchanged."
+ },
+ {
+  "term": "Price breakdown",
+  "aka": [
+   "explain the price",
+   "price details",
+   "show the discount",
+   "price modifiers",
+   "why does it cost more",
+   "shop price calculation",
+   "base price and fees",
+   "how the price is calculated"
+  ],
+  "area": "gaming",
+  "what": "A display of the base amount, individual adjustments and final cost of a transaction.",
+  "say": "Explain why this merchant charges me more by listing the base price, town shortage and my personal discount side by side."
+ },
+ {
+  "term": "Limb damage",
+  "aka": [
+   "limb health",
+   "health per limb",
+   "injure my leg",
+   "injured leg",
+   "wounded leg",
+   "damage each limb",
+   "show when I hurt my leg",
+   "show when a leg gets injured",
+   "injury to one leg"
+  ],
+  "area": "gaming",
+  "what": "Damage tracked on a specific arm or leg. An injury can affect actions that depend on that limb.",
+  "say": "Give each arm its own health bar. Let an injured arm heal so I can raise my shield again."
+ },
+ {
+  "term": "Limp animation",
+  "aka": [
+   "limp",
+   "limping",
+   "hobble",
+   "walk with a limp",
+   "make me limp",
+   "favor one leg",
+   "temporary limp",
+   "favor the good leg",
+   "walk unevenly after a hit"
+  ],
+  "area": "gaming",
+  "what": "A walking animation in which a character favors one leg. The uneven gait can show an injury without changing movement speed.",
+  "say": "Have the hero limp for a few seconds after a leg hit. Blend back to the regular walk as they heal."
+ },
+ {
+  "term": "Dismemberment",
+  "aka": [
+   "limb loss",
+   "lose an arm",
+   "losing an arm",
+   "lose a leg",
+   "losing a leg",
+   "leg gets cut off",
+   "sever a limb",
+   "arm comes off"
+  ],
+  "area": "gaming",
+  "what": "The removal of a body part from a character. The game may also change which actions the character can perform.",
+  "say": "After the fighter loses an arm, show the missing limb and disable moves that need both hands."
+ },
+ {
+  "term": "Effect duration",
+  "aka": [
+   "status duration",
+   "status effect duration",
+   "buff duration",
+   "debuff duration",
+   "effect wears off",
+   "poison lasts",
+   "how long the effect lasts",
+   "how long does a status effect last",
+   "how long a limp lasts"
+  ],
+  "area": "gaming",
+  "what": "How long an applied effect stays active. It may expire after a set time or persist until removed.",
+  "say": "Let the buff last a minute. Keep the stun active for only three seconds."
+ },
+ {
+  "term": "Dynamic split screen",
+  "aka": [
+   "adaptive split screen",
+   "split and merge",
+   "split the screen when we separate",
+   "merge the screens",
+   "views merge",
+   "bring the view back together",
+   "split when we move apart"
+  ],
+  "area": "gaming",
+  "what": "A local multiplayer camera that splits a shared view as players spread out and merges their views when they regroup.",
+  "say": "Split the screen when we get too far apart and merge both views when we are close again."
+ },
+ {
+  "term": "Component visibility",
+  "aka": [
+   "mesh visibility",
+   "show or hide a mesh",
+   "show a hidden body part",
+   "limb disappears",
+   "leg disappears",
+   "whole leg disappears",
+   "my shin vanished",
+   "boot goes missing",
+   "leg is invisible",
+   "hide a character part",
+   "keep both legs visible",
+   "part disappears after damage",
+   "model turns off a part",
+   "leg go invisible",
+   "part of the model disappears",
+   "body mesh vanishes"
+  ],
+  "area": "gaming",
+  "what": "Whether a specific part of an object, such as a boot or shield, is drawn. A game can hide a part while it stays attached.",
+  "say": "Keep both legs visible when a hit causes a limp. Hide a leg only when the character actually loses it."
  }
 ]
