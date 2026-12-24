@@ -1,88 +1,167 @@
 #!/usr/bin/env python3
-"""Connect recall.py to the AI tools on this computer. Run it again after moving this folder.
+"""Connect QuickVocab to a local client. Notes are opt-in and scoped to one project.
 
-  install.py                     every supported tool that is set up here
-  install.py --notes FOLDER      also search a folder of .md notes (repeatable)
-  install.py --remove            disconnect; keeps ~/.quickvocab
+  install.py --tool codex
+  install.py --project PATH --notes FOLDER --notes FILE.md
+  install.py --project PATH --clear-notes
+  install.py --remove             disconnect, keep the local index
 """
 import argparse
 import json
+import os
+import re
+import shlex
 import shutil
 import sys
+import time
 from pathlib import Path
 
-from recall import CONFIG, HERE, MEMORY
+from workspace import CLAUDE, CODEX, CONFIG, HERE, project, save, settings
 
 SCRIPT = (HERE / "recall.py").as_posix()
+TOOLS = {"claude": CLAUDE / "settings.json", "codex": CODEX / "hooks.json",
+         "cursor": Path.home() / ".cursor/hooks.json", "antigravity": Path.home() / ".gemini/config/hooks.json"}
 
 
-def quoted(path):  # unquoted when possible: PowerShell reads a leading quoted path as text, not a command
-    return f'"{path}"' if " " in path else path
+def command(tool):
+    exe = Path(sys.executable).as_posix()
+    if os.name == "nt":
+        # Client shells vary. Use the same interpreter, never an ambiguous quoted program in PowerShell.
+        if any(re.search(r'[%!$"^\x60\r\n]', p) for p in (exe, SCRIPT)):
+            raise ValueError("use an installation path without shell substitutions")
+        if not re.fullmatch(r"[\w./:-]+", exe):
+            if tool == "cursor":
+                exe = '& "' + exe + '"'
+            elif shutil.which("python.exe") and Path(shutil.which("python.exe")).samefile(sys.executable):
+                exe = "python.exe"
+            else:
+                raise ValueError("put this Python interpreter on PATH or install it in a path without spaces")
+        script = '"' + SCRIPT + '"'
+    else:
+        exe, script = shlex.quote(exe), shlex.quote(SCRIPT)
+    return f"{exe} -B {script} hook {tool} --quickvocab"
 
 
 def ours(entry):
-    return "hooks/recall.py" in json.dumps(entry)
+    cmd = entry.get("command", "") if isinstance(entry, dict) else ""
+    return isinstance(cmd, str) and bool(re.search(
+        r"/hooks/recall\.py[\"']? hook (?:claude|codex|cursor|antigravity) --quickvocab$", cmd))
+
+
+def without_ours(entries, grouped):
+    if not isinstance(entries, list):
+        raise ValueError("hook entries must be a list")
+    output = []
+    for entry in entries:
+        if grouped and isinstance(entry, dict) and isinstance(entry.get("hooks"), list):
+            keep = [h for h in entry["hooks"] if not ours(h)]
+            if keep or not entry["hooks"]:
+                output.append({**entry, "hooks": keep})
+        elif not ours(entry):
+            output.append(entry)
+    return output
 
 
 def connect(tool, path, remove):
-    data = json.loads(path.read_text(encoding="utf-8-sig")) if path.exists() else {}
+    data = settings(path)
     before = json.dumps(data)
-    command = f"{quoted(Path(sys.executable).as_posix())} {quoted(SCRIPT)} hook"
-    if not remove and "recall.py hook" in json.dumps({k: v for k, v in data.items() if k != "quickvocab"}).replace("hooks/recall.py", ""):
-        print(f"{tool}: skipped, another recall.py hook is already connected in {path}")
-        return
-    if tool == "antigravity":
-        data.pop("quickvocab", None)
-        if not remove:
-            data["quickvocab"] = {"PreInvocation": [{"type": "command", "command": command + " antigravity", "timeout": 10}]}
-    else:
-        event = "beforeSubmitPrompt" if tool == "cursor" else "UserPromptSubmit"
-        old = data.get("hooks", {}).get(event, [])
-        entries = [e for e in old if not ours(e)]
-        if not remove:
-            entries.append({"command": command + " cursor", "timeout": 10} if tool == "cursor"
-                           else {"hooks": [{"type": "command", "command": command, "timeout": 10}]})
-            if tool == "cursor":
-                data.setdefault("version", 1)
-        if entries:
-            data.setdefault("hooks", {})[event] = entries
-        elif old:
-            del data["hooks"][event]
+    anti = tool == "antigravity"
+    group = "quickvocab" if anti else "hooks"
+    event = "PreInvocation" if anti else "beforeSubmitPrompt" if tool == "cursor" else "UserPromptSubmit"
+    node = data.get(group, {})
+    if not isinstance(node, dict):
+        raise ValueError("expected an object for " + group)
+    grouped = tool in ("claude", "codex")
+    old = node.get(event, [])
+    entries = without_ours(old, grouped)
+    if not remove:
+        hook = {"command": command(tool), "timeout": 10}
+        if tool != "cursor":
+            hook["type"] = "command"
+        else:
+            data.setdefault("version", 1)
+        entries.append({"hooks": [hook]} if grouped else hook)
+    if entries:
+        data.setdefault(group, {})[event] = entries
+    elif old:
+        del node[event]
+        if anti and not node:
+            del data[group]
     if json.dumps(data) != before:
         if path.exists():
-            shutil.copy2(path, path.with_name(path.name + ".quickvocab-backup"))
-        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            backup = path.with_name(f"{path.name}.{time.time_ns()}.quickvocab-backup")
+            with path.open("rb") as source, backup.open("xb") as dest:
+                shutil.copyfileobj(source, dest)
+        save(path, data)
     print(f"{tool}: {'disconnected' if remove else 'connected'} ({path})")
 
 
+def configure(args):
+    root = Path(args.project).expanduser().resolve() if args.project else project()[0]
+    if not root.is_dir():
+        raise ValueError(f"Not a project directory: {root}")
+    cfg = settings(CONFIG)
+    projects = cfg.setdefault("projects", {})
+    if not isinstance(projects, dict):
+        raise ValueError("projects must be an object")
+    entry = projects.setdefault(str(root), {})
+    if not isinstance(entry, dict):
+        raise ValueError("project settings must be an object")
+    if args.clear_notes:
+        entry.pop("notes", None)
+    for name in args.notes:
+        path = Path(name).expanduser().resolve()
+        if not path.is_dir() and not (path.is_file() and path.suffix.lower() == ".md"):
+            raise ValueError(f"Not a notes directory or Markdown file: {path}")
+        if str(path) not in entry.setdefault("notes", []):
+            entry["notes"].append(str(path))
+    if args.area:
+        entry["area"] = args.area
+    if args.clear_trace_dir:
+        entry.pop("trace_dir", None)
+    if args.trace_dir:
+        directory = Path(args.trace_dir).expanduser().resolve()
+        if not directory.is_dir():
+            raise ValueError(f"Not a trace directory: {directory}")
+        entry["trace_dir"] = str(directory)
+    save(CONFIG, cfg)
+    print(f"Project {root} has {len(entry.get('notes', []))} note sources.")
+
+
 def main():
+    if os.name != "nt":
+        os.umask(0o077)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--notes", action="append", default=[], metavar="FOLDER")
+    ap.add_argument("--project", metavar="PATH", help="limit notes to this project or its subfolders")
+    ap.add_argument("--area", choices=("gaming", "auto"), help="allow game terms for short prompts in a game project")
+    ap.add_argument("--notes", action="append", default=[], metavar="PATH")
+    ap.add_argument("--clear-notes", action="store_true")
+    ap.add_argument("--clear-trace-dir", action="store_true")
+    ap.add_argument("--trace-dir", metavar="DIR", help="also record redacted project spans in an existing local viewer directory")
+    ap.add_argument("--tool", action="append", choices=TOOLS, help="only configure this client, repeatable")
     ap.add_argument("--remove", action="store_true")
     args = ap.parse_args()
-    if args.notes:
-        cfg = json.loads(CONFIG.read_text(encoding="utf-8-sig")) if CONFIG.exists() else {}
-        for folder in args.notes:
-            p = Path(folder).expanduser().resolve()
-            if not p.is_dir():
-                sys.exit(f"Not a folder: {p}")
-            if str(p) not in cfg.setdefault("notes", []):
-                cfg["notes"].append(str(p))
-        CONFIG.parent.mkdir(parents=True, exist_ok=True)
-        CONFIG.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    home, found = Path.home(), False
-    for tool, path in {"claude": MEMORY.parent / "settings.json", "codex": home / ".codex/hooks.json",
-                       "cursor": home / ".cursor/hooks.json", "antigravity": home / ".gemini/config/hooks.json"}.items():
-        if path.parent.is_dir():  # the tool is set up here
-            found = True
-            try:
-                connect(tool, path, args.remove)
-            except ValueError as e:  # never overwrite a settings file we cannot read
-                print(f"{tool}: skipped, {path} is not valid JSON ({e})")
-    if not found:
-        sys.exit("No supported tool found. Start Claude Code, Codex, Cursor or Antigravity once, then run this again.")
+    if args.notes or args.clear_notes or args.area or args.trace_dir or args.clear_trace_dir:
+        try:
+            configure(args)
+        except (OSError, ValueError, TypeError) as e:
+            ap.error(str(e))
+    count = 0
+    for tool in dict.fromkeys(args.tool or TOOLS):
+        path = TOOLS[tool]
+        if not path.parent.is_dir():
+            if args.tool:
+                print(f"{tool}: skipped, no profile at {path.parent}")
+            continue
+        try:
+            connect(tool, path, args.remove)
+            count += 1
+        except (OSError, ValueError) as e:
+            print(f"{tool}: skipped, cannot update {path} ({e})")
+    if not count:
+        sys.exit("No supported client could be configured.")
     if not args.remove:
-        print("Restart open sessions. Codex may ask you to approve the hook with /hooks.")
+        print("Restart your clients. In Codex review the command in /hooks.")
 
 
 if __name__ == "__main__":

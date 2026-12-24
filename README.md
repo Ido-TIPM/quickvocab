@@ -79,31 +79,30 @@ Browse the examples and sources for [games](docs/game-vocabulary.md), [character
 
 If a result misses the point, add the phrasing to the matching concept and add a question under [tests](tests). See the [agent guide](skills/quickvocab/SKILL.md) for local text lookup.
 
-## 🪄 Better prompts in your AI tool (optional)
+## Optional prompt hook
 
-Write the way you talk. The hook asks your agent to restate each prompt with a clear target, the right terms and a finish line, then get to work:
+Describe a problem in your own words. The hook gives the agent a short set of rewrite rules and relevant vocabulary. The agent can restate a request before working on it.
 
-> **You:** the page jumps around when it loads, fix it<br>
-> **Prompt:** Fix the layout shift (CLS) on the orders page, and confirm nothing moves during load.
+> **You** The page jumps around when it loads. Fix it.
+>
+> **Prompt** Fix the layout shift on the current page and check that its content stays in place during loading.
 
-It also searches your agent's memory files, and any notes folders you add, and passes along the best matches. Needs Python 3.10+.
+Use Python 3.10 or newer with SQLite FTS5. Run these commands from the checkout. On Windows, substitute `py -3` for `python3`.
 
-| You want to | Run in the quickvocab folder (`py -3` on Windows, `python3` on Mac) |
+| Task | Command |
 |---|---|
-| **Connect** Claude Code, Codex, Cursor and Antigravity, whichever are set up | `py -3 hooks/install.py` |
-| **Add a notes folder** of `.md` files | `py -3 hooks/install.py --notes "path/to/notes"` |
-| **Search** your notes | `py -3 hooks/recall.py search "words, names, numbers"` |
-| **See what each lookup found** | `py -3 hooks/recall.py trace` |
-| **Disconnect** | `py -3 hooks/install.py --remove` |
+| Connect just Codex | `python3 hooks/install.py --tool codex` |
+| Add Markdown notes for one project | `python3 hooks/install.py --tool codex --project "/path/to/app" --notes "/path/to/app/docs"` |
+| Look up a previous decision | `python3 hooks/recall.py search "loading the orders page" --project "/path/to/app"` |
+| Check the last five lookups | `python3 hooks/recall.py trace 5 --project "/path/to/app"` |
+| Disconnect Codex | `python3 hooks/install.py --tool codex --remove` |
 
-Set up each computer the same way: clone the repo, then connect. `git pull` updates it.
-
-**Your own words:** put company or project terms in `~/.quickvocab/words.json`, in the same format as [the glossary](glossary/concepts.json). They stay on your computer; copy that file to your other devices yourself. A `~/.quickvocab/rules.md` replaces the [rewrite rules](hooks/prompt-upgrade.md).
+Restart an open client. In [Codex](https://developers.openai.com/codex/hooks/), review and trust the command in `/hooks`. [Setup details](hooks/README.md) cover Claude Code, Cursor, Antigravity, custom vocabulary, local traces and troubleshooting.
 
 ## 🔒 Privacy
 
 - The app makes no network calls and saves nothing.
-- The optional prompt hook makes no network calls either. It keeps a search index of your notes and a log of the words in your prompts in `~/.quickvocab`. What it finds becomes part of your prompt, so your AI tool's provider sees it.
+- The optional hook runs locally. It sends the agent rewrite rules, matched vocabulary and references to notes you select. Your AI provider can see this context. Search indexes and lookup history stay on your computer. [See exactly what is stored](hooks/README.md#local-data).
 - Interface parts are read from the operating system's accessibility tree, not from pictures of your screen.
 - **Optional, Mac only:** games, terminals and canvas drawings have no accessibility tree. If you choose **Read words in games and terminals** and allow Screen Recording, it captures a small area around your pointer, reads the words on your Mac with Apple's Vision, and discards it.
 
