@@ -1,0 +1,130 @@
+[
+  {
+    "query": "my player limps but he’s not that injured",
+    "term": "Limp animation"
+  },
+  {
+    "query": "actually walk through town to the shops",
+    "term": "Quest hub"
+  },
+  {
+    "query": "why didn't that parry work",
+    "term": "Parry"
+  },
+  {
+    "query": "should dodge more often",
+    "term": "Dodge roll"
+  },
+  {
+    "query": "why does he limp the whole time",
+    "term": "Limp animation"
+  },
+  {
+    "query": "when can you dodge again",
+    "term": "Dodge roll"
+  },
+  {
+    "query": "why did the enemy parry that",
+    "term": "Parry"
+  },
+  {
+    "query": "the knockback feels weird",
+    "term": "Knockback"
+  },
+  {
+    "query": "why didn't my dash work",
+    "term": "Dash"
+  },
+  {
+    "query": "should strafe more often",
+    "term": "Strafing"
+  },
+  {
+    "query": "give the boss another phase",
+    "term": "Boss phase"
+  },
+  {
+    "query": "why is hydration so slow",
+    "term": "Hydration"
+  },
+  {
+    "query": "I get a hydration error",
+    "term": "Hydration mismatch"
+  },
+  {
+    "query": "why did this hook fire again",
+    "term": "React hook"
+  },
+  {
+    "query": "debouncing didn't help here",
+    "term": "Debouncing"
+  },
+  {
+    "query": "can I preload that instead",
+    "term": "Preload"
+  },
+  {
+    "query": "why is the iframe blank",
+    "term": "iframe"
+  },
+  {
+    "query": "why did the props change",
+    "term": "Props"
+  },
+  {
+    "query": "does this explain the latency",
+    "term": "Latency"
+  },
+  {
+    "query": "should we use backpressure here",
+    "term": "Backpressure"
+  },
+  {
+    "query": "why so many timeouts",
+    "term": "Timeout"
+  },
+  {
+    "query": "is the balancer dropping requests",
+    "term": "Load balancer"
+  },
+  {
+    "query": "that worker won't start",
+    "term": "Worker"
+  },
+  {
+    "query": "could the model be overfitting",
+    "term": "Overfitting"
+  },
+  {
+    "query": "I think it memorized the training set",
+    "term": "Memorization"
+  },
+  {
+    "query": "why is inference so slow",
+    "term": "Inference"
+  },
+  {
+    "query": "can I improve recall here",
+    "term": "Recall"
+  },
+  {
+    "query": "why is the model hallucinating",
+    "term": "Hallucination"
+  },
+  {
+    "query": "what was this model trained on",
+    "term": "Training data"
+  },
+  {
+    "query": "do I need embeddings here",
+    "term": "Embedding"
+  },
+  {
+    "query": "why didn't reranking help",
+    "term": "Reranking"
+  },
+  {
+    "query": "why aren't the iframes working",
+    "term": "Invulnerability frames"
+  }
+]

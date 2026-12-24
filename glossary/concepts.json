@@ -64,7 +64,8 @@
  {
   "term": "Load balancer",
   "aka": [
-   "load balancing"
+   "load balancing",
+   "balance requests"
   ],
   "area": "backend",
   "what": "Spreads incoming traffic across several servers.",
@@ -239,7 +240,8 @@
    "job in the background",
    "background worker",
    "program that runs queued jobs",
-   "pick jobs off the queue"
+   "pick jobs off the queue",
+   "start a worker"
   ],
   "area": "backend",
   "what": "A process that takes jobs off a queue and does them.",
@@ -1325,7 +1327,8 @@
    "tap to parry",
    "tap block",
    "knock a hit away",
-   "knock the attack aside"
+   "knock the attack aside",
+   "enemy parry"
   ],
   "area": "gaming",
   "what": "A timed defense that turns aside an incoming strike.",
@@ -8147,7 +8150,8 @@
   "term": "Boss phase",
   "aka": [
    "phase transition",
-   "boss stage"
+   "boss stage",
+   "boss gets another phase"
   ],
   "area": "gaming",
   "what": "A distinct part of a boss fight with its own actions or rules.",
@@ -14898,7 +14902,8 @@
   "term": "Hydration mismatch",
   "aka": [
    "server client mismatch",
-   "HTML does not match"
+   "HTML does not match",
+   "hydration error"
   ],
   "area": "frontend",
   "what": "A difference between existing HTML and the first client render.",
@@ -14934,7 +14939,9 @@
    "React hooks",
    "shared hook",
    "reuse stateful logic",
-   "share React logic"
+   "share React logic",
+   "hook runs again",
+   "hook fires"
   ],
   "area": "frontend",
   "what": "A function that lets a component use a React feature such as state.",
@@ -20674,7 +20681,8 @@
   "term": "Training data",
   "aka": [
    "training set",
-   "examples the model learns from"
+   "examples the model learns from",
+   "data the model trained on"
   ],
   "area": "ai",
   "what": "The examples a model actually learns from when its parameters are adjusted.",
@@ -21199,7 +21207,8 @@
    "invented facts",
    "fake citations",
    "inventing features",
-   "made up an answer"
+   "made up an answer",
+   "hallucinating"
   ],
   "area": "ai",
   "what": "A model output that presents unsupported or incorrect information as fact.",
@@ -22110,7 +22119,8 @@
    "merchant in town",
    "market vendor",
    "market shopkeepers",
-   "merchants at different stores"
+   "merchants at different stores",
+   "shop owner"
   ],
   "area": "gaming",
   "what": "A character or service that buys or sells items for money or other resources.",
@@ -22133,7 +22143,8 @@
    "spend my coins",
    "shop in town",
    "different stores at the market",
-   "spend gold on weapons"
+   "spend gold on weapons",
+   "walk into a shop"
   ],
   "area": "gaming",
   "what": "A place where the player inspects stock and spends resources on items.",
@@ -22323,7 +22334,9 @@
    "walkable town",
    "town I can explore",
    "walk around town",
-   "walk from one shop to the next"
+   "walk from one shop to the next",
+   "walk through town",
+   "walk from shop to shop"
   ],
   "area": "gaming",
   "what": "A gathering place with several characters, services or routes into other activities.",
@@ -29563,7 +29576,8 @@
    "remembers training examples",
    "copies training data",
    "word for word",
-   "exact sentences from training"
+   "exact sentences from training",
+   "memorized the training set"
   ],
   "area": "ai",
   "what": "A model retaining details of specific training examples. A language model may reproduce a passage word for word.",

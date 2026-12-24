@@ -110,6 +110,12 @@ struct ConceptIndex {
         }
     }
 
+    private struct Clue {
+        var documents = 0
+        var named = Set<Int>()
+        var label, title: Int? // -1 means the token belongs to several entries
+    }
+    private var clues: [String: Clue] = [:]
     private let entries: [Entry]
     private var exact: [String: Int] = [:]
     private var folded: [String: Int] = [:]
@@ -122,9 +128,19 @@ struct ConceptIndex {
         for i in entries.indices { add(entries[i].names[0], at: i) }
         for i in entries.indices {
             for name in entries[i].names.dropFirst() { add(name, at: i) }
+            for word in entries[i].terms { clues[word, default: Clue()].documents += 1 }
+            for word in tokens(components(concepts[i].term)) {
+                let owner = clues[word]?.title
+                clues[word]?.title = owner == nil ? i : -1
+            }
             for name in [concepts[i].term] + concepts[i].aka {
                 let parts = components(name)
-                if parts.count > 1 {
+                for word in tokens(parts) { clues[word]?.named.insert(i) }
+                if parts.count == 1 {
+                    let key = stem(String(parts[0]))
+                    let owner = clues[key]?.label
+                    clues[key]?.label = owner == nil || owner == i ? i : -1
+                } else if parts.count > 1 {
                     phrases[parts.joined(separator: " "), default: []].append(i)
                     maxWords = max(maxWords, parts.count)
                 }
@@ -151,19 +167,55 @@ struct ConceptIndex {
         return matches
     }
 
+    // Only break weak ties. If the best results share a single word with the
+    // query, prefer a complete label. Otherwise require a uniquely rare clue.
+    private func topic(_ hits: [Clue], score: Int) -> Clue? {
+        let labels = hits.filter { $0.label != nil }
+        if score == 1 && labels.count == 1 { return labels[0] }
+        guard let clue = hits.min(by: { $0.documents < $1.documents }),
+              hits.filter({ $0.documents == clue.documents }).count == 1 else { return nil }
+        if clue.label != nil {
+            // Competing names matter unless every mention of this word is in a label.
+            let distinct = hits.filter { $0.label != nil || ($0.title ?? -1) >= 0 }
+            return distinct.count == 1 || clue.named.count == clue.documents ? clue : nil
+        }
+        // Only one canonical title can point to the topic (e.g. "dodge" in "Dodge roll").
+        return hits.compactMap(\.title).count == 1 ? clue : nil
+    }
+
+    private func literal(_ clue: Clue, _ parts: [Substring]) -> Int? {
+        // Singularization can merge different spellings (iframe / iframes).
+        let raw = Set(parts.map(String.init))
+        let exact = clue.named.filter { raw.contains(entries[$0].names[0]) }
+        if !exact.isEmpty { return exact.count == 1 ? exact.first : nil }
+        let aliases = clue.named.filter { !raw.isDisjoint(with: entries[$0].names) }
+        return aliases.count == 1 ? aliases.first : nil
+    }
+
     func search(_ text: String) -> [Concept] {
         let query = norm(text)
         guard !query.isEmpty else { return [] }
         let parts = components(text)
         let hits = matchingPhrases(parts)
         let words = tokens(parts)
-        var matches: [(concept: Concept, score: Int)] = []
+        var matches: [(index: Int, score: Int)] = []
         for (i, entry) in entries.enumerated() {
             let value = entry.score(query, words, hasPhrase: hits.contains(i))
-            if value > 0 { matches.append((entry.concept, value)) }
+            if value > 0 { matches.append((i, value)) }
         }
         // Swift's stable sort leaves ties in glossary order.
-        return matches.sorted { $0.score > $1.score }.map(\.concept)
+        matches.sort { $0.score > $1.score }
+        if matches.count > 1, matches[0].score <= 2, matches[0].score == matches[1].score {
+            let known = words.compactMap { clues[$0] }
+            if let clue = topic(known, score: matches[0].score),
+               let pick = clue.label == -1 ? literal(clue, parts) : (clue.label ?? clue.title), pick >= 0 {
+                // Keep equally distinctive names ahead of incidental mentions in examples.
+                let related = Set(known.filter { $0.documents <= clue.documents }.flatMap(\.named))
+                func priority(_ i: Int) -> Int { i == pick ? 2 : related.contains(i) ? 1 : 0 }
+                matches.sort { priority($0.index) > priority($1.index) }
+            }
+        }
+        return matches.map { entries[$0.index].concept }
     }
 
     /// Prefer literal names (HTTPS) over plurals (HTTP + s) regardless of glossary order.
