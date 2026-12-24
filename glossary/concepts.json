@@ -1189,7 +1189,11 @@
    "cannot act after a hit",
    "how long the target is stunned",
    "target cannot act",
-   "unable to move after getting hit"
+   "unable to move after getting hit",
+   "how long are we stunned",
+   "before I can control my character",
+   "how long a hit stops me moving",
+   "stunned for two seconds"
   ],
   "area": "gaming",
   "what": "Time after a hit when the victim cannot act.",
@@ -2929,7 +2933,13 @@
   "aka": [
    "rumble",
    "controller vibration",
-   "gamepad vibration"
+   "gamepad vibration",
+   "vibrate when I can move again",
+   "feel the stun in the controller",
+   "pad buzzes when I get hurt",
+   "pulse on recovery",
+   "controller buzz",
+   "rumble on recovery"
   ],
   "area": "gaming",
   "what": "Physical sensations from the controller that convey an event in the game.",
@@ -8314,7 +8324,10 @@
    "floating price tags",
    "prompt over the merchant",
    "anchor the price",
-   "3D shop signs"
+   "3D shop signs",
+   "status icon above my head",
+   "stun stars over my head",
+   "stars above the character"
   ],
   "area": "gaming",
   "what": "An interface element positioned in the 3D scene, such as a label over a character.",
@@ -29655,7 +29668,15 @@
    "effects still running",
    "countdown on my buffs",
    "time left on a debuff",
-   "how much time is left on a buff"
+   "how much time is left on a buff",
+   "stun indicator",
+   "show when I get stunned",
+   "stun countdown",
+   "show the recovery countdown",
+   "show how long I am stunned",
+   "can barely see the stun",
+   "make the stun obvious",
+   "tell me when I am stunned"
   ],
   "area": "gaming",
   "what": "A HUD area showing the active effects on a character, often with icons, remaining time or stack counts.",
@@ -30489,7 +30510,10 @@
    "injure my leg",
    "injured leg",
    "wounded leg",
-   "damage each limb"
+   "damage each limb",
+   "show when I hurt my leg",
+   "show when a leg gets injured",
+   "injury to one leg"
   ],
   "area": "gaming",
   "what": "Damage tracked on a specific arm or leg. An injury can affect actions that depend on that limb.",
@@ -30504,7 +30528,9 @@
    "walk with a limp",
    "make me limp",
    "favor one leg",
-   "temporary limp"
+   "temporary limp",
+   "favor the good leg",
+   "walk unevenly after a hit"
   ],
   "area": "gaming",
   "what": "A walking animation in which a character favors one leg. The uneven gait can show an injury without changing movement speed.",
@@ -30557,5 +30583,29 @@
   "area": "gaming",
   "what": "A local multiplayer camera that splits a shared view as players spread out and merges their views when they regroup.",
   "say": "Split the screen when we get too far apart and merge both views when we are close again."
+ },
+ {
+  "term": "Component visibility",
+  "aka": [
+   "mesh visibility",
+   "show or hide a mesh",
+   "show a hidden body part",
+   "limb disappears",
+   "leg disappears",
+   "whole leg disappears",
+   "my shin vanished",
+   "boot goes missing",
+   "leg is invisible",
+   "hide a character part",
+   "keep both legs visible",
+   "part disappears after damage",
+   "model turns off a part",
+   "leg go invisible",
+   "part of the model disappears",
+   "body mesh vanishes"
+  ],
+  "area": "gaming",
+  "what": "Whether a specific part of an object, such as a boot or shield, is drawn. A game can hide a part while it stays attached.",
+  "say": "Keep both legs visible when a hit causes a limp. Hide a leg only when the character actually loses it."
  }
 ]

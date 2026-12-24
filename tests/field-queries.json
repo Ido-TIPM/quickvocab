@@ -222,5 +222,93 @@
   {
     "query": "how long to turn aside a blow",
     "term": "Parry window"
+  },
+  {
+    "query": "my boot goes missing when I get hit",
+    "term": "Component visibility"
+  },
+  {
+    "query": "the whole leg disappears even though it is only injured",
+    "term": "Component visibility"
+  },
+  {
+    "query": "my shin vanished because its hurt",
+    "term": "Component visibility"
+  },
+  {
+    "query": "keep both legs visible when I limp",
+    "term": "Component visibility"
+  },
+  {
+    "query": "the model turns off a part when the armor changes",
+    "term": "Component visibility"
+  },
+  {
+    "query": "why does my leg go invisible when I get hurt",
+    "term": "Component visibility"
+  },
+  {
+    "query": "two seconds before I can control my character",
+    "term": "Hitstun"
+  },
+  {
+    "query": "can I tell how long a hit stops me moving",
+    "term": "Hitstun"
+  },
+  {
+    "query": "how long are we stunned",
+    "term": "Hitstun"
+  },
+  {
+    "query": "vibrate when i can move again",
+    "term": "Haptic feedback"
+  },
+  {
+    "query": "let me feel the stun in the controller",
+    "term": "Haptic feedback"
+  },
+  {
+    "query": "the pad buzzes when I get hurt",
+    "term": "Haptic feedback"
+  },
+  {
+    "query": "the stun countdown should stay visible until I can act",
+    "term": "Status effect display"
+  },
+  {
+    "query": "when a player gets stunned you can barely see the stun",
+    "term": "Status effect display"
+  },
+  {
+    "query": "show me the recovery countdown",
+    "term": "Status effect display"
+  },
+  {
+    "query": "make the stun obvious even with the sound off",
+    "term": "Status effect display"
+  },
+  {
+    "query": "show when a leg gets injured but I still have lots of health",
+    "term": "Limb damage"
+  },
+  {
+    "query": "show when I hurt my leg",
+    "term": "Limb damage"
+  },
+  {
+    "query": "put the status icon above my head",
+    "term": "World-space UI"
+  },
+  {
+    "query": "put stun stars over my head while I cannot move",
+    "term": "World-space UI"
+  },
+  {
+    "query": "make me favor the good leg",
+    "term": "Limp animation"
+  },
+  {
+    "query": "make my character walk unevenly after a hit",
+    "term": "Limp animation"
   }
 ]

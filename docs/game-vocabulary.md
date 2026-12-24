@@ -74,6 +74,12 @@ When both attacks land, record a **Trade**. Check each fighter for **Stagger**. 
 
 Check [limb damage](https://bethesda.net/en-US/news/fallout-76-gone-fission-release-notes) on the affected arm or leg. A [limp animation](https://research.nvidia.com/labs/sil/projects/ardy/) changes the walk. Time a fixed distance to test **Movement slow**. Check [dismemberment](https://blog.playstation.com/2026/08/25/onimusha-way-of-the-sword-interview-demo-update-detailed-new-trailer-revealed/) only if the limb is removed. For a temporary injury, time the [effect duration](https://dev.epicgames.com/documentation/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine?lang=en-US), repeat the hit to check **Duration refresh** and watch the [blend back to a normal walk](https://dev.epicgames.com/documentation/en-us/unreal-engine/locomotion-based-blending-in-unreal-engine).
 
+If an injured leg disappears while both legs are still equipped, check [component visibility](https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Rendering/SetVisibility). Inspect the thigh, boot and attached armor in the frame before impact, the first injured frame and the first step after recovery.
+
+### Recognizing a stun
+
+For “I can barely tell when I’m stunned,” check **Status effect display** and **Haptic feedback**. Combine a shape and text with an optional vibration so players can recognize the effect [through more than one channel](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103). For “I can move while the timer still says I’m stunned,” compare the last blocked input, the first accepted one and the [remaining effect duration](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine). Check the same timing after a pause and at reduced game speed.
+
 ### Walking through town together
 
 Try leaving a shop and finding the next one. Signs and landmarks support [wayfinding](https://book.leveldesignbook.com/process/blockout/wayfinding). A trail offers **Navigation assistance** and a **Quest marker** identifies a destination. Check whether a roof fades or [the camera moves](voice-vocabulary.md) when a player walks behind it.

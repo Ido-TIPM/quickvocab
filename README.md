@@ -56,7 +56,7 @@ Closing the window keeps QuickVocab running. Open it again from the Dock or **Aa
 ## 📚 What it knows
 
 - **Interface parts:** buttons, toggles, sheets, breadcrumbs, toasts and more, in [`glossary/terms.json`](glossary/terms.json)
-- **2,650 technical terms** across 23 areas in [the glossary](glossary/concepts.json), including 1,147 game terms, 116 frontend terms, 129 backend terms and 164 AI and machine learning terms. These counts refer to this source tree. Check the changelog for the contents of a downloaded release.
+- **2,651 technical terms** across 23 areas in [the glossary](glossary/concepts.json), including 1,148 game terms, 116 frontend terms, 129 backend terms and 164 AI and machine learning terms. These counts refer to this source tree. Check the changelog for the contents of a downloaded release.
 
 Describe what happened in your own words. When several results match a single word, QuickVocab prefers a matching term or alias over a passing mention in an example.
 
